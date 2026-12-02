@@ -14,10 +14,10 @@ import java.util.TreeMap;
  * current values is refused and has no step. Cells are named by strings; values must have value equality.
  *
  * <p><b>Families.</b> A system whose valuations leave out cells (see {@code TokenSystem.absent}) may read a
- * whole family of cells at once: a key of the read map that ends with {@code *} stands for every cell whose
- * name starts with the part before the {@code *} and that the read map does not list; all of them are read
- * with the absent value. Such a read depends on any write to a cell of the family. No cell has a name that
- * ends with {@code *}, and a write map has no such key.
+ * whole family of cells at once: a key of the read map that ends with {@code *} stands for the cells that this
+ * step's {@link Families#inFamily} selects and that the read map does not list; all of them are read with the
+ * absent value. Such a read depends on any write to a cell of the family. {@link Families#prefix} only narrows
+ * the names to look at. No cell has a name that ends with {@code *}, and a write map has no such key.
  *
  * @param <S> the type of states
  */
@@ -36,14 +36,30 @@ public final class Step<S> {
   private final SortedMap<String, Object> writes;
   /** The state after the step. */
   private final S next;
+  /** The meaning of the family keys of the read map; the same object for every step of a system. */
+  private final Families families;
 
   /**
+   * A step of a system whose family keys are cell-name prefixes ({@link Families#BY_PREFIX}).
+   *
    * @param token the token that takes the step
    * @param reads the cells the step depends on, with the values they have
    * @param writes the cells the step assigns, with the values assigned
    * @param next the state after the step
    */
   public Step(Token token, Map<String, ?> reads, Map<String, ?> writes, S next) {
+    this(token, reads, writes, next, Families.BY_PREFIX);
+  }
+
+  /**
+   * @param token the token that takes the step
+   * @param reads the cells the step depends on, with the values they have
+   * @param writes the cells the step assigns, with the values assigned
+   * @param next the state after the step
+   * @param families the meaning of the family keys of {@code reads} in the system of this step
+   */
+  public Step(Token token, Map<String, ?> reads, Map<String, ?> writes, S next, Families families) {
+    this.families = Objects.requireNonNull(families);
     this.token = Objects.requireNonNull(token);
     this.reads = Collections.unmodifiableSortedMap(new TreeMap<>(reads));
     this.writes = Collections.unmodifiableSortedMap(new TreeMap<>(writes));
@@ -51,6 +67,11 @@ public final class Step<S> {
     if (this.writes.isEmpty()) {
       throw new IllegalArgumentException("a step writes at least one cell: " + token);
     }
+  }
+
+  /** The meaning of the family keys of the read map. */
+  public Families families() {
+    return families;
   }
 
   /** The token that takes the step. */
@@ -102,26 +123,31 @@ public final class Step<S> {
     return key.endsWith(FAMILY);
   }
 
-  /** The common start of the names of the cells of the family that {@code key} stands for. */
+  /**
+   * For a key of the interpretation {@link Families#BY_PREFIX} only: the common start of the names of the cells of
+   * the family, which is the key without its final {@link #FAMILY}.
+   */
   public static String familyPrefix(String key) {
     return key.substring(0, key.length() - FAMILY.length());
   }
 
   /**
    * True if {@code writer} writes a cell of a family that {@code reader} reads with a family key of its read map. The
-   * cells of a family are the cells whose name starts with the prefix of the key; since the write map is sorted, they
-   * are found by a single look-up of the prefix.
+   * candidate writes are found by the prefix the reader's interpretation gives for the key (the write map is
+   * sorted), and each candidate is then tested with the reader's membership function.
    */
   private static boolean writesIntoAFamilyReadBy(Step<?> writer, Step<?> reader) {
     for (String r : reader.reads.keySet()) {
       if (isFamily(r)) {
-        String prefix = familyPrefix(r);
+        String prefix = reader.families.prefix(r);
         // The names that start with the prefix are next to each other in the sorted map.
         for (String w : writer.writes.tailMap(prefix).keySet()) {
           if (!w.startsWith(prefix)) {
             break;
           }
-          return true;
+          if (reader.families.inFamily(r, w)) {
+            return true;
+          }
         }
       }
     }

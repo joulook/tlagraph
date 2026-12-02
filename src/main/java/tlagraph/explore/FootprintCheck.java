@@ -95,7 +95,7 @@ public final class FootprintCheck<S> {
       Set<Token> seen = new HashSet<>();
       for (Step<S> a : e.getValue()) {
         String where = a.token().name() + " at [" + system.render(s) + "]";
-        if (!agrees(cs, a.reads())) {
+        if (!agrees(cs, a.reads(), a.families())) {
           report("read map does not agree with the state: " + where + " reads " + a.reads());
         }
         TreeMap<String, Object> applied = new TreeMap<>(cs);
@@ -118,7 +118,7 @@ public final class FootprintCheck<S> {
         for (Map.Entry<S, List<Step<S>>> f : stepsAt.entrySet()) {
           S t = f.getKey();
           SortedMap<String, Object> ct = cells.get(t);
-          if (t.equals(s) || !agrees(ct, a.reads())) {
+          if (t.equals(s) || !agrees(ct, a.reads(), a.families())) {
             continue;
           }
           pairs++;
@@ -157,19 +157,21 @@ public final class FootprintCheck<S> {
   /**
    * True if the valuation {@code cells} agrees with the read map {@code reads}: every listed cell has the value the
    * read map gives it (the absent value if the valuation has no entry), and for every family key every cell of the
-   * family that the valuation has is listed in the read map.
+   * family that the valuation has is listed in the read map. Which cells a family has is decided by
+   * {@code families}.
    */
-  private boolean agrees(SortedMap<String, Object> cells, SortedMap<String, Object> reads) {
+  private boolean agrees(SortedMap<String, Object> cells, SortedMap<String, Object> reads,
+      tlagraph.core.Families families) {
     for (Map.Entry<String, Object> r : reads.entrySet()) {
       if (Step.isFamily(r.getKey())) {
         // Every cell of the family that the valuation has must be listed in the read map (with its value,
         // which the other entries check): the others are read as absent.
-        String prefix = Step.familyPrefix(r.getKey());
+        String prefix = families.prefix(r.getKey());
         for (String c : cells.tailMap(prefix).keySet()) {
           if (!c.startsWith(prefix)) {
             break;
           }
-          if (!reads.containsKey(c)) {
+          if (families.inFamily(r.getKey(), c) && !reads.containsKey(c)) {
             return false;
           }
         }

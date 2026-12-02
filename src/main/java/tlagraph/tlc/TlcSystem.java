@@ -132,6 +132,64 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
   private BitSet lastWrites = new BitSet();
   /** The values met so far, by canonical text: to make a state from the texts of a valuation. */
   private final Map<String, IValue> pool = new HashMap<>();
+  /**
+   * The values of the elements of set variables, by their texts: every element of a state that was looked at,
+   * and every element an action tested, added or removed. The first value for a text is kept, in the one
+   * representation of {@link Canon#normal}. A filtered family is decided on these values.
+   */
+  private final Map<String, IValue> elementPool = new HashMap<>();
+  /** The filters of the filtered families read so far, by family key. */
+  private final Map<String, FieldFilter> filterOf = new HashMap<>();
+  /** True if existentials evaluated as predicates read a set variable through a filter. */
+  private boolean filters;
+
+  /**
+   * The meaning of this system's family keys. {@code S has *} is every element cell of the set variable
+   * {@code S}. {@code S has {filter}*} is every element cell of {@code S} whose element the filter admits
+   * ({@link FieldFilter#admits}); the answer depends only on the filter and on the element named by the cell.
+   */
+  private final tlagraph.core.Families families = new tlagraph.core.Families() {
+    /**
+     * The name of the set variable of the key, with the separator: what every element cell of it starts with.
+     * Fails for a key that is neither the plain family of a variable nor a filtered family read before.
+     */
+    @Override
+    public String prefix(String familyKey) {
+      int has = familyKey.indexOf(HAS);
+      if (has < 0) {
+        throw new IllegalStateException("not a family key of this system: " + familyKey);
+      }
+      String prefix = familyKey.substring(0, has + HAS.length());
+      if (!familyKey.equals(prefix + Step.FAMILY) && !filterOf.containsKey(familyKey)) {
+        throw new IllegalStateException("unknown family " + familyKey);
+      }
+      return prefix;
+    }
+
+    /**
+     * For a filtered key: whether the cell is an element cell of the key's set variable whose element the
+     * filter admits. Fails if the key was never read or the element of the cell has no known value.
+     */
+    @Override
+    public boolean inFamily(String familyKey, String cell) {
+      String prefix = prefix(familyKey);
+      if (!cell.startsWith(prefix)) {
+        return false;
+      }
+      if (familyKey.equals(prefix + Step.FAMILY)) {
+        return true;
+      }
+      FieldFilter filter = filterOf.get(familyKey);
+      IValue element = elementPool.get(cell.substring(prefix.length()));
+      if (element == null) {
+        throw new IllegalStateException("no value is known for the element of the cell " + cell);
+      }
+      return filter.admits(element);
+    }
+  };
+
+  /** What separates the name of a set variable from the text of an element in the name of a cell. */
+  private static final String HAS = " has ";
   /** The number of evaluations of an action instance on a state so far (see {@link #evaluations()}). */
   private long evaluations;
 
@@ -254,6 +312,8 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     final BitSet assignedFinely;
     /** The witnesses of the existentials over set variables that the successor was found with, as text. */
     final String witness;
+    /** The filtered reads: for a set variable, by location, the filters it was read through. */
+    final Map<Integer, Set<FieldFilter>> filtered = new HashMap<>();
 
     /**
      * Copies what the recorder holds when the successor is produced.
@@ -274,6 +334,9 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
             .append(RecState.varName(w.loc)).append("]");
       }
       this.witness = sb.toString();
+      for (Map.Entry<Integer, Set<FieldFilter>> f : rec.filtered.entrySet()) {
+        filtered.put(f.getKey(), new java.util.LinkedHashSet<>(f.getValue()));
+      }
     }
   }
 
@@ -360,10 +423,27 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     }
     tool.recorder.shape = shape;
     tool.recorder.witnesses = witnesses;
+    tool.recorder.filters = filters;
   }
 
   /** True if existentials over set variables are followed witness by witness (see {@link #witnesses(boolean)}). */
   private boolean witnesses;
+
+  /**
+   * Whether, with cells finer than variables, an existential over a set variable that is evaluated as a
+   * predicate, {@code \E m \in S : G /\ R} with {@code G} a filter ({@link FieldFilter}), reads only the
+   * elements the filter admits: those present, and the absence of all others the filter admits. Adding or
+   * removing an element the filter does not admit then creates no conflict with this read; other reads, writes
+   * and the identity of tokens may still create one. Off by default; to be set before {@link #fineCells(Set)}.
+   */
+  public void filters(boolean on) {
+    filters = on;
+  }
+
+  /** The key of the family of the element cells of the set variable at {@code v} that {@code filter} admits. */
+  private static String filteredFamily(int v, FieldFilter filter) {
+    return RecState.varName(v) + HAS + "{" + filter.key() + "}" + Step.FAMILY;
+  }
 
   /**
    * Whether, with cells finer than variables, an existential over a set variable in an action is followed
@@ -374,6 +454,11 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
    */
   public void witnesses(boolean on) {
     witnesses = on;
+  }
+
+  /** The filters found in the text of the specification (see {@link FieldFilter#report}); for inspection. */
+  public List<String> filterReport() {
+    return FieldFilter.report(tool.getSpecProcessor().getRootModule());
   }
 
   /** True if cells finer than variables are on. */
@@ -418,9 +503,17 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
    * @throws ShapeChanged if the value of the variable is not a set
    */
   private java.util.SortedSet<String> elementsOf(RecState r, int v) {
-    java.util.SortedSet<String> els = Canon.elements(r.value(v));
+    return new java.util.TreeSet<>(elementValuesOf(r, v).keySet());
+  }
+
+  /** The elements of a set variable in a state, by their texts; their values are kept in the element pool. */
+  private SortedMap<String, tlc2.value.impl.Value> elementValuesOf(RecState r, int v) {
+    SortedMap<String, tlc2.value.impl.Value> els = Canon.elementValues(r.value(v));
     if (els == null) {
       throw new ShapeChanged(RecState.varName(v), "it was a set and has the value " + r.valueText(v));
+    }
+    for (Map.Entry<String, tlc2.value.impl.Value> e : els.entrySet()) {
+      elementPool.putIfAbsent(e.getKey(), e.getValue());
     }
     return els;
   }
@@ -529,6 +622,21 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
         }
       }
     }
+    // Reads through a filter: the elements the filter admits, present or absent.
+    for (Map.Entry<Integer, Set<FieldFilter>> fr : e.filtered.entrySet()) {
+      int v = fr.getKey();
+      SortedMap<String, tlc2.value.impl.Value> els = elementValuesOf(s.rec, v);
+      for (FieldFilter filter : fr.getValue()) {
+        for (Map.Entry<String, tlc2.value.impl.Value> el : els.entrySet()) {
+          if (filter.admits(el.getValue())) {
+            reads.put(element(v, el.getKey()), PRESENT);
+          }
+        }
+        String key = filteredFamily(v, filter);
+        filterOf.putIfAbsent(key, filter);
+        reads.put(key, ABSENT);
+      }
+    }
     // A step changes the state.
     SortedMap<String, Object> now = cells(s);
     boolean changes = false;
@@ -545,7 +653,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     if (!names.add(name)) {
       return null;
     }
-    return new Step<>(new Token(i, name), reads, writes, new State(e.next).remember(pool));
+    return new Step<>(new Token(i, name), reads, writes, new State(e.next).remember(pool), families);
   }
 
   /**
@@ -666,6 +774,13 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
       rec.begin(s.rec);
       try {
         tool.getNextStates(f, s.rec, actions[action]);
+        for (Map.Entry<String, IValue> el : rec.elements.entrySet()) {
+          if (!elementPool.containsKey(el.getKey())) {
+            // An element that an action tested, added or removed comes from an expression, not from a state.
+            elementPool.put(el.getKey(), Canon.normal((tlc2.value.impl.Value) el.getValue()));
+          }
+        }
+        rec.elements.clear();
         for (List<Recorder.Witness> more : rec.found) {
           todo.add(more);
         }

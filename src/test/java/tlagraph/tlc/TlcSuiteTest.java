@@ -348,6 +348,103 @@ public class TlcSuiteTest {
     return r;
   }
 
+  /**
+   * As {@link #fine}, with sets read through filters; further options (such as {@code --witnesses}) may follow.
+   */
+  private static Map<String, String> filtered(String name, int bound, String... more) throws Exception {
+    java.util.List<String> args = new java.util.ArrayList<>(java.util.Arrays.asList("--bound", String.valueOf(bound),
+        "--cells", "fine", "--filters", "--reference", "--footprints", "20000"));
+    args.addAll(java.util.Arrays.asList(more));
+    Map<String, String> r = run(name, args.toArray(new String[0]));
+    assertEquals(name + ": exit\n" + r.get("output"), "0", r.get("exit"));
+    assertEquals(name + ": agrees with the reference", "true", r.get("reference.agrees"));
+    assertEquals(name + ": footprints\n" + r.get("output"), "0", r.get("footprint.violations"));
+    assertEquals(name, "on", r.get("filters"));
+    return r;
+  }
+
+  /**
+   * An existential evaluated as a predicate whose condition starts with a filter reads the set through the
+   * filter. In {@code FilterWhole} the whole guard is a filter: the guarded action depends on one message only,
+   * and there are 2 complete graphs (derived in the specification) against 5 without filters. In
+   * {@code FilterType} only the type is a filter: 3 complete and 20 consistent graphs, exactly the numbers of the
+   * same protocol written with one set per type and no filter ({@code FilterTypeSplit}). The states are the 16
+   * that TLC finds, in every mode.
+   */
+  @Test
+  public void existentialReadsASetThroughItsFilter() throws Exception {
+    assertEquals("5", fine("FilterWhole", 6).get("completeGraphs"));
+    Map<String, String> whole = filtered("FilterWhole", 6);
+    assertEquals("16", whole.get("states"));
+    assertEquals("2", whole.get("completeGraphs"));
+    assertEquals("16", whole.get("consistentGraphs"));
+    Map<String, String> type = filtered("FilterType", 6);
+    assertEquals("16", type.get("states"));
+    assertEquals("3", type.get("completeGraphs"));
+    assertEquals("20", type.get("consistentGraphs"));
+    Map<String, String> split = fine("FilterTypeSplit", 6);
+    assertEquals("16", split.get("states"));
+    assertEquals(type.get("completeGraphs"), split.get("completeGraphs"));
+    assertEquals(type.get("consistentGraphs"), split.get("consistentGraphs"));
+    Map<String, String> steps = run("FilterType", "--bound", "6", "--cells", "fine", "--filters", "--steps");
+    assertTrue(steps.get("output"), steps.get("output")
+        .contains("step: 003:Close {closed=1} | R{S has {\"S\" where \"t\" = \"b\"}*=no, closed=0} | W{closed=1}"));
+  }
+
+  /**
+   * Two filters, a whole read and a removal over one set ({@code FilterMixed}): the 370 states that TLC finds,
+   * and the 112 complete and 898 consistent graphs of the same protocol written with one set for each class of
+   * messages that the filters tell apart and no filter ({@code FilterMixedSplit}).
+   */
+  @Test
+  public void severalReadsOfOneSet() throws Exception {
+    Map<String, String> r = filtered("FilterMixed", 9);
+    assertEquals("370", r.get("states"));
+    assertEquals("112", r.get("completeGraphs"));
+    assertEquals("898", r.get("consistentGraphs"));
+    Map<String, String> split = fine("FilterMixedSplit", 9);
+    assertEquals("370", split.get("states"));
+    assertEquals(r.get("completeGraphs"), split.get("completeGraphs"));
+    assertEquals(r.get("consistentGraphs"), split.get("consistentGraphs"));
+  }
+
+  /**
+   * Conditions that are no filter (a comparison with a variable or with an operator parameter, a disjunction)
+   * and existentials that are not evaluated on the current state (inside ENABLED, primed) read the whole set:
+   * the numbers of graphs are those without filters, and the states are the 338 that TLC finds.
+   */
+  @Test
+  public void conditionsThatAreNoFilterReadTheWholeSet() throws Exception {
+    Map<String, String> plain = fine("FilterRefused", 12);
+    Map<String, String> r = filtered("FilterRefused", 12);
+    assertEquals("338", r.get("states"));
+    assertEquals("338", plain.get("states"));
+    assertEquals(plain.get("completeGraphs"), r.get("completeGraphs"));
+    assertEquals(plain.get("consistentGraphs"), r.get("consistentGraphs"));
+  }
+
+  /**
+   * Filters at their edges: the body or the continuation uses the set again, the existential is the value of a
+   * LET used twice, a second existential stands inside the first, an element has a model value where the filter
+   * expects a string, an element is removed or tested that no state has. The states are the 4792 that TLC
+   * finds, with and without witnesses, and both checks pass. (Without the checks, to keep the test short, the
+   * mode with variables as cells is run for its states only.)
+   */
+  @Test
+  public void filtersAtTheirEdges() throws Exception {
+    assertEquals("4792", run("FilterEdges", "--bound", "12").get("states"));
+    Map<String, String> r = run("FilterEdges", "--bound", "12", "--cells", "fine", "--filters", "--footprints",
+        "20000");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("4792", r.get("states"));
+    assertEquals("0", r.get("footprint.violations"));
+    assertEquals("32146", r.get("completeGraphs"));
+    Map<String, String> w = run("FilterEdges", "--bound", "12", "--cells", "fine", "--filters", "--witnesses",
+        "--footprints", "20000");
+    assertEquals("4792", w.get("states"));
+    assertEquals("0", w.get("footprint.violations"));
+  }
+
   /** Runs a specification with cells finer than variables, the reference and the footprint check. */
   private static Map<String, String> fine(String name, int bound) throws Exception {
     Map<String, String> r = run(name, "--bound", String.valueOf(bound), "--cells", "fine", "--reference",
@@ -634,6 +731,44 @@ public class TlcSuiteTest {
     assertEquals("81", whole.get("states"));
     assertEquals("62", whole.get("completeGraphs"));
     assertEquals("398", whole.get("consistentGraphs"));
+  }
+
+  /**
+   * The filters of the form {@code m.f = c} found in the text: the longest beginning of conjuncts for an
+   * existential and a set constructor, the whole antecedent for a universal quantifier, and nothing where a
+   * conjunct uses a variable, a constant, a parameter or another bound identifier, where the body is a
+   * disjunction, or where a universal quantifier has no implication. Nothing uses the filters yet.
+   */
+  @Test
+  public void filtersFoundInTheText() throws Exception {
+    Map<String, String> r = run("Filters", "--bound", "3", "--filters-report");
+    java.util.List<String> found = new java.util.ArrayList<>();
+    for (String line : r.get("output").split("\n")) {
+      if (line.startsWith("filter: ")) {
+        found.add(line.substring(line.indexOf(' ', 8) + 1));
+      }
+    }
+    assertEquals(java.util.Arrays.asList(
+        "EXISTS \"S\" where \"t\" = \"a\"",
+        "EXISTS \"S\" where \"t\" = \"a\" and \"n\" = 1 and \"ok\" = TRUE",
+        "EXISTS \"S\" where \"t\" = \"a\" and \"n\" = 2",
+        "EXISTS S whole", "EXISTS S whole", "EXISTS S whole", "EXISTS S whole", "EXISTS S whole",
+        "EXISTS S whole", "EXISTS S whole", "EXISTS S whole", "EXISTS S whole",
+        "EXISTS \"S\" where \"t\" = \"b\"",
+        "FORALL \"S\" where \"t\" = \"a\"",
+        "FORALL \"S\" where \"t\" = \"a\" and \"n\" = 1",
+        "FORALL S whole", "FORALL S whole",
+        "SET \"S\" where \"t\" = \"a\"",
+        "SET S whole",
+        "SET \"S\" where \"t\" = \"b\"",
+        // one test on a string that contains the text of a second test, and two tests: two keys
+        "EXISTS \"S\" where \"t\" = \"a\\\" and u = \\\"b\"",
+        "EXISTS \"S\" where \"t\" = \"a\" and \"u\" = \"b\""), found);
+    Map<String, String> paxos = run("Synod", "--bound", "20", "--filters-report");
+    String o = paxos.get("output");
+    assertTrue(o, o.contains("EXISTS \"msgs\" where \"type\" = \"1a\""));
+    assertTrue(o, o.contains("EXISTS \"msgs\" where \"type\" = \"2a\""));
+    assertTrue(o, o.contains("SET \"msgs\" where \"type\" = \"1b\""));
   }
 
   /**

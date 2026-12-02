@@ -140,7 +140,7 @@ public final class RecState extends TLCState {
   }
 
   /** The name of the state variable at location {@code loc}. */
-  static String varName(int loc) {
+  public static String varName(int loc) {
     return vars[loc].getName().toString();
   }
 

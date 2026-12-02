@@ -22,7 +22,7 @@ import tlagraph.tlc.Unsupported;
  *
  * <pre>
  *   java -cp ... tlagraph.Main Spec.tla [Spec.cfg] [--bound N] [--reference] [--runs] [--steps]
- *       [--footprints N] [--cells fine [--witnesses]]
+ *       [--footprints N] [--cells fine [--witnesses] [--filters]] [--filters-report]
  * </pre>
  *
  * <p>The result is printed as lines {@code key=value} after a line {@code tlagraph:}. Because TLC keeps global
@@ -45,6 +45,13 @@ public final class Main {
 
   /** Cells finer than variables (points of functions, elements of sets); set by {@code --cells fine}. */
   static boolean fineCells;
+  /**
+   * With finer cells: an existential over a set variable that is evaluated as a predicate reads the set
+   * through its filter; {@code --filters}.
+   */
+  static boolean filters;
+  /** Print the filters found in the text of the specification; {@code --filters-report}. */
+  static boolean filtersReport;
   /** With finer cells: an existential over a set variable reads its witness only; {@code --witnesses}. */
   static boolean witnesses;
 
@@ -67,6 +74,11 @@ public final class Main {
   static Map<String, String> explore(File spec, File cfg, int bound, boolean reference, boolean printRuns,
       boolean printSteps, int footprintStates, PrintStream out) {
     TlcSystem sys = new TlcSystem(spec, cfg);
+    if (filtersReport) {
+      for (String line : sys.filterReport()) {
+        out.println("filter: " + line);
+      }
+    }
     if (!fineCells) {
       return explore(sys, bound, reference, printRuns, printSteps, footprintStates, out);
     }
@@ -74,11 +86,13 @@ public final class Main {
     // exploration starts again.
     java.util.Set<String> whole = new java.util.TreeSet<>();
     sys.witnesses(witnesses);
+    sys.filters(filters);
     while (true) {
       sys.fineCells(whole);
       try {
         Map<String, String> r = explore(sys, bound, reference, printRuns, printSteps, footprintStates, out);
         r.put("cells", "finer than variables" + (whole.isEmpty() ? "" : "; taken whole: " + whole));
+        r.put("filters", filters ? "on" : "off");
         r.put("tokens", witnesses ? "action instance, witnesses of existentials over set variables, values "
             + "written" : "action instance, values written");
         return r;
@@ -251,6 +265,12 @@ public final class Main {
           break;
         case "--runs":
           runs = true;
+          break;
+        case "--filters":
+          filters = true;
+          break;
+        case "--filters-report":
+          filtersReport = true;
           break;
         case "--steps":
           steps = true;

@@ -173,6 +173,15 @@ public final class Canon {
 
   /** The texts of the elements of a set, sorted; null for a value that is not a set. */
   public static java.util.SortedSet<String> elements(IValue value) {
+    java.util.SortedMap<String, Value> values = elementValues(value);
+    return values == null ? null : new java.util.TreeSet<>(values.keySet());
+  }
+
+  /**
+   * The elements of a set by their texts, in the order of the texts; null for a value that is not a set. Two
+   * elements with the same text are equal values, and the map keeps one of them.
+   */
+  public static java.util.SortedMap<String, Value> elementValues(IValue value) {
     Value v = (Value) value;
     if (v instanceof IntValue || v instanceof BoolValue || v instanceof StringValue || v instanceof ModelValue
         || v.toFcnRcd() != null) {
@@ -184,9 +193,10 @@ public final class Canon {
     }
     SetEnumValue se = (SetEnumValue) s;
     se.normalize();
-    java.util.TreeSet<String> out = new java.util.TreeSet<>();
+    java.util.TreeMap<String, Value> out = new java.util.TreeMap<>();
     for (int i = 0; i < se.elems.size(); i++) {
-      out.add(text(se.elems.elementAt(i)));
+      Value e = se.elems.elementAt(i);
+      out.putIfAbsent(text(e), e);
     }
     return out;
   }

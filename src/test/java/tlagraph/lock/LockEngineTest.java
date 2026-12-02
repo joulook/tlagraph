@@ -261,4 +261,25 @@ public class LockEngineTest {
     assertEquals("15780", tp.get("executions"));
     assertEquals("unknown", tp.get("allProgramGraphs"));
   }
+
+  /**
+   * The lock engine with finer cells and a set read through a filter: the guard that reads only the messages
+   * of one type locks only their presence cells. Hold and block and release before block, on the engine of this
+   * repository: the program graphs are exactly those of the separate enumeration, each once, and the complete
+   * graphs of the specification are all found.
+   */
+  @Test
+  public void finerCellsWithAFilter() throws Exception {
+    for (String form : new String[] {"--hold", "--no-hold"}) {
+      Map<String, String> r = form.equals("--hold")
+          ? spec("FilterType", "--fine-cells", "--filters", "--native", "--hold")
+          : spec("FilterType", "--fine-cells", "--filters", "--native");
+      assertEquals(form + "\n" + r.get("output"), "0", r.get("exit"));
+      assertEquals(form, "true", r.get("sound"));
+      assertEquals(form, "true", r.get("complete"));
+      assertEquals(form, "true", r.get("eachProgramGraphOnce"));
+      assertEquals(form, "true", r.get("allProgramGraphs"));
+      assertEquals(form, form.equals("--hold") ? "16" : "24", r.get("executions"));
+    }
+  }
 }

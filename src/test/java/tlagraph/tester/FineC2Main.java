@@ -43,6 +43,7 @@ public final class FineC2Main {
     while (true) {
       if (fine) {
         sys.witnesses(args.length > 5 && args[5].equals("witnesses"));
+        sys.filters(args.length > 6 && args[6].equals("filters"));
         sys.fineCells(whole);
       }
       try {

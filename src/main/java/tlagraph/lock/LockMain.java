@@ -49,6 +49,8 @@ public final class LockMain {
   private static boolean fineCells;
   /** With finer cells: an existential over a set variable reads its witness, which is part of the token. */
   private static boolean witnesses;
+  /** With finer cells: an existential evaluated as a predicate reads a set variable through its filter. */
+  private static boolean filters;
   /**
    * Set by {@code --await}: the experimental form in which a section without a step leaves no events and its thread
    * waits for a write to its lock set.
@@ -197,6 +199,9 @@ public final class LockMain {
         case "--witnesses":
           witnesses = true;
           break;
+        case "--filters":
+          filters = true;
+          break;
         case "--native":
           engine = "native";
           break;
@@ -303,6 +308,7 @@ public final class LockMain {
         // whose shape changes is taken whole, and the visit starts again.
         java.util.Set<String> whole = new java.util.TreeSet<>();
         sys.witnesses(witnesses);
+        sys.filters(filters);
         tlagraph.core.ExpandedSystem<TlcSystem.State> fine;
         while (true) {
           sys.fineCells(whole);
@@ -318,6 +324,7 @@ public final class LockMain {
         r = run(fine, new RuleSections<>(fine, global, maxStates), "from the reachable states, cells finer than "
             + "variables" + (whole.isEmpty() ? "" : " (taken whole: " + whole + ")"), bound, global, maxExecutions,
             maxSchedules, report);
+        r.put("filters", filters ? "on" : "off");
         r.put("tokens", witnesses ? "action instance, witnesses of existentials over set variables, values "
             + "written" : "action instance, values written");
       } else if (fromStates) {

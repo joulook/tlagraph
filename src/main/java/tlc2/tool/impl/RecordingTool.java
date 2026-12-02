@@ -16,6 +16,7 @@ import tlc2.tool.INextStateFunctor;
 import tlc2.tool.TLCState;
 import tlc2.tool.coverage.CostModel;
 import tlagraph.tlc.Canon;
+import tlagraph.tlc.FieldFilter;
 import tlagraph.tlc.FineWrite;
 import tlagraph.tlc.RecState;
 import tlagraph.tlc.Recorder;
@@ -279,20 +280,26 @@ public final class RecordingTool extends Tool {
     } else if (rec.shape[loc] == Recorder.SET && op == OPCODE_cup
         && (variable(r[0], c) == loc) != (variable(r[1], c) == loc)) {
       Object other = variable(r[0], c) == loc ? r[1] : r[0];
-      java.util.SortedSet<String> els = Canon.elements(this.eval((SemanticNode) other, c, s0, s1,
+      java.util.SortedMap<String, Value> els = Canon.elementValues(this.eval((SemanticNode) other, c, s0, s1,
           EvalControl.Clear, cm));
       if (els == null) {
         return false;
       }
-      fw.set.addAll(els);
+      fw.set.addAll(els.keySet());
+      for (java.util.Map.Entry<String, Value> el : els.entrySet()) {
+        rec.elements.putIfAbsent(el.getKey(), el.getValue());
+      }
     } else if (rec.shape[loc] == Recorder.SET && op == OPCODE_setdiff && variable(r[0], c) == loc
         && variable(r[1], c) != loc) {
-      java.util.SortedSet<String> els = Canon.elements(this.eval((SemanticNode) r[1], c, s0, s1,
+      java.util.SortedMap<String, Value> els = Canon.elementValues(this.eval((SemanticNode) r[1], c, s0, s1,
           EvalControl.Clear, cm));
       if (els == null) {
         return false;
       }
-      fw.removed.addAll(els);
+      fw.removed.addAll(els.keySet());
+      for (java.util.Map.Entry<String, Value> el : els.entrySet()) {
+        rec.elements.putIfAbsent(el.getKey(), el.getValue()); // a removed element may be in no state
+      }
     } else {
       return false;
     }
@@ -374,7 +381,11 @@ public final class RecordingTool extends Tool {
    * Evaluates an application as TLC does, outside the treatment of {@code UNCHANGED}. With cells finer than variables,
    * {@code f[e]}, {@code r.fld} and {@code DOMAIN f} on a function variable and {@code e \in S} and {@code e \notin S}
    * on a set variable leave the lookup of the variable out of the reads and record the point or element instead
-   * ({@code DOMAIN f} records nothing).
+   * ({@code DOMAIN f} records nothing). With filters on, a bounded existential with one bound identifier that is
+   * no tuple, over a set variable written directly, whose condition starts with comparisons of fields with
+   * literals ({@link FieldFilter}), leaves the lookup of the set by its bound out of the reads and records a read
+   * through that filter; this applies only on the current state and neither inside {@code ENABLED} nor under a
+   * prime.
    */
   @Override
   protected Value evalAppl(OpApplNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
@@ -475,7 +486,36 @@ public final class RecordingTool extends Tool {
                 // The variable was looked up on the current state: only this point or element counts.
                 Value key = op == OPCODE_rs ? (Value) args[1].getToolObject(toolId)
                     : this.eval((SemanticNode) args[op == OPCODE_fa ? 1 : 0], c, s0, s1, control, cm);
-                rec.point(loc, Canon.text(key));
+                String text = Canon.text(key);
+                rec.point(loc, text);
+                if (!function) {
+                  rec.elements.putIfAbsent(text, key); // the element may be in no state
+                }
+              }
+              return result;
+            } finally {
+              rec.suppress = oldSuppress;
+              rec.consumed = oldConsumed;
+            }
+          }
+        }
+        if (rec.filters && op == OPCODE_be && !EvalControl.isEnabled(control) && !EvalControl.isPrimed(control)) {
+          // \E m \in S : G /\ R evaluated as a predicate, with S a set variable written directly and G a filter:
+          // an element on which G is FALSE contributes nothing, so the set is read through the filter only.
+          // TLC evaluates the bound before the body, so the lookup left out is the bound's; a use of S in the
+          // body is an ordinary read of the whole set.
+          int loc = witnessed(expr, c, rec);
+          FieldFilter filter = loc < 0 ? null : FieldFilter.certify(RecState.varName(loc),
+              FieldFilter.Construct.EXISTS, (SemanticNode) expr.getArgs()[0], expr.getBdedQuantSymbolLists()[0][0]);
+          if (filter != null) {
+            int oldSuppress = rec.suppress;
+            boolean oldConsumed = rec.consumed;
+            rec.suppress = loc;
+            rec.consumed = false;
+            try {
+              Value result = evalApplImpl(expr, c, s0, s1, control, cm);
+              if (rec.consumed) {
+                rec.filtered(loc, filter);
               }
               return result;
             } finally {

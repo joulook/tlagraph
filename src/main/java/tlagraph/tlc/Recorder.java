@@ -87,6 +87,21 @@ public final class Recorder {
    */
   public final java.util.List<java.util.List<Witness>> found = new java.util.ArrayList<>();
 
+  /** True if an existential over a set variable that is evaluated as a predicate reads the set through a filter. */
+  public boolean filters;
+  /** The filtered reads so far: for a set variable, by location, the filters it was read through. */
+  public final java.util.Map<Integer, java.util.Set<FieldFilter>> filtered = new java.util.HashMap<>();
+  /**
+   * Values of elements that an evaluation named without their being in a state: elements tested for
+   * membership, added or removed. By their texts; collected until the owner of the recorder takes them.
+   */
+  public final java.util.Map<String, tlc2.value.IValue> elements = new java.util.HashMap<>();
+
+  /** Records that the set variable at {@code loc} was read through {@code filter}. */
+  public void filtered(int loc, FieldFilter filter) {
+    filtered.computeIfAbsent(loc, k -> new java.util.LinkedHashSet<>()).add(filter);
+  }
+
   /** Records a finer read of the variable at {@code loc}. */
   public void point(int loc, String key) {
     points.computeIfAbsent(loc, k -> new java.util.TreeSet<>()).add(key);
@@ -105,6 +120,7 @@ public final class Recorder {
     epoch++;
     reads.clear();
     points.clear();
+    filtered.clear();
     assignedFinely.clear();
     suppress = -1;
     consumed = false;

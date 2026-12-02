@@ -98,12 +98,14 @@ public final class ExpandedSystem<S> implements TokenSystem<S> {
       }
       for (String r : a.reads().keySet()) {
         if (Step.isFamily(r)) {
-          String prefix = Step.familyPrefix(r);
+          String prefix = a.families().prefix(r);
           for (String c : universe.tailSet(prefix)) {
             if (!c.startsWith(prefix)) {
               break;
             }
-            reads.putIfAbsent(c, absent);
+            if (a.families().inFamily(r, c)) {
+              reads.putIfAbsent(c, absent);
+            }
           }
         }
       }
