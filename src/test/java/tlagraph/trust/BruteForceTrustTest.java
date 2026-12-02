@@ -622,6 +622,18 @@ public class BruteForceTrustTest {
   }
 
   /**
+   * The counts of the profile on a program without threads: its one graph is full at once, and it was the one
+   * graph pending.
+   */
+  @Test
+  public void profileOfAProgramWithoutThreads() {
+    Program p = straight(init("x", 0), th());
+    Trust trust = new Trust(p, true, true, true, 10, g -> { }).profiling();
+    assertEquals(1, trust.run().full);
+    assertEquals(1, trust.profile().maxPending);
+  }
+
+  /**
    * A check of the enumeration itself on two writers of {@code x} and one reader: 6 graphs, derived by hand from
    * the two orders of the writes times the three writes the read can read from (the initial value, 1 or 2).
    */

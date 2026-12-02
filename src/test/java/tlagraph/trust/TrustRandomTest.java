@@ -147,6 +147,27 @@ public class TrustRandomTest {
     }
   }
 
+  /**
+   * The two random systems on which the experimental "await" form is known to lose a graph (decision trees,
+   * seeds 20263085 and 20263087): leaving out the places of an acquisition that break another changes nothing
+   * there either. In the three forms, with one lock per cell and with one lock for all, the list of full graphs
+   * is the same, in the same order, with the places built and left out.
+   */
+  @Test
+  public void placesLeftOutOnTheSystemsThatLoseAGraph() {
+    for (long seed : new long[] {20263085L, 20263087L}) {
+      TokenSystem<IntState> s = TreeSystem.random(new Random(seed));
+      for (boolean global : new boolean[] {false, true}) {
+        RuleSections<IntState> sections = new RuleSections<>(s, global, 10_000);
+        for (int form = 0; form < 3; form++) {
+          org.junit.Assert.assertEquals("seed " + seed + (global ? ", global" : ", per cell") + ", form " + form,
+              TrustSuiteTest.stream(sections, form, true, true, true, false),
+              TrustSuiteTest.stream(sections, form, true, true, true, true));
+        }
+      }
+    }
+  }
+
   /** The checks of {@link #run} on random token systems given by tables. */
   @Test
   public void randomTableSystems() {

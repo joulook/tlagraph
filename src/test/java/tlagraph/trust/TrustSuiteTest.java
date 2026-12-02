@@ -4,6 +4,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import org.junit.Test;
 import tlagraph.explore.ReferenceExplorer;
@@ -123,6 +125,68 @@ public class TrustSuiteTest {
             assertEquals(what + ": graphs dropped with the places built", built.inconsistent,
                 left.inconsistent + left.placesLeftOut);
             assertEquals(what + ": no place left out when all are built", 0, built.placesLeftOut);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * The full graphs of the program of {@code sections}, as texts, in the order in which the exploration
+   * reports them.
+   *
+   * @param form 0 for "release before block", 1 for "hold and block", 2 for the experimental "await" form
+   * @param postpone the first treatment of acquisitions
+   * @param newestHeldOnly the second treatment
+   * @param waitOnRevisit the third treatment
+   * @param leaveOut true to leave out the places of an acquisition that break another (and to check each one
+   *     left out), false to build them
+   */
+  static List<String> stream(tlagraph.lock.SectionModel sections, int form, boolean postpone,
+      boolean newestHeldOnly, boolean waitOnRevisit, boolean leaveOut) {
+    SectionProgram program = new SectionProgram(sections, form == 1);
+    if (form == 2) {
+      program.awaiting();
+    }
+    List<String> out = new ArrayList<>();
+    Trust trust = new Trust(program, postpone, newestHeldOnly, waitOnRevisit, 5_000_000,
+        g -> out.add(g.toString())).leavingOutBrokenPlaces(leaveOut);
+    if (leaveOut) {
+      trust.checkingPlacesLeftOut();
+    }
+    if (form == 2) {
+      trust.forAwait();
+    }
+    trust.run();
+    return out;
+  }
+
+  /**
+   * Leaving out the places of an acquisition that break another keeps the full graphs and their order: on every
+   * small model, with one lock per cell and with one lock for all, the list of full graphs is the same with the
+   * places built and left out, in "release before block" and "hold and block" with each of the eight settings
+   * of the three treatments, and in the "await" form with the treatments on.
+   */
+  @Test
+  public void placesLeftOutKeepTheOrderOfTheGraphs() {
+    for (Suite.Model m : Suite.models()) {
+      if (!small(m)) {
+        continue;
+      }
+      for (boolean global : new boolean[] {false, true}) {
+        RuleSections<IntState> sections = new RuleSections<>(m.system, global, 100_000);
+        for (int form = 0; form < 3; form++) {
+          for (int setting = 0; setting < 8; setting++) {
+            boolean postpone = (setting & 1) == 0;
+            boolean newest = (setting & 2) == 0;
+            boolean wait = (setting & 4) == 0;
+            if (form == 2 && setting != 0) {
+              continue;
+            }
+            String what = m.name + " form " + form + (global ? " global" : "") + " postpone=" + postpone
+                + " newestHeldOnly=" + newest + " waitOnRevisit=" + wait;
+            assertEquals(what, stream(sections, form, postpone, newest, wait, false),
+                stream(sections, form, postpone, newest, wait, true));
           }
         }
       }

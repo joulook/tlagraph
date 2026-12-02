@@ -70,8 +70,11 @@ public final class Trust {
 
   /**
    * Detailed counts and times of one exploration, collected only after {@link #profiling} was called: where the
-   * work of the exploration goes. A read or a write "with a choice" is one for which more than one graph was
-   * built. Times are in nanoseconds and include the cost of reading the clock.
+   * work of the exploration goes. A read "with a choice" is one for which more than one source was tried; a write
+   * "with a choice" is one tried at more than one place of the order of its location. The graphs that a write
+   * builds by revisiting a read are not counted as a choice. Times are in nanoseconds and include the cost of
+   * reading the clock; they overlap (the evaluations of sections, counted by the program, happen while it is
+   * asked for the next operation or inside the listener) and do not add up to the time of the exploration.
    */
   public static final class Profile {
     /** Graphs dropped as inconsistent that were built by placing the write of an acquisition without a revisit. */
@@ -219,7 +222,7 @@ public final class Trust {
    */
   public Stats run() {
     todo.clear();
-    todo.push(new Graph(program));
+    visit(new Graph(program));
     while (!todo.isEmpty()) {
       visit0(todo.pop());
     }
@@ -589,10 +592,12 @@ public final class Trust {
    * own write. So {@code a} must come right after its source. If the write that would follow it there is the
    * write of another acquisition, that one came right after the same source (or its own acquisition was already
    * broken), and putting {@code a} between the two breaks it: the graph would be dropped as inconsistent at its
-   * next visit, and with {@link #leaveOutBrokenPlaces} it is not built. In a program whose locks are released
-   * only by the thread that holds them, a write that follows a free source is always such an acquisition, so
-   * the write of an acquisition is then placed only at the end of the order of its lock. Only the place is left
-   * out: the revisits of {@code a} are found before, from the graph in which it is not placed.
+   * next visit, and with {@link #leaveOutBrokenPlaces} it is not built. That other acquisition cannot read from
+   * {@code a}: {@code a} is new, and the one read a revisit makes read from it loses its own write. In a program
+   * whose lock locations are written only by acquisitions and their properly matched releases, a write that
+   * follows a free source is always such an acquisition, so the write of an acquisition is then placed only at
+   * the end of the order of its lock. Only the place is left out: the revisits of {@code a} are found before,
+   * from the graph in which it is not placed.
    */
   private boolean atomicPlace(Graph g, Ev a, int pos) {
     Ev read = g.threads.get(a.thread).get(a.index - 1);

@@ -1,6 +1,7 @@
 package tlagraph.lock;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -280,6 +281,24 @@ public class LockEngineTest {
             + Long.parseLong(stats.get("profile.droppedAcquisitionsAfterRevisit")));
     assertEquals("108, with a choice 0", stats.get("profile.dataReads"));
     assertEquals("24, with a choice 0, with reads to revisit 0", stats.get("profile.dataWrites"));
+  }
+
+  /**
+   * {@code --stats} on a specification, whose sections are evaluated by TLC, in the experimental "await" form:
+   * the same executions, projections and counts of graphs as without it, and the evaluations of sections are
+   * counted.
+   */
+  @Test
+  public void statsOnASpecificationInTheAwaitForm() throws Exception {
+    Map<String, String> plain = spec("Fork", "--native", "--await");
+    Map<String, String> stats = spec("Fork", "--native", "--await", "--stats");
+    assertEquals(stats.get("output"), "0", stats.get("exit"));
+    for (String key : new String[] {"executions", "projections", "native.graphsVisited",
+        "native.inconsistentDropped", "native.placesLeftOut", "native.sectionsAbandoned", "native.fullGraphs"}) {
+      assertEquals(key, plain.get(key), stats.get(key));
+    }
+    assertEquals("from the text of the actions", stats.get("lockSets"));
+    assertTrue(stats.get("output"), stats.get("profile.sectionEvaluations").matches("[1-9][0-9]* by the .*"));
   }
 
   /** An action instance with a choice inside has two successors at a state: refused. */
