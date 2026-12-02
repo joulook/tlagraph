@@ -1,4 +1,7 @@
 ---- MODULE Counters ----
+\* Two counters that are incremented independently, each up to 2.
+\* The two actions never touch the same variable, so every interleaving is the same execution:
+\* the specification has 9 states, 6 maximal interleavings and one execution graph.
 EXTENDS Naturals
 VARIABLES x, y
 
