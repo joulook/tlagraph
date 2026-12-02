@@ -1,4 +1,6 @@
 ---- MODULE EnabledFrameMiss ----
+\* UNCHANGED x inside ENABLED, followed by a test of x'. The value P writes to z depends on x although P
+\* frames x. Q changes x, so the two orders of P and Q end in different states, and one violates Inv.
 EXTENDS Naturals
 VARIABLES x,y,z
 Init == x=0 /\ y=0 /\ z=0

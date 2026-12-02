@@ -11,16 +11,15 @@ import tlagraph.core.TokenSystem;
  * <p>A run is extended only at its end. An append of the action {@code a} is accepted iff, among the events of
  * the new graph that have no successor, the new event has the greatest key (token, then index). On the word of
  * actions this is the test of {@link #accepts}: every action of an event without successor that is independent
- * of {@code a} has a smaller token. The exploration, the test and their correctness are those of
- * {@code Mazurkiewicz/Tla/Enum.lean} ({@code nodes}, {@code acceptB}, {@code stepTops}, {@code mem_nodes_iff},
- * {@code enumC_spec}); this class is a transcription, and is tested against the counts proved there.
+ * of {@code a} has a smaller token. This enumeration has a machine-checked proof (every consistent graph is
+ * reached by exactly one run) for systems with a finite, fixed set of cells; the class follows the proved
+ * definitions and is tested against the numbers of graphs established there.
  *
- * <p>The theorems there are proved for a finite list of all cells, which they use for two tests only: whether
- * two actions are independent, and whether an action changes the state. For a system with a fixed set of
- * cells this class is that enumeration. For a system whose read maps may read a family of cells (see
- * {@link Step}) the two tests are decided on the family itself, which is equivalent to listing the cells of the
- * family; that the theorems carry over with these tests is argued, not proved in Lean, and is tested against
- * enumerations of all runs.
+ * <p>The proof uses the list of all cells for two tests only: whether two actions are independent, and whether
+ * an action changes the state. For a system whose read maps may read a family of cells (see {@link Step}) the
+ * two tests are decided on the family itself, which is equivalent to listing the cells of the family. That the
+ * result carries over to such systems is argued, not machine-checked, and is tested against enumerations of
+ * all runs.
  *
  * <p>No refused token leaves anything behind: eligibility is asked again at every state. The search keeps one
  * run in memory. It visits every consistent graph, complete or not, so its size is the number of consistent
@@ -65,6 +64,7 @@ public final class AppendExplorer<S> {
   public static final class BoundExceeded extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
+    /** @param bound the bound that was exceeded */
     public BoundExceeded(int bound) {
       super("a run of the exploration has more than " + bound + " steps");
     }

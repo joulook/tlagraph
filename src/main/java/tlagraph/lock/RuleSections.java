@@ -127,10 +127,12 @@ public final class RuleSections<S> implements SectionModel {
     return states;
   }
 
+  /** The name of the token that thread {@code i} runs. */
   public String threadName(int i) {
     return tokenNames.get(i);
   }
 
+  /** True if every lock set is the set of all cells. */
   public boolean global() {
     return global;
   }

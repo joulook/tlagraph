@@ -19,6 +19,10 @@ public final class RuleSystem implements TokenSystem<IntState> {
   private final List<Rule> rules;
   private final Token[] tokens;
 
+  /**
+   * @param initial the initial state
+   * @param rules the tokens, in their order
+   */
   public RuleSystem(IntState initial, Rule... rules) {
     this.initial = initial;
     this.rules = List.of(rules);

@@ -34,6 +34,7 @@ import tlc2.value.impl.Value;
 public final class Canon {
   private Canon() {}
 
+  /** The canonical text of a value: equal values have equal texts, different values different texts. */
   public static String text(IValue value) {
     StringBuilder sb = new StringBuilder();
     append(sb, (Value) value);

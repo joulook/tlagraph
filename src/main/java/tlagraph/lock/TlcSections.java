@@ -29,6 +29,10 @@ public final class TlcSections implements SectionModel {
   private final TlcSystem.State initial;
   private final List<List<String>> lockSets = new ArrayList<>();
 
+  /**
+   * @param system the system of a specification with exactly one initial state
+   * @param global true for one lock set made of all variables
+   */
   public TlcSections(TlcSystem system, boolean global) {
     this.system = system;
     List<TlcSystem.State> inits = system.initialStates();

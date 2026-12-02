@@ -37,6 +37,14 @@ public final class RecordingTool extends Tool {
    */
   public final Recorder recorder;
 
+  /**
+   * Loads a specification as TLC does.
+   *
+   * @param specDir the directory of the specification
+   * @param specFile the name of the root module, without extension
+   * @param configFile the name of the configuration, without extension
+   * @param resolver how TLC finds the files of modules
+   */
   public RecordingTool(String specDir, String specFile, String configFile, FilenameToStream resolver) {
     super(specDir, specFile, configFile, resolver, new HashMap<>());
     this.recorder = new Recorder();

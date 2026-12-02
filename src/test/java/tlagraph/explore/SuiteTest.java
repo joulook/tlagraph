@@ -13,8 +13,8 @@ import tlagraph.rules.IntState;
 import tlagraph.rules.Suite;
 
 /**
- * The append-only exploration on the models of the suite, against the numbers of
- * {@code Mazurkiewicz/Tla/Suite.lean} and against the reference enumeration.
+ * The append-only exploration on the models of the suite, against their expected numbers of graphs and against
+ * the reference enumeration.
  */
 public class SuiteTest {
 

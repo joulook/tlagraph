@@ -32,11 +32,16 @@ public final class ReferenceExplorer<S> {
   /** The number of maximal runs. */
   public long maximalRuns;
 
+  /**
+   * @param system the system whose runs are enumerated
+   * @param bound the greatest length of a run; a longer run is an error
+   */
   public ReferenceExplorer(TokenSystem<S> system, int bound) {
     this.system = system;
     this.bound = bound;
   }
 
+  /** Enumerates every run from every initial state and fills the result fields; returns this. */
   public ReferenceExplorer<S> run() {
     for (S s0 : system.initialStates()) {
       explore(s0);

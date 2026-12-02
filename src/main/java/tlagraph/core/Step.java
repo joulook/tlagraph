@@ -27,6 +27,12 @@ public final class Step<S> {
   private final SortedMap<String, Object> writes;
   private final S next;
 
+  /**
+   * @param token the token that takes the step
+   * @param reads the cells the step depends on, with the values they have
+   * @param writes the cells the step assigns, with the values assigned
+   * @param next the state after the step
+   */
   public Step(Token token, Map<String, ?> reads, Map<String, ?> writes, S next) {
     this.token = Objects.requireNonNull(token);
     this.reads = Collections.unmodifiableSortedMap(new TreeMap<>(reads));
@@ -37,14 +43,17 @@ public final class Step<S> {
     }
   }
 
+  /** The token that takes the step. */
   public Token token() {
     return token;
   }
 
+  /** The read map: every cell the step depends on, with its value (unmodifiable). */
   public SortedMap<String, Object> reads() {
     return reads;
   }
 
+  /** The write map: every cell the step assigns, with the value assigned (unmodifiable). */
   public SortedMap<String, Object> writes() {
     return writes;
   }

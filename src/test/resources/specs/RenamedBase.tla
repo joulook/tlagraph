@@ -1,4 +1,6 @@
 ---- MODULE RenamedBase ----
+\* Helper module for RenamedInstance: actions over two sets and two functions that use single points and
+\* elements, EXCEPT, unions and an existential.
 EXTENDS Naturals
 VARIABLES a, b, f, g, k
 Mv(e) == k < 3 /\ a' = b \cup {e} /\ UNCHANGED <<b, f, g>> /\ k' = k + 1

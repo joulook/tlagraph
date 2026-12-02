@@ -123,6 +123,7 @@ public final class LockMain {
     return r;
   }
 
+  /** Runs the command line described in the class comment; exit status 0 if every comparison holds. */
   public static void main(String[] args) throws Exception {
     String suite = null;
     File spec = null;

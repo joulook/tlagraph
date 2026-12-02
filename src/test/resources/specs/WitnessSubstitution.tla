@@ -1,4 +1,7 @@
 ---- MODULE WitnessSubstitution ----
+\* The set that Pick quantifies over is an expression substituted by the instantiation, not a set
+\* variable. Grow changes the only element of that expression, so P depends on all of S; one order of
+\* P and Grow violates Inv.
 EXTENDS Naturals, FiniteSets
 VARIABLES S,p
 I == INSTANCE ChooseBase WITH S <- {Cardinality(S)}, p <- p

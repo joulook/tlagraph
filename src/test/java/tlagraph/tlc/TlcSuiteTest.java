@@ -14,9 +14,9 @@ import java.util.Map;
 import org.junit.Test;
 
 /**
- * Models of the suite written in TLA+ and read through TLC, against the numbers of
- * {@code Mazurkiewicz/Tla/Suite.lean} (graphs); the expected numbers of states are those TLC finds, and the
- * expected numbers of maximal runs come from an enumeration of the runs made apart from this code.
+ * Models of the suite written in TLA+ and read through TLC, against their expected numbers of graphs; the
+ * expected numbers of states are those TLC finds, and the expected numbers of maximal runs come from an
+ * enumeration of the runs made apart from this code.
  *
  * <p>TLC keeps global tables, so every specification is explored in a process of its own, through the command
  * line {@code tlagraph.Main}.

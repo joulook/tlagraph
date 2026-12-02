@@ -1,4 +1,5 @@
 ---- MODULE SelfAssign ----
+\* x' = x is a frame, like UNCHANGED x: A neither reads nor writes x and is independent of B.
 EXTENDS Naturals
 VARIABLES x, y
 Init == x = 0 /\ y = 0

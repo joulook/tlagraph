@@ -1,4 +1,6 @@
 ---- MODULE S13 ----
+\* Mutual exclusion with a lock variable: each of two processes enters once (when the lock is free) and
+\* leaves once.
 VARIABLES pc1, pc2, l
 Init == pc1 = 0 /\ pc2 = 0 /\ l = 0
 E1 == pc1 = 0 /\ l = 0 /\ l' = 1 /\ pc1' = 1 /\ UNCHANGED pc2

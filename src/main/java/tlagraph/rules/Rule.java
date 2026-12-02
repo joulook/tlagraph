@@ -4,8 +4,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * A token given by the cells it reads and a function of their values (as {@code Tla.Rule} in
- * {@code Mazurkiewicz/Tla/Suite.lean}).
+ * A token given by the cells it reads and a function of their values.
  *
  * <p>The function is applied to the state with every cell outside {@link #reads} set to 0, so it cannot depend on
  * a cell that is not listed. It returns {@code null} if the token is not defined, otherwise the writes as pairs
@@ -16,6 +15,11 @@ public final class Rule {
   final int[] reads;
   final Function<IntState, int[][]> body;
 
+  /**
+   * @param name the name of the token
+   * @param reads the cells the function may look at
+   * @param body the function: null if the token has no step, else the writes as pairs {@code {cell, value}}
+   */
   public Rule(String name, int[] reads, Function<IntState, int[][]> body) {
     this.name = name;
     this.reads = reads.clone();

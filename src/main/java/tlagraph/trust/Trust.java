@@ -82,6 +82,14 @@ public final class Trust {
   /** A guard against a program that does not end: no graph may have more events. */
   private int maxEvents = 10_000;
 
+  /**
+   * @param program the program to explore
+   * @param postpone postpone an acquisition while the lock is held, and attempt it when nothing else can run
+   * @param newestHeldOnly a failed acquisition reads only the newest write of the lock
+   * @param waitOnRevisit an acquisition that a revisit turns into a failed one is removed, and the thread waits
+   * @param maxFull the greatest number of complete executions to report
+   * @param listener receives every complete execution
+   */
   public Trust(Program program, boolean postpone, boolean newestHeldOnly, boolean waitOnRevisit, long maxFull,
       Listener listener) {
     this.program = program;
@@ -121,6 +129,7 @@ public final class Trust {
     todo.push(g);
   }
 
+  /** Counters of the exploration so far. */
   public Stats stats() {
     return stats;
   }

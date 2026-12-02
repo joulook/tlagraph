@@ -28,8 +28,8 @@ import tlagraph.core.Step;
  * </pre>
  *
  * <p>A thread that has no step releases its locks before it blocks. With the {@code assume} before the release
- * (the thread blocks holding its locks), the threads waiting for these locks wait for ever, and JMC at the
- * pinned commit does not end such an execution: see {@code README}, "The lock engine".
+ * (the thread blocks holding its locks), the threads waiting for these locks wait for ever, and the version of
+ * JMC this project builds against does not end such an execution.
  */
 public final class LockProgram {
   private static final String OWNER = "tlagraph/lock/LockProgram$Cell";
@@ -136,6 +136,7 @@ public final class LockProgram {
     return failure;
   }
 
+  /** The program of locked sections for the given model. */
   public LockProgram(SectionModel model) {
     this.model = model;
     this.numbers = numbers(model.initial().size());

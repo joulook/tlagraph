@@ -6,14 +6,17 @@ import java.util.Arrays;
 public final class IntState {
   private final int[] v;
 
+  /** A state with the given values, cell {@code i} holding {@code values[i]}. */
   public IntState(int... values) {
     this.v = values.clone();
   }
 
+  /** The value of a cell. */
   public int get(int cell) {
     return v[cell];
   }
 
+  /** The number of cells. */
   public int size() {
     return v.length;
   }

@@ -1,4 +1,6 @@
 ---- MODULE FineEnabledKey ----
+\* As EnabledFrameMiss, with a function: the ENABLED tests a point of f' after UNCHANGED f and selects
+\* which point of f the action reads. Q changes that point, so P depends on it.
 EXTENDS Naturals
 VARIABLES f,p,q,x
 Init == f= <<0,0>> /\ p=0 /\ q=0 /\ x=0

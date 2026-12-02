@@ -11,6 +11,7 @@ public final class RefJavaOverride {
 
   private RefJavaOverride() {}
 
+  /** The Java implementation of the operator {@code Flip}: not a function of the state, so it must be refused. */
   public static Value Flip(Value v) {
     return IntValue.gen(1 + (++calls % 2));
   }

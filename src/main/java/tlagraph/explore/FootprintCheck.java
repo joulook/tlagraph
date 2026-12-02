@@ -41,6 +41,10 @@ public final class FootprintCheck<S> {
   public long pairs;
   private static final int MAX_VIOLATIONS = 20;
 
+  /**
+   * @param system the system to check
+   * @param maxStates the greatest number of reachable states to visit
+   */
   public FootprintCheck(TokenSystem<S> system, int maxStates) {
     this.system = system;
     this.maxStates = maxStates;

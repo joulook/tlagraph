@@ -1,4 +1,6 @@
 ---- MODULE FineEnabledRhs ----
+\* As EnabledFrameMiss, with a function: the ENABLED tests a point of f' after UNCHANGED f and decides the
+\* value P writes with EXCEPT. Q changes that point, so P and Q do not commute, and one order violates Inv.
 EXTENDS Naturals
 VARIABLES f,p,q
 Init == f= <<0,0>> /\ p=0 /\ q=0

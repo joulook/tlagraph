@@ -4,6 +4,7 @@ package tlagraph.tlc;
 public final class Unsupported extends RuntimeException {
   private static final long serialVersionUID = 1L;
 
+  /** @param what the construct that is not supported, as it is shown to the user */
   public Unsupported(String what) {
     super(what);
   }

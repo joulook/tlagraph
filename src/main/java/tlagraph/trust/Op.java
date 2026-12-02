@@ -36,26 +36,32 @@ public final class Op {
     this.value = value;
   }
 
+  /** A read of a location. */
   public static Op read(String loc) {
     return new Op(Kind.READ, loc, null);
   }
 
+  /** A write of a value to a location. */
   public static Op write(String loc, Object value) {
     return new Op(Kind.WRITE, loc, value);
   }
 
+  /** An acquisition of the lock at a location. */
   public static Op lock(String loc) {
     return new Op(Kind.LOCK, loc, null);
   }
 
+  /** A release of the lock at a location. */
   public static Op unlock(String loc) {
     return new Op(Kind.UNLOCK, loc, null);
   }
 
+  /** The thread stops for good. */
   public static Op block() {
     return new Op(Kind.BLOCK, null, null);
   }
 
+  /** The start of a section (used by the experimental form in which a refused section leaves no events). */
   public static Op begin() {
     return new Op(Kind.BEGIN, null, null);
   }

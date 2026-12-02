@@ -40,6 +40,12 @@ public final class Recorder {
     public final String name;
     public final String key;
 
+    /**
+     * @param node the syntax node of the existential
+     * @param loc the location of the set variable
+     * @param name the name under which the existential appears in a token
+     * @param key the canonical text of the element chosen
+     */
     public Witness(Object node, int loc, String name, String key) {
       this.node = node;
       this.loc = loc;
@@ -72,6 +78,7 @@ public final class Recorder {
   /** The number of the evaluation in progress; successor states made during it carry this number. */
   public long epoch;
 
+  /** Starts recording the evaluation of an action on the state {@code s0}; everything recorded before is dropped. */
   public void begin(RecState s0) {
     current = s0;
     epoch++;
@@ -88,6 +95,7 @@ public final class Recorder {
     active = true;
   }
 
+  /** Stops recording. */
   public void end() {
     active = false;
     inFrame = false;

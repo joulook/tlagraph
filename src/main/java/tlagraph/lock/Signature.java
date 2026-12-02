@@ -21,6 +21,7 @@ public final class Signature {
   private final SortedMap<String, List<Integer>> acquisitions = new TreeMap<>();
   private final List<List<List<Object>>> sections = new ArrayList<>();
 
+  /** An empty signature for an execution of the program of the given model. */
   public Signature(SectionModel model) {
     for (String c : model.initial().keySet()) {
       acquisitions.put(c, Collections.synchronizedList(new ArrayList<>()));

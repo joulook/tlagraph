@@ -200,6 +200,7 @@ public final class Main {
     return sb.toString();
   }
 
+  /** Runs the command line described in the class comment and exits with the status described there. */
   public static void main(String[] args) {
     File spec = null;
     File cfg = null;

@@ -4,13 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The models of the suite, as rule systems. They are the models of {@code Mazurkiewicz/Tla/Suite.lean}, with the
- * same cells, token order, read lists, guards and writes. The numbers are the numbers of graphs of the semantics
- * ({@code sem}) and of consistent graphs ({@code valid}) and the bound on the length of runs.
+ * A suite of small models, as rule systems, with their expected numbers: the number of complete graphs
+ * ({@code sem}), the number of consistent graphs ({@code valid}) and a bound on the length of runs.
  *
- * <p>Where the Lean development has a theorem for the number of consistent graphs, {@code validProved} is true.
- * The other numbers of consistent graphs have no theorem: they were obtained with {@code #eval} on the same Lean
- * definitions and are not kept in a file there; the reference enumeration of this repository gives the same.
+ * <p>The numbers of complete graphs, and the numbers of consistent graphs where {@code validProved} is true,
+ * are machine-checked results about these models. The other numbers of consistent graphs were computed, not
+ * proved; the reference enumeration of this repository gives the same.
  */
 public final class Suite {
   private Suite() {}
@@ -55,6 +54,7 @@ public final class Suite {
     return new IntState(new int[k]);
   }
 
+  /** The models of the suite, in a fixed order. */
   public static List<Model> models() {
     List<Model> m = new ArrayList<>();
 

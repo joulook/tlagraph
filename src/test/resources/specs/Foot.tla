@@ -1,4 +1,6 @@
 ---- MODULE Foot ----
+\* One action per construct, to pin down the read and write maps recorded for it: assignments, frames,
+\* primed variables, a choice, a function update, a conditional, a self-assignment and ENABLED.
 EXTENDS Naturals
 VARIABLES a, b, c, d, f, pc
 vars == <<a, b, c, d, f, pc>>

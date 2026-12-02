@@ -1,4 +1,5 @@
 ---- MODULE S5 ----
+\* P increments x and Q copies x into y: Q reads the cell P writes.
 EXTENDS Naturals
 VARIABLES p, q, x, y
 Init == p = 0 /\ q = 0 /\ x = 0 /\ y = 0

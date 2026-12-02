@@ -17,10 +17,9 @@ import java.util.SortedMap;
  *
  * (FS2) speaks of all states, reachable or not. Behind these requirements is a partial function
  * {@code ev(token, valuation)} that gives a footprint (read map, write map) also where the write map changes
- * nothing, and satisfies (FS1) and (FS2) as in {@code Mazurkiewicz/Tla/System.lean}; {@link #steps} lists
- * exactly its outcomes that change the state, once per token. An implementation that claims the theorems of
- * that development must have such a function; this interface does not show it, and {@code FootprintCheck}
- * cannot test it where no step exists.
+ * nothing, and satisfies (FS1) and (FS2); {@link #steps} lists exactly its outcomes that change the state, once
+ * per token. The correctness of the explorations assumes such a function; this interface does not show it, and
+ * {@code FootprintCheck} cannot test it where no step exists.
  *
  * <p>All methods are functions without side effects: equal states give equal lists. States are immutable. Two
  * states are equal exactly when their {@link #cells} are equal. The lists of initial states and of steps are

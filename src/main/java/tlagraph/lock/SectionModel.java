@@ -23,6 +23,11 @@ public interface SectionModel {
     public final SortedMap<String, Object> reads;
     public final SortedMap<String, Object> writes;
 
+    /**
+     * @param token the token of the step
+     * @param reads the cells the step read, with their values
+     * @param writes the cells the step writes, with their values
+     */
     public Attempt(Token token, SortedMap<String, Object> reads, SortedMap<String, Object> writes) {
       this.token = token;
       this.reads = reads;

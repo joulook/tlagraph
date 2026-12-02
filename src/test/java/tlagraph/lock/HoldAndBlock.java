@@ -18,9 +18,8 @@ import org.mpi_sws.jmc.runtime.JmcRuntimeUtils;
  * section fails its assume is blocked while it holds the lock; the other thread then waits for the lock for
  * ever.
  *
- * <p>Observed with JMC at commit c0806023 (2026-12-02): after the first thread blocks, no task can be scheduled;
- * {@code TrustStrategy.nextTask} builds a choice with no task and {@code Algo.updateExternalValue} (Algo.java:214)
- * throws a NullPointerException in the scheduler thread, which ends; the check never returns. Run with a
+ * <p>With the version of JMC this project builds against, no task can be scheduled after the first thread
+ * blocks; the scheduler thread ends with a NullPointerException and the check never returns. Run with a
  * timeout:
  *
  * <pre>

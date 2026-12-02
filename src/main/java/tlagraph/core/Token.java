@@ -10,15 +10,21 @@ public final class Token implements Comparable<Token> {
   private final int rank;
   private final String name;
 
+  /**
+   * @param rank the position of the token in the order of tokens
+   * @param name the name of the token, which tells apart tokens of equal rank
+   */
   public Token(int rank, String name) {
     this.rank = rank;
     this.name = Objects.requireNonNull(name);
   }
 
+  /** The position of the token in the order of tokens. */
   public int rank() {
     return rank;
   }
 
+  /** The name of the token. */
   public String name() {
     return name;
   }
