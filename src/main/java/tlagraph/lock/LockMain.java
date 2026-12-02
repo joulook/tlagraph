@@ -15,7 +15,8 @@ import tlagraph.tlc.TlcSystem;
  * <pre>
  *   java -cp ... tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) [--bound N]
  *       [--global] [--lock-sets-from-states] [--fine-cells [--witnesses] [--filters]]
- *       [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit] [--stats]]
+ *       [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit]
+ *           [--stats] [--all-places] [--check-places]]
  *       [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]
  * </pre>
  *
@@ -27,7 +28,10 @@ import tlagraph.tlc.TlcSystem;
  * program. {@code --bound} is the greatest length of a run of a specification (1000 if it is not given); a model
  * of the suite has its own bound, and {@code --bound} is ignored for it. {@code --stats}, also with
  * {@code --native} only, adds lines {@code profile.*} with detailed counts and times of the exploration (see
- * {@link tlagraph.trust.Trust.Profile}); it changes no result.
+ * {@link tlagraph.trust.Trust.Profile}); it changes no result. {@code --all-places} turns off the rule that
+ * the write of an acquisition is not placed where it breaks another acquisition, and {@code --check-places}
+ * checks that rule on every graph of the run (see {@link tlagraph.trust.Trust#checkingPlacesLeftOut}); both
+ * are for tests and measurements, and neither changes a result.
  *
  * <p>{@code --witnesses} and {@code --filters} refine cells finer than variables and are refused, with exit
  * status 64, without {@code --fine-cells}.
@@ -51,6 +55,13 @@ public final class LockMain {
   private static String engine = "jmc";
   /** Set by {@code --stats}: the exploration of this repository also reports detailed counts and times. */
   private static boolean stats;
+  /**
+   * Set by {@code --all-places}: the write of an acquisition is placed wherever it comes right after its source,
+   * also where that breaks another acquisition (see {@link tlagraph.trust.Trust#leavingOutBrokenPlaces}).
+   */
+  private static boolean allPlaces;
+  /** Set by {@code --check-places}: every place left out is built and checked to be inconsistent. */
+  private static boolean checkPlaces;
   /**
    * Set by {@code --hold}: the program is "hold and block" (a thread whose section has no step blocks while it holds
    * its locks) instead of "release before block".
@@ -103,6 +114,8 @@ public final class LockMain {
     LockEngine.Result res;
     tlagraph.trust.TrustEngine.Extra extra = new tlagraph.trust.TrustEngine.Extra();
     extra.profiling = stats;
+    extra.allPlaces = allPlaces;
+    extra.checkPlacesLeftOut = checkPlaces;
     if (engine.equals("native")) {
       res = tlagraph.trust.TrustEngine.explore(sections, hold, await, postpone, newestOnly, waitOnRevisit,
           maxExecutions, extra);
@@ -222,6 +235,12 @@ public final class LockMain {
         case "--stats":
           stats = true;
           break;
+        case "--all-places":
+          allPlaces = true;
+          break;
+        case "--check-places":
+          checkPlaces = true;
+          break;
         case "--await":
           await = true;
           break;
@@ -267,8 +286,8 @@ public final class LockMain {
       System.err.println("--witnesses and --filters need --fine-cells");
       System.exit(64);
     }
-    if ((hold || await || stats) && !engine.equals("native")) {
-      System.err.println("--hold, --await and --stats need --native");
+    if ((hold || await || stats || allPlaces || checkPlaces) && !engine.equals("native")) {
+      System.err.println("--hold, --await, --stats, --all-places and --check-places need --native");
       System.exit(64);
     }
     PrintStream out = System.out;
@@ -359,7 +378,7 @@ public final class LockMain {
       System.err.println("usage: tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) [--bound N]\n"
           + "    [--global] [--lock-sets-from-states] [--fine-cells [--witnesses] [--filters]]\n"
           + "    [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit]\n"
-          + "        [--stats]]\n"
+          + "        [--stats] [--all-places] [--check-places]]\n"
           + "    [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]");
       System.exit(64);
       return null;

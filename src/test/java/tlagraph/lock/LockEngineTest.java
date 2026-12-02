@@ -244,13 +244,13 @@ public class LockEngineTest {
   }
 
   /**
-   * The program forms "hold and block" and "await", and the detailed counts of {@code --stats}, exist on the
-   * engine of this repository only: without {@code --native} they are refused with exit status 64, before
-   * anything is explored.
+   * The program forms "hold and block" and "await", the detailed counts of {@code --stats} and the two options
+   * about the places of acquisitions exist on the engine of this repository only: without {@code --native} they
+   * are refused with exit status 64, before anything is explored.
    */
   @Test
   public void programFormsNeedTheNativeEngine() throws Exception {
-    for (String form : new String[] {"--hold", "--await", "--stats"}) {
+    for (String form : new String[] {"--hold", "--await", "--stats", "--all-places", "--check-places"}) {
       Map<String, String> r = spec("Fork", form);
       assertEquals(form + "\n" + r.get("output"), "64", r.get("exit"));
       assertEquals(form, null, r.get("executions"));

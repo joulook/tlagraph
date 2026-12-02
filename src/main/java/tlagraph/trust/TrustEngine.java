@@ -19,6 +19,12 @@ public final class TrustEngine {
     public long visited;
     /** Graphs dropped as inconsistent. */
     public long inconsistent;
+    /** Places of the write of an acquisition that were not built (see {@link Trust.Stats#placesLeftOut}). */
+    public long placesLeftOut;
+    /** Set by the caller before the exploration: place the write of an acquisition wherever it is atomic. */
+    public boolean allPlaces;
+    /** Set by the caller before the exploration: check that every place left out is inconsistent. */
+    public boolean checkPlacesLeftOut;
     /** Revisits considered. */
     public long revisitsConsidered;
     /** Revisits that passed the condition and were made. */
@@ -107,6 +113,10 @@ public final class TrustEngine {
       trust.profiling();
       program.counting();
     }
+    trust.leavingOutBrokenPlaces(!extra.allPlaces);
+    if (extra.checkPlacesLeftOut) {
+      trust.checkingPlacesLeftOut();
+    }
     Trust.Stats st;
     try {
       st = trust.run();
@@ -119,6 +129,7 @@ public final class TrustEngine {
     r.blocked = (int) extra.blockedResults;
     extra.visited = st.visited;
     extra.inconsistent = st.inconsistent;
+    extra.placesLeftOut = st.placesLeftOut;
     extra.revisitsConsidered = st.revisitsConsidered;
     extra.revisitsTaken = st.revisitsTaken;
     extra.rescheduled = st.rescheduled;
@@ -133,6 +144,7 @@ public final class TrustEngine {
     Map<String, String> m = new LinkedHashMap<>();
     m.put("native.graphsVisited", String.valueOf(x.visited));
     m.put("native.inconsistentDropped", String.valueOf(x.inconsistent));
+    m.put("native.placesLeftOut", String.valueOf(x.placesLeftOut));
     m.put("native.revisitsConsidered", String.valueOf(x.revisitsConsidered));
     m.put("native.revisitsTaken", String.valueOf(x.revisitsTaken));
     m.put("native.acquisitionsRescheduled", String.valueOf(x.rescheduled));

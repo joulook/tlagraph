@@ -334,7 +334,8 @@ public class BruteForceTrustTest {
   static String compare(String name, Program p, Set<String> expected, boolean postpone, boolean newest,
       boolean wait) {
     Map<String, Integer> got = new HashMap<>();
-    Trust trust = new Trust(p, postpone, newest, wait, 1_000_000, g -> got.merge(key(g), 1, Integer::sum));
+    Trust trust = new Trust(p, postpone, newest, wait, 1_000_000, g -> got.merge(key(g), 1, Integer::sum))
+        .checkingPlacesLeftOut();
     try {
       trust.run();
     } catch (RuntimeException | StackOverflowError e) {
@@ -441,6 +442,9 @@ public class BruteForceTrustTest {
           List.of(Op.lock("l"), Op.unlock("l"))))},
       {"held forever", straight(xy, th(List.of(Op.lock("l"), w("x", 1)), List.of(Op.lock("l"), w("x", 2)),
           List.of(r("x"))))},
+      {"release without acquisition", straight(xy, th(List.of(Op.unlock("l")), List.of(Op.lock("l"))))},
+      {"release without acquisition, two lockers", straight(xy, th(List.of(Op.unlock("l")),
+          List.of(Op.lock("l"), w("x", 1)), List.of(Op.lock("l"), w("x", 2))))},
     };
     List<String> failures = new ArrayList<>();
     for (Object[] c : cases) {

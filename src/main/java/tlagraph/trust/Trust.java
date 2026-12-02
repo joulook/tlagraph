@@ -56,6 +56,8 @@ public final class Trust {
     public long visited;
     /** Graphs dropped as inconsistent. */
     public long inconsistent;
+    /** Places of the write of an acquisition that were not built because the graph would be inconsistent. */
+    public long placesLeftOut;
     /** Revisits considered, and those that passed the condition. */
     public long revisitsConsidered;
     /** Revisits that passed the condition and were made. */
@@ -132,6 +134,39 @@ public final class Trust {
   private final boolean waitOnRevisit;
   /** Experimental "await" form: a lock write that revisits is marked, whatever becomes of the read. */
   private boolean pinRevisitingLockWrites;
+
+  /**
+   * True (the default) if a place of the write of an acquisition that would separate another acquisition from
+   * its source is not built; false if the write is placed wherever it comes right after its own source. See
+   * {@link #atomicPlace}.
+   */
+  private boolean leaveOutBrokenPlaces = true;
+  /**
+   * True if every place of the write of an acquisition that {@link #leaveOutBrokenPlaces} leaves out is still
+   * built and checked to be inconsistent; an exception reports one that is not. For tests.
+   */
+  private boolean checkPlacesLeftOut;
+
+  /**
+   * Chooses whether a place of the write of an acquisition that would separate another acquisition from its
+   * source is left out (the default) or built. The graphs reported are the same: such a graph is dropped as
+   * inconsistent at its next visit. One difference remains: a graph with more events than the exploration
+   * admits is reported by an exception when it is visited, so a graph that is left out cannot raise it.
+   */
+  public Trust leavingOutBrokenPlaces(boolean leaveOut) {
+    this.leaveOutBrokenPlaces = leaveOut;
+    return this;
+  }
+
+  /**
+   * Makes the exploration build every place of the write of an acquisition that it leaves out and check that
+   * the graph is inconsistent, so that a run shows, on every graph it reaches, that nothing consistent is left
+   * out. An {@link IllegalStateException} reports a consistent one.
+   */
+  public Trust checkingPlacesLeftOut() {
+    this.checkPlacesLeftOut = true;
+    return this;
+  }
 
   /** Turns on what the experimental "await" form of a program of sections needs. */
   public Trust forAwait() {
@@ -492,7 +527,7 @@ public final class Trust {
     }
     int built = 0;
     for (int pos = places; pos >= firstPlace; pos--) {
-      if (kind == Ev.LOCK_WRITE && !rightAfterItsSource(base, a, pos)) {
+      if (kind == Ev.LOCK_WRITE && !atomicPlace(base, a, pos)) {
         continue;
       }
       Graph h = copy(base);
@@ -535,7 +570,7 @@ public final class Trust {
       }
       int n = h.order(loc).size();
       for (int pos = n; pos >= 0; pos--) {
-        if (kind == Ev.LOCK_WRITE && !rightAfterItsSource(h, a, pos)) {
+        if (kind == Ev.LOCK_WRITE && !atomicPlace(h, a, pos)) {
           continue;
         }
         Graph k = copy(h);
@@ -547,15 +582,38 @@ public final class Trust {
   }
 
   /**
-   * True if place {@code pos} of the coherence order of its lock puts the lock write {@code a} right after the
-   * write its read read from: the only place at which the acquisition is atomic (any other is dropped as
-   * inconsistent at the next visit).
+   * True if the write {@code a} of an acquisition may be placed at {@code pos} in the coherence order of its
+   * lock in {@code g}, in which it is not placed yet.
+   *
+   * <p>An acquisition is atomic: no write of the lock may come between the write its read read from and its
+   * own write. So {@code a} must come right after its source. If the write that would follow it there is the
+   * write of another acquisition, that one came right after the same source (or its own acquisition was already
+   * broken), and putting {@code a} between the two breaks it: the graph would be dropped as inconsistent at its
+   * next visit, and with {@link #leaveOutBrokenPlaces} it is not built. In a program whose locks are released
+   * only by the thread that holds them, a write that follows a free source is always such an acquisition, so
+   * the write of an acquisition is then placed only at the end of the order of its lock. Only the place is left
+   * out: the revisits of {@code a} are found before, from the graph in which it is not placed.
    */
-  private static boolean rightAfterItsSource(Graph g, Ev a, int pos) {
+  private boolean atomicPlace(Graph g, Ev a, int pos) {
     Ev read = g.threads.get(a.thread).get(a.index - 1);
     List<Integer> order = g.order(a.loc);
     int before = pos == 0 ? Ev.INIT : order.get(pos - 1);
-    return before == read.rf;
+    if (before != read.rf) {
+      return false;
+    }
+    if (pos == order.size() || !leaveOutBrokenPlaces || g.get(order.get(pos)).kind != Ev.LOCK_WRITE) {
+      return true;
+    }
+    stats.placesLeftOut++;
+    if (checkPlacesLeftOut) {
+      Graph h = g.copy();
+      h.co.computeIfAbsent(a.loc, k -> new ArrayList<>()).add(pos, a.id());
+      if (h.consistent()) {
+        throw new IllegalStateException("a consistent place of an acquisition was left out: " + a + " at "
+            + pos + " in " + h);
+      }
+    }
+    return false;
   }
 
   /**

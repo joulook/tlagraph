@@ -59,6 +59,7 @@ public class RandomTrustTest {
       return null;
     }
     TrustEngine.Extra extra = new TrustEngine.Extra();
+    extra.checkPlacesLeftOut = true;
     LockEngine.Result r;
     try {
       r = TrustEngine.explore(model, hold, opt[0], opt[1], opt[2], 500_000, extra);

@@ -46,6 +46,7 @@ public class TrustRandomTest {
   private static String check(TokenSystem<IntState> s, boolean global, int form) {
     RuleSections<IntState> sections = new RuleSections<>(s, global, 10_000);
     TrustEngine.Extra extra = new TrustEngine.Extra();
+    extra.checkPlacesLeftOut = true;
     LockEngine.Result r = TrustEngine.explore(sections, form == 1, form == 2, true, true, true, MAX_GRAPHS, extra);
     if (r.limitReached) {
       return CAPPED;

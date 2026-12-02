@@ -36,7 +36,17 @@ public class TrustSuiteTest {
     /** The executions, graphs of the program and projections reported by the exploration. */
     LockEngine.Result result;
     /** The additional counters of the exploration, among them the full graphs reached and those left out. */
+    TrustEngine.Extra extra = checking();
+  }
+
+  /**
+   * Counters for an exploration that also builds every place of an acquisition it leaves out and fails if one is
+   * consistent, so that every test of this class checks that rule on all the graphs it reaches.
+   */
+  private static TrustEngine.Extra checking() {
     TrustEngine.Extra extra = new TrustEngine.Extra();
+    extra.checkPlacesLeftOut = true;
+    return extra;
   }
 
   /**
@@ -73,6 +83,50 @@ public class TrustSuiteTest {
     assertTrue(what + ": a complete graph that is no projection",
         o.result.projections.keySet().containsAll(ref.complete));
     return o;
+  }
+
+  /**
+   * The places of the write of an acquisition that the exploration leaves out change no result. On every small
+   * model, in the three forms of the program, with one lock per cell and with one lock for all, and with the
+   * three treatments on and off: with the places built ({@code allPlaces}) and left out, the graphs of the
+   * program with their numbers, the projections with theirs, the executions and the consistent graphs visited
+   * are equal; and the graphs dropped as inconsistent with the places built are those dropped without them
+   * plus the places left out.
+   */
+  @Test
+  public void placesLeftOutChangeNoResult() {
+    for (Suite.Model m : Suite.models()) {
+      if (!small(m)) {
+        continue;
+      }
+      for (int form = 0; form < 3; form++) {
+        for (boolean global : new boolean[] {false, true}) {
+          for (boolean treatments : new boolean[] {true, false}) {
+            if (form == 2 && !treatments) {
+              continue; // the "await" form is defined with the treatments
+            }
+            RuleSections<IntState> sections = new RuleSections<>(m.system, global, 100_000);
+            TrustEngine.Extra built = new TrustEngine.Extra();
+            built.allPlaces = true;
+            TrustEngine.Extra left = checking();
+            LockEngine.Result a = TrustEngine.explore(sections, form == 1, form == 2, treatments, treatments,
+                treatments, 5_000_000, built);
+            LockEngine.Result b = TrustEngine.explore(sections, form == 1, form == 2, treatments, treatments,
+                treatments, 5_000_000, left);
+            String what = m.name + " form " + form + (global ? " global" : "") + " treatments=" + treatments;
+            assertFalse(what + ": limit", a.limitReached || b.limitReached);
+            assertEquals(what + ": graphs of the program", a.programGraphs, b.programGraphs);
+            assertEquals(what + ": projections", a.projections, b.projections);
+            assertEquals(what + ": executions", a.executions, b.executions);
+            assertEquals(what + ": consistent graphs visited", built.visited, left.visited);
+            assertEquals(what + ": full graphs", built.fullGraphs, left.fullGraphs);
+            assertEquals(what + ": graphs dropped with the places built", built.inconsistent,
+                left.inconsistent + left.placesLeftOut);
+            assertEquals(what + ": no place left out when all are built", 0, built.placesLeftOut);
+          }
+        }
+      }
+    }
   }
 
   /** True for every model of the suite except the two-phase commit models {@code S14} and {@code TP3}. */
@@ -190,7 +244,7 @@ public class TrustSuiteTest {
           continue;
         }
         RuleSections<IntState> sections = new RuleSections<>(m.system, global, 100_000);
-        TrustEngine.Extra extra = new TrustEngine.Extra();
+        TrustEngine.Extra extra = checking();
         LockEngine.Result r = TrustEngine.explore(sections, false, true, true, true, true, 5_000_000, extra);
         String what = m.name + (global ? " global" : "");
         assertFalse(what, r.limitReached);
@@ -237,7 +291,7 @@ public class TrustSuiteTest {
       }
     };
     for (boolean hold : new boolean[] {false, true}) {
-      LockEngine.Result r = TrustEngine.explore(model, hold, true, true, true, 100, new TrustEngine.Extra());
+      LockEngine.Result r = TrustEngine.explore(model, hold, true, true, true, 100, checking());
       assertEquals(SerialSchedules.of(model, 100, hold), r.programGraphs.keySet());
     }
   }
@@ -296,7 +350,7 @@ public class TrustSuiteTest {
     for (Suite.Model m : Suite.models()) {
       if (m.name.equals("S14")) {
         RuleSections<IntState> sections = new RuleSections<>(m.system, false, 100_000);
-        TrustEngine.Extra extra = new TrustEngine.Extra();
+        TrustEngine.Extra extra = checking();
         LockEngine.Result r = TrustEngine.explore(sections, true, true, true, true, 5_000_000, extra);
         assertEquals(6341, r.executions);
         assertEquals(6341, r.programGraphs.size());
