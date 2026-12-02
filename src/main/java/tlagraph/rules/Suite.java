@@ -12,17 +12,32 @@ import java.util.List;
  * proved; the reference enumeration of this repository gives the same.
  */
 public final class Suite {
+  /** Not instantiated: the class has static members only. */
   private Suite() {}
 
   /** A model with its expected numbers. */
   public static final class Model {
+    /** The name of the model, used to print it. */
     public final String name;
+    /** The model as a rule system. */
     public final RuleSystem system;
+    /** An upper bound on the length of every run of the model. */
     public final int bound;
+    /** The expected number of complete graphs (the semantics of the model). */
     public final long sem;
+    /** The expected number of consistent graphs, the empty one included. */
     public final long valid;
+    /** True if {@link #valid} is a machine-checked result; false if it was computed only. */
     public final boolean validProved;
 
+    /**
+     * @param name the name of the model
+     * @param system the model
+     * @param bound an upper bound on the length of runs
+     * @param sem the expected number of complete graphs
+     * @param valid the expected number of consistent graphs
+     * @param validProved whether {@code valid} is machine-checked
+     */
     Model(String name, RuleSystem system, int bound, long sem, long valid, boolean validProved) {
       this.name = name;
       this.system = system;
@@ -32,16 +47,21 @@ public final class Suite {
       this.validProved = validProved;
     }
 
+    /** Returns the name of the model. */
     @Override
     public String toString() {
       return name;
     }
   }
 
+  /** The cells a rule reads, written as a list of arguments. */
   private static int[] r(int... cells) {
     return cells;
   }
 
+  /**
+   * The writes of a rule from a flat list {@code cell1, value1, cell2, value2, ...}, as pairs {@code {cell, value}}.
+   */
   private static int[][] w(int... pairs) {
     int[][] out = new int[pairs.length / 2][];
     for (int i = 0; i < out.length; i++) {
@@ -50,6 +70,7 @@ public final class Suite {
     return out;
   }
 
+  /** The state with {@code k} cells, all holding 0. */
   private static IntState zero(int k) {
     return new IntState(new int[k]);
   }

@@ -32,6 +32,7 @@ import tlc2.value.impl.Value;
  * A value that is none of these (an operator, a value of a Java module) is refused.
  */
 public final class Canon {
+  /** Not instantiated: the class has static members only. */
   private Canon() {}
 
   /** The canonical text of a value: equal values have equal texts, different values different texts. */
@@ -86,6 +87,7 @@ public final class Canon {
     return out;
   }
 
+  /** Appends {@code s} in double quotes, with every {@code "} and {@code \} preceded by {@code \}. */
   private static void quote(StringBuilder sb, String s) {
     sb.append('"');
     for (int i = 0; i < s.length(); i++) {
@@ -98,6 +100,11 @@ public final class Canon {
     sb.append('"');
   }
 
+  /**
+   * Appends the canonical text of {@code v}, as described in the class comment.
+   *
+   * @throws Unsupported if the value is not an atom, a function or a set
+   */
   private static void append(StringBuilder sb, Value v) {
     if (v instanceof IntValue) {
       sb.append(((IntValue) v).val);

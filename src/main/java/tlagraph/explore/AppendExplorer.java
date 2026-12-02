@@ -53,6 +53,7 @@ public final class AppendExplorer<S> {
     /** The greatest length of a run. */
     public int maxLength;
 
+    /** A one-line summary of all the counters, for logs. */
     @Override
     public String toString() {
       return "nodes=" + nodes + " complete=" + complete + " tried=" + tried + " rejected=" + rejected
@@ -62,6 +63,7 @@ public final class AppendExplorer<S> {
 
   /** Thrown when a run exceeds the bound on its length: the system is not bounded by it. */
   public static final class BoundExceeded extends RuntimeException {
+    /** Serialization version of the exception class. */
     private static final long serialVersionUID = 1L;
 
     /** @param bound the bound that was exceeded */
@@ -70,9 +72,13 @@ public final class AppendExplorer<S> {
     }
   }
 
+  /** The token system explored. */
   private final TokenSystem<S> system;
+  /** The greatest admitted number of steps of a run. */
   private final int bound;
+  /** The receiver of every run and every maximal run. */
   private final Visitor<S> visitor;
+  /** The counters of this exploration, updated as it proceeds. */
   private final Stats stats = new Stats();
 
   /**
@@ -91,7 +97,10 @@ public final class AppendExplorer<S> {
     return stats;
   }
 
-  /** Explores from every initial state. The depth-first search keeps its own stack, so a long run is no deep recursion. */
+  /**
+   * Explores from every initial state. The depth-first search keeps its own stack, so a long run is no deep
+   * recursion.
+   */
   public Stats run() {
     for (S s0 : system.initialStates()) {
       explore(s0);
@@ -126,11 +135,19 @@ public final class AppendExplorer<S> {
 
   /** One node of the search: a state with its steps, the next step to try, and the tops of the run so far. */
   private static final class Frame<S> {
+    /** The steps at the state of this node, one per eligible token, in the order the system lists them. */
     final List<Step<S>> steps;
+    /** The actions of the events without successor in the graph of the run that ends at this node. */
     final List<Step<S>> tops;
+    /** The index in {@link #steps} of the next step to try. */
     int next;
+    /** True once some step of this node has been accepted; a node left with this false is a dead end. */
     boolean any;
 
+    /**
+     * @param steps the steps at the state of the node
+     * @param tops the actions of the events without successor of the run that ends at the node
+     */
     Frame(List<Step<S>> steps, List<Step<S>> tops) {
       this.steps = steps;
       this.tops = tops;
@@ -159,6 +176,10 @@ public final class AppendExplorer<S> {
     return new Frame<>(steps, tops);
   }
 
+  /**
+   * Explores, depth first, every accepted run from the initial state {@code s0}, keeping the run and a stack of frames
+   * of its own. Raises {@link BoundExceeded} when an accepted append would make a run longer than the bound.
+   */
   private void explore(S s0) {
     List<Step<S>> run = new ArrayList<>();
     ArrayList<Frame<S>> stack = new ArrayList<>();

@@ -40,14 +40,30 @@ import tlagraph.tlc.Unsupported;
  * of invariants and twenty of footprints are printed, and {@code invariantViolations} counts those printed.
  */
 public final class Main {
+  /** Not instantiated: the class has static members only. */
   private Main() {}
 
-  /** The result of one exploration, as printed. */
   /** Cells finer than variables (points of functions, elements of sets); set by {@code --cells fine}. */
   static boolean fineCells;
   /** With finer cells: an existential over a set variable reads its witness only; {@code --witnesses}. */
   static boolean witnesses;
 
+  /**
+   * Explores a specification and returns the result lines, in print order, as a map from key to value; the key
+   * {@code status} holds the exit status. With finer cells, a variable that stops having the shape its cells
+   * were built for is taken whole and the exploration starts again, until no variable changes shape.
+   *
+   * @param spec the {@code .tla} file
+   * @param cfg the TLC configuration file
+   * @param bound the greatest admitted length of a run
+   * @param reference also run the reference enumeration and compare its graphs and states with the exploration
+   * @param printRuns print every complete run, as a line {@code run:} with its token names
+   * @param printSteps print the steps at every initial state before exploring
+   * @param footprintStates if positive, run the footprint check on at most this many reachable states
+   * @param out where the optional lines are printed
+   * @throws AppendExplorer.BoundExceeded if a run is longer than {@code bound} and nothing was found before
+   * @throws Unsupported if the specification uses something that is refused
+   */
   static Map<String, String> explore(File spec, File cfg, int bound, boolean reference, boolean printRuns,
       boolean printSteps, int footprintStates, PrintStream out) {
     TlcSystem sys = new TlcSystem(spec, cfg);
@@ -74,6 +90,13 @@ public final class Main {
     }
   }
 
+  /**
+   * Explores the system {@code sys} with the cells it is configured with, and collects the counts, the invariant
+   * violations, the deadlocks and the results of the requested checks into result lines. If the bound is exceeded after
+   * an invariant violation or a counted deadlock was found, the counts are those of the partial exploration and
+   * {@code boundExceeded} is true; otherwise the exception propagates. The parameters are those of
+   * {@link #explore(File, File, int, boolean, boolean, boolean, int, PrintStream)}.
+   */
   private static Map<String, String> explore(TlcSystem sys, int bound, boolean reference, boolean printRuns,
       boolean printSteps, int footprintStates, PrintStream out) {
     if (printSteps) {
@@ -93,6 +116,10 @@ public final class Main {
     boolean boundExceeded = false;
     AppendExplorer<TlcSystem.State> explorer =
         new AppendExplorer<>(sys, bound, new AppendExplorer.Visitor<TlcSystem.State>() {
+      /**
+       * Adds the last state of the run to the states found and, the first time it is found, records the
+       * invariants it violates (at most ten violations in all); with {@code reference}, keeps the graph.
+       */
       @Override
       public void onNode(TlcSystem.State s0, List<Step<TlcSystem.State>> run, TlcSystem.State s) {
         if (states.add(sys.cells(s))) {
@@ -107,6 +134,10 @@ public final class Main {
         }
       }
 
+      /**
+       * Counts the run as a deadlock if its last state has no successor at all; with {@code reference},
+       * keeps the graph; with {@code printRuns}, prints the run.
+       */
       @Override
       public void onComplete(TlcSystem.State s0, List<Step<TlcSystem.State>> run, TlcSystem.State s) {
         if (sys.isDeadlock(s)) {
@@ -189,6 +220,7 @@ public final class Main {
     return r;
   }
 
+  /** The token names of the steps of a run, separated by {@code " ; "}. */
   private static String names(List<Step<TlcSystem.State>> run) {
     StringBuilder sb = new StringBuilder();
     for (Step<TlcSystem.State> a : run) {
@@ -281,6 +313,10 @@ public final class Main {
     }
   }
 
+  /**
+   * Prints the result of a failed exploration (the message, the class of the exception and the status) after a line
+   * {@code tlagraph:}, and exits with {@code status}.
+   */
   private static void fail(PrintStream out, RuntimeException e, int status) {
     out.println("tlagraph:");
     out.println("error=" + String.valueOf(e.getMessage()).replace('\n', ' '));
@@ -304,6 +340,7 @@ public final class Main {
     return 0;
   }
 
+  /** Prints the usage line to standard error and exits with status 64. */
   private static void usage() {
     System.err.println("usage: tlagraph.Main Spec.tla [Spec.cfg] [--bound N] [--reference] [--runs] [--steps] [--footprints N]");
     System.exit(64);

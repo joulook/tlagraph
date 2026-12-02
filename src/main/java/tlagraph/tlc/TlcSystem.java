@@ -74,9 +74,12 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
 
   /** A state: TLC's state with its canonical text. */
   public static final class State {
+    /** TLC's state, detached from any evaluation. */
     final RecState rec;
+    /** The canonical text of the state, which decides equality. */
     private final String text;
 
+    /** @param rec TLC's state, which is not modified afterwards */
     State(RecState rec) {
       this.rec = rec;
       this.text = rec.text();
@@ -90,30 +93,46 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
       return this;
     }
 
+    /** Two states are equal iff their canonical texts are equal, that is iff their variables have equal values. */
     @Override
     public boolean equals(Object o) {
       return o instanceof State && text.equals(((State) o).text);
     }
 
+    /** The hash code of the canonical text. */
     @Override
     public int hashCode() {
       return text.hashCode();
     }
 
+    /** Returns the canonical text of the state. */
     @Override
     public String toString() {
       return text;
     }
   }
 
+  /** TLC's tool for the specification, with the recorder. */
   private final RecordingTool tool;
+  /** The action instances of the specification, as TLC splits the next-state relation; a token's rank is its index. */
   private final Action[] actions;
+  /** The name of every action instance: its index in three digits, its name and the values of its parameters. */
   private final String[] actionNames;
+  /** False if the configuration says {@code CHECK_DEADLOCK FALSE}. */
   private final boolean checkDeadlock;
+  /**
+   * The variables, by location, looked up as reads during the last evaluation of an action instance (see
+   * {@link #lastReads()}).
+   */
   private BitSet lastReads = new BitSet();
+  /**
+   * The variables, by location, assigned in some successor of the last evaluation of an action instance (see
+   * {@link #lastWrites()}).
+   */
   private BitSet lastWrites = new BitSet();
   /** The values met so far, by canonical text: to make a state from the texts of a valuation. */
   private final Map<String, IValue> pool = new HashMap<>();
+  /** The number of evaluations of an action instance on a state so far (see {@link #evaluations()}). */
   private long evaluations;
 
   /**
@@ -175,6 +194,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     }
   }
 
+  /** {@code name} without the extension {@code ext}, if it ends with it. */
   private static String strip(String name, String ext) {
     return name.endsWith(ext) ? name.substring(0, name.length() - ext.length()) : name;
   }
@@ -194,6 +214,12 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     return evaluations;
   }
 
+  /**
+   * Returns the initial states TLC computes, without repetition, each evaluated completely. Their values are remembered
+   * for {@link #stateWith}.
+   *
+   * @throws IllegalStateException if an initial state leaves a variable without value
+   */
   @Override
   public List<State> initialStates() {
     StateVec init = tool.getInitStates();
@@ -215,14 +241,26 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
 
   /** One successor as TLC produced it, with what was recorded for it. */
   private static final class Emitted {
+    /** The successor, detached from the evaluation. */
     final RecState next;
+    /** The variables, by location, read as a whole from the start of the evaluation up to this successor. */
     final BitSet reads;
     /** Finer reads (points of functions, elements of sets), by location; see {@link Recorder#points}. */
     final Map<Integer, Set<String>> points = new HashMap<>();
+    /**
+     * The variables, by location, whose assignment was taken as a finer write, so that their whole lookup was left out
+     * of {@link #reads}.
+     */
     final BitSet assignedFinely;
     /** The witnesses of the existentials over set variables that the successor was found with, as text. */
     final String witness;
 
+    /**
+     * Copies what the recorder holds when the successor is produced.
+     *
+     * @param next the successor, already detached
+     * @param rec the recorder of the evaluation in progress
+     */
     Emitted(RecState next, Recorder rec) {
       this.next = next;
       this.reads = (BitSet) rec.reads.clone();
@@ -241,9 +279,15 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
 
   /** Thrown when a variable taken as a function or a set stops being one, or a function changes its domain. */
   public static final class ShapeChanged extends RuntimeException {
+    /** Serialization version of the exception class. */
     private static final long serialVersionUID = 1L;
+    /** The name of the variable that changed its shape; it is to be taken whole. */
     public final String variable;
 
+    /**
+     * @param variable the name of the variable
+     * @param why what the variable was and the value it has now
+     */
     ShapeChanged(String variable, String why) {
       super("the variable " + variable + " cannot have cells of its own: " + why);
       this.variable = variable;
@@ -256,11 +300,17 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
    * quotes, a model value with a mark), so no variable and no point of a function can have them.
    */
   public static final String ABSENT = "no";
+  /** The value of the cell of an element that is in a set. */
   private static final String PRESENT = "yes";
 
   /** With cells finer than variables: per variable its shape, and for a function the texts of its domain. */
   private byte[] shape;
+  /**
+   * For a variable with one cell per point: the texts of the points of its domain, by location; null for the other
+   * variables.
+   */
   private List<Set<String>> domain;
+  /** The names of the variables kept as one cell each, whatever their values. */
   private final Set<String> keptWhole = new HashSet<>();
 
   /**
@@ -312,6 +362,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     tool.recorder.witnesses = witnesses;
   }
 
+  /** True if existentials over set variables are followed witness by witness (see {@link #witnesses(boolean)}). */
   private boolean witnesses;
 
   /**
@@ -330,15 +381,18 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     return shape != null;
   }
 
+  /** {@link #ABSENT} with cells finer than variables; null with one cell per variable, where no cell is left out. */
   @Override
   public Object absent() {
     return shape == null ? null : ABSENT;
   }
 
+  /** The name of the cell of the point {@code key} of the function variable at {@code v}: {@code f[key]}. */
   private static String point(int v, String key) {
     return RecState.varName(v) + "[" + key + "]";
   }
 
+  /** The name of the cell of the element {@code el} of the set variable at {@code v}: {@code S has el}. */
   private static String element(int v, String el) {
     return RecState.varName(v) + " has " + el;
   }
@@ -358,6 +412,11 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     return pts;
   }
 
+  /**
+   * The texts of the elements of a set variable in a state; fails if it is no longer a set.
+   *
+   * @throws ShapeChanged if the value of the variable is not a set
+   */
   private java.util.SortedSet<String> elementsOf(RecState r, int v) {
     java.util.SortedSet<String> els = Canon.elements(r.value(v));
     if (els == null) {
@@ -564,6 +623,11 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     lastWrites = written;
     Recorder rec = tool.recorder;
     INextStateFunctor f = new INextStateFunctor() {
+      /**
+       * Keeps a successor that TLC produced with all the witnesses this evaluation follows: evaluates it
+       * completely (as a read, not a frame), notes the variables it writes, and records it with a copy of
+       * what the recorder holds at this point.
+       */
       @Override
       public Object addElement(TLCState s0, Action a, TLCState s1) {
         if (rec.witnessDepth != rec.follow.size()) {
@@ -610,6 +674,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     return out;
   }
 
+  /** Returns the steps of every action instance at the state, in the order of the instances (see {@link #stepsOf}). */
   @Override
   public List<Step<State>> steps(State s) {
     List<Step<State>> out = new ArrayList<>();
@@ -690,6 +755,11 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     return out;
   }
 
+  /**
+   * Returns the valuation of the state: with one cell per variable, the canonical text of every variable; with finer
+   * cells, the text of every point of a function variable and {@link #PRESENT} for every element of a set variable
+   * (absent elements have no entry), and the text of every other variable.
+   */
   @Override
   public SortedMap<String, Object> cells(State s) {
     TreeMap<String, Object> out = new TreeMap<>();
@@ -709,6 +779,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     return out;
   }
 
+  /** Returns the canonical text of the state. */
   @Override
   public String render(State s) {
     return s.toString();

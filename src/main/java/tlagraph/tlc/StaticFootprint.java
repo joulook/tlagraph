@@ -29,10 +29,17 @@ import tlc2.tool.ToolGlobals;
  * every step it takes.
  */
 final class StaticFootprint {
+  /** The number of TLC's tool, under which TLC stores the definitions the configuration substitutes. */
   private final int toolId;
+  /** The names of the variables found so far, sorted. */
   private final SortedSet<String> variables = new TreeSet<>();
+  /**
+   * The nodes already walked, by identity, so that every node, and every definition reached more than once, is walked
+   * only once.
+   */
   private final IdentityHashMap<SemanticNode, Boolean> seen = new IdentityHashMap<>();
 
+  /** @param toolId the number of TLC's tool */
   private StaticFootprint(int toolId) {
     this.toolId = toolId;
   }
@@ -44,6 +51,10 @@ final class StaticFootprint {
     return f.variables;
   }
 
+  /**
+   * Walks the node {@code n} and its children, once per node: records the variables applied or passed, enters the
+   * definitions they reach, and skips an {@code UNCHANGED} whose argument is a frame.
+   */
   private void walk(SemanticNode n) {
     if (n == null || seen.put(n, Boolean.TRUE) != null) {
       return;

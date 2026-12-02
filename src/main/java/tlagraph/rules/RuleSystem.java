@@ -10,13 +10,16 @@ import tlagraph.core.Token;
 import tlagraph.core.TokenSystem;
 
 /**
- * The token system of a list of rules, with one initial state (as {@code Tla.ofRules}). The order of the tokens
+ * The token system of a list of rules, with one initial state. The order of the tokens
  * is the order of the rules. Footprint soundness holds by construction, because a rule's function sees only the cells
  * it lists, provided that function is total and deterministic, has no side effects, and names valid cells.
  */
 public final class RuleSystem implements TokenSystem<IntState> {
+  /** The single initial state. */
   private final IntState initial;
+  /** The rules, in the order of their tokens. */
   private final List<Rule> rules;
+  /** The token of every rule: rule {@code i} has rank {@code i} and the name of the rule. */
   private final Token[] tokens;
 
   /**
@@ -32,11 +35,17 @@ public final class RuleSystem implements TokenSystem<IntState> {
     }
   }
 
+  /** Returns a list holding the single initial state. */
   @Override
   public List<IntState> initialStates() {
     return Collections.singletonList(initial);
   }
 
+  /**
+   * Applies every rule to the state with its unlisted cells set to 0. A rule has a step if its function gives writes
+   * and at least one of them changes the state. The read map lists every cell of the rule with its value; the write map
+   * keeps the first value given for each cell.
+   */
   @Override
   public List<Step<IntState>> steps(IntState s) {
     List<Step<IntState>> out = new ArrayList<>();
@@ -72,6 +81,7 @@ public final class RuleSystem implements TokenSystem<IntState> {
     return out;
   }
 
+  /** Returns the value of every cell, by cell name. */
   @Override
   public SortedMap<String, Object> cells(IntState s) {
     TreeMap<String, Object> out = new TreeMap<>();
@@ -81,6 +91,10 @@ public final class RuleSystem implements TokenSystem<IntState> {
     return out;
   }
 
+  /**
+   * The name of cell {@code c}: the letter {@code c} followed by its number in three digits, so that names sort like
+   * numbers.
+   */
   private static String cell(int c) {
     return String.format("c%03d", c);
   }

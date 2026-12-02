@@ -30,16 +30,22 @@ import util.UniqueString;
  * of a later evaluation.
  */
 public final class RecState extends TLCState {
+  /** Serialization version of the state class. */
   private static final long serialVersionUID = 1L;
 
+  /** The kind of a variable that has no value in this state. */
   static final byte NONE = 0;
+  /** The kind of a variable bound outside the treatment of {@code UNCHANGED}: a write. */
   static final byte WRITE = 1;
+  /** The kind of a variable bound by the treatment of {@code UNCHANGED}: carried over from the current state. */
   static final byte FRAME = 2;
 
   /** The recorder of the tool in use, or null. */
   static Recorder recorder;
 
+  /** The value of every variable, indexed by TLC's location of the variable; null for a variable not bound yet. */
   private final IValue[] values;
+  /** How every variable got its value, indexed by location: {@link #NONE}, {@link #WRITE} or {@link #FRAME}. */
   private final byte[] kind;
   /** For a variable assigned by a finer write (see {@link FineWrite}): what it writes; else null. */
   private FineWrite[] fine;
@@ -48,11 +54,19 @@ public final class RecState extends TLCState {
   /** For a successor under construction and its copies: the number of the evaluation that made it; else 0. */
   private long epoch;
 
+  /**
+   * @param values the values of the variables, used without a copy
+   * @param kind how each variable got its value, used without a copy
+   */
   private RecState(IValue[] values, byte[] kind) {
     this.values = values;
     this.kind = kind;
   }
 
+  /**
+   * Makes {@code child} a copy of this state for the recorder: it gets the same root (this state, if this is not a
+   * copy), the same evaluation number and a copy of the finer writes. Returns {@code child}.
+   */
   private RecState derived(RecState child) {
     child.root = root != null ? root : this;
     child.epoch = epoch;
@@ -109,22 +123,30 @@ public final class RecState extends TLCState {
     TLCState.Empty = new RecState(new IValue[n], new byte[n]);
   }
 
+  /** The number of state variables of the specification. */
   static int varCount() {
     return vars.length;
   }
 
+  /** The name of the state variable at location {@code loc}. */
   static String varName(int loc) {
     return vars[loc].getName().toString();
   }
 
+  /** The value of the variable at {@code loc}, or null; unlike {@link #lookup}, never recorded as a read. */
   IValue value(int loc) {
     return values[loc];
   }
 
+  /** How the variable at {@code loc} got its value: {@link #NONE}, {@link #WRITE} or {@link #FRAME}. */
   byte kind(int loc) {
     return kind[loc];
   }
 
+  /**
+   * Returns a state without values; while an action is evaluated it carries the number of the evaluation, so that
+   * lookups on it count as lookups on a successor under construction.
+   */
   @Override
   public TLCState createEmpty() {
     int n = vars.length;
@@ -136,6 +158,11 @@ public final class RecState extends TLCState {
     return s;
   }
 
+  /**
+   * Binds the variable {@code name}: a write, or a frame while TLC treats {@code UNCHANGED}. If a finer write is
+   * pending for this variable (and no {@code UNCHANGED} is treated), it is attached to the variable and the recorder's
+   * pending write is cleared; otherwise any finer write attached earlier is dropped.
+   */
   @Override
   public TLCState bind(UniqueString name, IValue value) {
     int loc = name.getVarLoc();
@@ -158,11 +185,17 @@ public final class RecState extends TLCState {
     return this;
   }
 
+  /**
+   * Not used by the evaluation this class serves.
+   *
+   * @throws UnsupportedOperationException always
+   */
   @Override
   public TLCState bind(SymbolNode id, IValue value) {
     throw new UnsupportedOperationException("bind by symbol node");
   }
 
+  /** Takes the value of the variable {@code name} away; it has no kind and no finer write any more. */
   @Override
   public TLCState unbind(UniqueString name) {
     int loc = name.getVarLoc();
@@ -174,6 +207,12 @@ public final class RecState extends TLCState {
     return this;
   }
 
+  /**
+   * Returns the value of {@code var} (null for a name that is not a state variable) and records the lookup as the class
+   * comment describes: on the current state or a copy of it, a read unless {@code UNCHANGED} is treated or the lookup
+   * is part of a finer access; on a successor of the evaluation in progress, a read of a framed variable outside
+   * {@code UNCHANGED}, of a written variable inside it, and of a variable assigned by a finer write.
+   */
   @Override
   public IValue lookup(UniqueString var) {
     int loc = var.getVarLoc();
@@ -206,17 +245,23 @@ public final class RecState extends TLCState {
     return v;
   }
 
+  /** True if {@code var} is a state variable with a value in this state. Not a read. */
   @Override
   public boolean containsKey(UniqueString var) {
     int loc = var.getVarLoc();
     return loc >= 0 && values[loc] != null;
   }
 
+  /** A shallow copy that keeps the relation to the original: lookups on it are recorded as on the original. */
   @Override
   public TLCState copy() {
     return copy(derived(new RecState(values.clone(), kind.clone())));
   }
 
+  /**
+   * A copy with deep copies of the values that keeps the relation to the original: lookups on it are recorded as on the
+   * original.
+   */
   @Override
   public TLCState deepCopy() {
     IValue[] vals = new IValue[values.length];
@@ -228,11 +273,13 @@ public final class RecState extends TLCState {
     return deepCopy(derived(new RecState(vals, kind.clone())));
   }
 
+  /** Adds a copy of this state, which keeps the relation to this state, to {@code states}. */
   @Override
   public StateVec addToVec(StateVec states) {
     return states.addElement(this.copy());
   }
 
+  /** Normalizes every value that is bound. */
   @Override
   public void deepNormalize() {
     for (IValue v : values) {
@@ -242,6 +289,7 @@ public final class RecState extends TLCState {
     }
   }
 
+  /** TLC's fingerprint of the values of all variables, in location order. Every variable must have a value. */
   @Override
   public long fingerPrint() {
     long fp = FP64.New();
@@ -251,6 +299,7 @@ public final class RecState extends TLCState {
     return fp;
   }
 
+  /** True if every variable has a value. */
   @Override
   public boolean allAssigned() {
     for (IValue v : values) {
@@ -261,6 +310,7 @@ public final class RecState extends TLCState {
     return true;
   }
 
+  /** The declarations of the variables that have no value. */
   @Override
   public Set<OpDeclNode> getUnassigned() {
     Set<OpDeclNode> out = new HashSet<>();
@@ -272,16 +322,22 @@ public final class RecState extends TLCState {
     return out;
   }
 
+  /** Always null: no value is cached on this state, since a cached value would hide the reads of a later evaluation. */
   @Override
   public Value getCached(int key) {
     return null;
   }
 
+  /** Returns {@code value} without caching it (see {@link #getCached}). */
   @Override
   public Value setCached(int key, Value value) {
     return value;
   }
 
+  /**
+   * Two states are equal iff every variable is unbound in both or has equal values in both; the kinds and the relations
+   * to other states do not count.
+   */
   @Override
   public boolean equals(Object obj) {
     if (!(obj instanceof RecState)) {
@@ -296,6 +352,7 @@ public final class RecState extends TLCState {
     return true;
   }
 
+  /** The fingerprint, cut to an {@code int}; consistent with {@link #equals} for states with all variables bound. */
   @Override
   public int hashCode() {
     return (int) fingerPrint();
@@ -322,16 +379,19 @@ public final class RecState extends TLCState {
     return Canon.text(v);
   }
 
+  /** Returns the canonical text of the state. */
   @Override
   public String toString() {
     return text();
   }
 
+  /** Returns the canonical text of the state; the previous state is ignored. */
   @Override
   public String toString(TLCState lastState) {
     return text();
   }
 
+  /** Returns the canonical text of the state; the variable list and the previous state are ignored. */
   @Override
   public String toString(UniqueString[] vs, TLCState lastState) {
     return text();

@@ -18,7 +18,9 @@ import tlagraph.core.TokenSystem;
  * @param <S> the type of states
  */
 public final class ReferenceExplorer<S> {
+  /** The token system whose runs are enumerated. */
   private final TokenSystem<S> system;
+  /** The greatest admitted number of steps of a run. */
   private final int bound;
 
   /** The graphs of all runs. */

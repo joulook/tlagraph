@@ -25,9 +25,16 @@ import java.util.TreeSet;
  * @param <S> the type of states
  */
 public final class ExpandedSystem<S> implements TokenSystem<S> {
+  /** The system whose valuations leave out absent cells. */
   private final TokenSystem<S> system;
+  /** The value that the given system gives to cells a valuation leaves out; never null. */
   private final Object absent;
+  /**
+   * The fixed set of cells: every cell of a valuation of a reachable state and every cell read (other than by a family
+   * key) or written by a step at a reachable state, sorted by name.
+   */
   private final TreeSet<String> universe = new TreeSet<>();
+  /** The number of reachable states visited while the set of cells was collected. */
   private final int states;
 
   /**
@@ -68,11 +75,17 @@ public final class ExpandedSystem<S> implements TokenSystem<S> {
     return states;
   }
 
+  /** Returns the initial states of the given system. */
   @Override
   public List<S> initialStates() {
     return system.initialStates();
   }
 
+  /**
+   * Returns the steps of the given system with every family read replaced by reads, with the absent value, of the cells
+   * of the fixed set that belong to the family and are not listed in the read map. The tokens, write maps and next
+   * states are unchanged.
+   */
   @Override
   public List<Step<S>> steps(S state) {
     List<Step<S>> out = new ArrayList<>();
@@ -99,6 +112,10 @@ public final class ExpandedSystem<S> implements TokenSystem<S> {
     return out;
   }
 
+  /**
+   * Returns the valuation over the whole fixed set of cells: the valuation of the given system, with the absent value
+   * for every cell it leaves out.
+   */
   @Override
   public SortedMap<String, Object> cells(S state) {
     TreeMap<String, Object> out = new TreeMap<>();
@@ -109,6 +126,7 @@ public final class ExpandedSystem<S> implements TokenSystem<S> {
     return out;
   }
 
+  /** Returns the printed form that the given system gives the state. */
   @Override
   public String render(S state) {
     return system.render(state);

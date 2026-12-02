@@ -48,21 +48,35 @@ import tlc2.value.impl.MethodValue;
  */
 final class SpecScan {
 
+  /** The standard modules whose operators are all functions of their arguments; their operators are allowed. */
   static final Set<String> PURE = new HashSet<>(Arrays.asList(
       "Naturals", "Integers", "Reals", "Sequences", "FiniteSets", "Bags", "TransitiveClosure"));
 
+  /**
+   * The operators of the standard module {@code TLC} that are allowed: their value depends only on their arguments, or
+   * they only print or check.
+   */
   static final Set<String> TLC_OK = new HashSet<>(Arrays.asList(
       "Print", "PrintT", "Assert", ":>", "@@", "Permutations", "SortSeq", "TLCEval"));
 
+  /** The operators of the standard module {@code TLCExt} that are allowed. */
   static final Set<String> TLCEXT_OK = new HashSet<>(Arrays.asList("AssertEq", "AssertError", "TLCModelValue"));
 
+  /**
+   * The standard modules all of whose operators are refused: random choices, input and output, the trace, and operators
+   * whose value depends on how TLC represents a value.
+   */
   static final Set<String> REFUSED_MODULES = new HashSet<>(Arrays.asList(
       "Randomization", "Json", "_JsonTrace", "_TLCTrace", "_Possible", "IOUtils", "CSV", "Strings", "AnySet"));
 
+  /** The number of TLC's tool, under which TLC stores how it evaluates a definition. */
   private final int toolId;
+  /** The refused operators found so far, as {@code Module!Name}, sorted. */
   private final Set<String> found = new TreeSet<>();
+  /** The nodes already walked, by identity, so that every node is visited once. */
   private final IdentityHashMap<SemanticNode, Boolean> seen = new IdentityHashMap<>();
 
+  /** @param toolId the number of TLC's tool */
   private SpecScan(int toolId) {
     this.toolId = toolId;
   }
@@ -73,6 +87,8 @@ final class SpecScan {
    * @param modules the modules of the specification
    * @param root its root module
    * @param overrides the substitutions of the configuration ({@code lhs <- rhs}), with those of its modules
+   * @param modOverrides the substitutions of the configuration for definitions of particular modules
+   *     ({@code lhs <- [Module] rhs}), by module
    * @param toolId the number of TLC's tool, under which TLC stores how it evaluates a definition
    */
   static Set<String> refusedOperators(ModuleNode[] modules, ModuleNode root, Hashtable<String, String> overrides,
@@ -142,6 +158,11 @@ final class SpecScan {
         || REFUSED_MODULES.contains(module);
   }
 
+  /**
+   * Judges the operator {@code op} by its source definition and the module of that definition (see the class comment)
+   * and adds it to {@link #found} if it is refused. A definition of a module that is not standard has its body scanned
+   * as well. A symbol that is not a definition (a variable, a constant, a bound identifier) is ignored.
+   */
   private void check(SymbolNode op) {
     if (!(op instanceof OpDefNode)) {
       return;
@@ -191,10 +212,15 @@ final class SpecScan {
     return isMethod(d.getToolObject(toolId)) || (d.getBody() != null && isMethod(d.getBody().getToolObject(toolId)));
   }
 
+  /** True if {@code o} is how TLC evaluates a definition by Java code: a method value or an evaluating value. */
   private static boolean isMethod(Object o) {
     return o instanceof MethodValue || o instanceof EvaluatingValue;
   }
 
+  /**
+   * Walks the node {@code n} and its children, once per node, and judges every operator applied or passed as an
+   * argument. A definition of a standard module met inside an expression is not entered.
+   */
   private void walk(SemanticNode n) {
     if (n == null || seen.put(n, Boolean.TRUE) != null) {
       return;

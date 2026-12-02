@@ -22,9 +22,19 @@ import java.util.TreeMap;
  * @param <S> the type of states
  */
 public final class Step<S> {
+  /** The token that takes the step. */
   private final Token token;
+  /**
+   * The read map, sorted by cell name and unmodifiable: every cell the step depends on with the value it has, and
+   * possibly keys ending with {@link #FAMILY} for reads of whole families of absent cells.
+   */
   private final SortedMap<String, Object> reads;
+  /**
+   * The write map, sorted by cell name and unmodifiable: every cell the step assigns, with the value assigned; never
+   * empty.
+   */
   private final SortedMap<String, Object> writes;
+  /** The state after the step. */
   private final S next;
 
   /**
@@ -97,6 +107,11 @@ public final class Step<S> {
     return key.substring(0, key.length() - FAMILY.length());
   }
 
+  /**
+   * True if {@code writer} writes a cell of a family that {@code reader} reads with a family key of its read map. The
+   * cells of a family are the cells whose name starts with the prefix of the key; since the write map is sorted, they
+   * are found by a single look-up of the prefix.
+   */
   private static boolean writesIntoAFamilyReadBy(Step<?> writer, Step<?> reader) {
     for (String r : reader.reads.keySet()) {
       if (isFamily(r)) {
@@ -113,6 +128,7 @@ public final class Step<S> {
     return false;
   }
 
+  /** A printed form for diagnostics: the token, the read map and the write map. */
   @Override
   public String toString() {
     return token + " " + reads + " -> " + writes;

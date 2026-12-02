@@ -31,14 +31,17 @@ import tlagraph.core.TokenSystem;
  * </ol>
  */
 public final class FootprintCheck<S> {
+  /** The system checked. */
   private final TokenSystem<S> system;
+  /** The greatest number of reachable states visited; one more makes {@link #run} throw. */
   private final int maxStates;
-  /** The violations found, at most {@code maxViolations}. */
+  /** The violations found, at most {@link #MAX_VIOLATIONS}. */
   public final List<String> violations = new ArrayList<>();
   /** The number of reachable states visited. */
   public int states;
   /** The number of pairs (step, state) tried for requirement 4. */
   public long pairs;
+  /** The greatest number of violations kept in {@link #violations}; later ones are dropped. */
   private static final int MAX_VIOLATIONS = 20;
 
   /**
@@ -151,6 +154,11 @@ public final class FootprintCheck<S> {
     return v != null ? v : absent;
   }
 
+  /**
+   * True if the valuation {@code cells} agrees with the read map {@code reads}: every listed cell has the value the
+   * read map gives it (the absent value if the valuation has no entry), and for every family key every cell of the
+   * family that the valuation has is listed in the read map.
+   */
   private boolean agrees(SortedMap<String, Object> cells, SortedMap<String, Object> reads) {
     for (Map.Entry<String, Object> r : reads.entrySet()) {
       if (Step.isFamily(r.getKey())) {
@@ -172,6 +180,7 @@ public final class FootprintCheck<S> {
     return true;
   }
 
+  /** Records the violation {@code v}, unless {@link #MAX_VIOLATIONS} have been recorded already. */
   private void report(String v) {
     if (violations.size() < MAX_VIOLATIONS) {
       violations.add(v);

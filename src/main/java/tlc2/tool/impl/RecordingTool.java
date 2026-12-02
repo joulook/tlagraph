@@ -26,9 +26,12 @@ import util.FilenameToStream;
 /**
  * (In TLC's package because the continuation type of its evaluator, {@code ActionItemList}, is not public.)
  *
- * <p>TLC's tool with a recorder. It is TLC's {@code FastTool} with one addition: while TLC treats an
+ * <p>TLC's tool with a recorder. It is TLC's {@code FastTool} with these additions: while TLC treats an
  * {@code UNCHANGED} expression, the recorder is told; whatever that treatment evaluates or continues with is
- * again outside. Nothing of TLC's evaluation is changed.
+ * again outside. An assignment {@code v' = v} is treated as {@code UNCHANGED v}. With cells finer than
+ * variables, some reads and assignments are recorded point by point or element by element, and, with
+ * witnesses, an existential over a set variable is followed one witness per evaluation. The successor states
+ * TLC computes are not changed; with witnesses they are spread over several evaluations.
  */
 public final class RecordingTool extends Tool {
   /**
@@ -51,6 +54,10 @@ public final class RecordingTool extends Tool {
     RecState.install(recorder);
   }
 
+  /**
+   * Evaluates the action {@code pred} as TLC does, with the recorder told that no {@code UNCHANGED} is being treated;
+   * the previous setting is restored afterwards.
+   */
   @Override
   protected TLCState getNextStates(Action action, SemanticNode pred, ActionItemList acts, Context c,
       TLCState s0, TLCState s1, INextStateFunctor nss, CostModel cm) {
@@ -67,6 +74,12 @@ public final class RecordingTool extends Tool {
     }
   }
 
+  /**
+   * Evaluates an application in an action as TLC does, outside the treatment of {@code UNCHANGED}, with three additions
+   * while an action is recorded: an existential over a set variable is followed witness by witness (if witnesses are
+   * on); {@code v' = v} is treated as {@code UNCHANGED v}; and an assignment of a form described at
+   * {@link #armFineWrite} is taken as a finer write for the duration of its evaluation.
+   */
   @Override
   protected TLCState getNextStatesAppl(Action action, OpApplNode pred, ActionItemList acts, Context c,
       TLCState s0, TLCState s1, INextStateFunctor nss, CostModel cm) {
@@ -315,6 +328,9 @@ public final class RecordingTool extends Tool {
     return false;
   }
 
+  /**
+   * Treats an {@code UNCHANGED} expression as TLC does, with the recorder told so: its lookups and binds are frames.
+   */
   @Override
   protected TLCState processUnchanged(Action action, SemanticNode expr, ActionItemList acts, Context c,
       TLCState s0, TLCState s1, INextStateFunctor nss, CostModel cm) {
@@ -331,6 +347,10 @@ public final class RecordingTool extends Tool {
     }
   }
 
+  /**
+   * Evaluates an expression as TLC does, outside the treatment of {@code UNCHANGED}: what an {@code UNCHANGED}
+   * evaluates is recorded as reads.
+   */
   @Override
   public Value eval(SemanticNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
     final Recorder rec = recorder;
@@ -346,6 +366,12 @@ public final class RecordingTool extends Tool {
     }
   }
 
+  /**
+   * Evaluates an application as TLC does, outside the treatment of {@code UNCHANGED}. With cells finer than variables,
+   * {@code f[e]}, {@code r.fld} and {@code DOMAIN f} on a function variable and {@code e \in S} and {@code e \notin S}
+   * on a set variable leave the lookup of the variable out of the reads and record the point or element instead
+   * ({@code DOMAIN f} records nothing).
+   */
   @Override
   protected Value evalAppl(OpApplNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
     final Recorder rec = recorder;
@@ -395,11 +421,13 @@ public final class RecordingTool extends Tool {
     }
   }
 
+  /** As TLC's {@code FastTool}: the value is returned without recording the expression it came from. */
   @Override
   protected Value setSource(SemanticNode expr, Value value) {
     return value;
   }
 
+  /** Evaluates {@code ENABLED} as TLC does, outside the treatment of {@code UNCHANGED}. */
   @Override
   public TLCState enabled(SemanticNode pred, IActionItemList acts, Context c, TLCState s0, TLCState s1,
       CostModel cm) {
@@ -416,6 +444,7 @@ public final class RecordingTool extends Tool {
     }
   }
 
+  /** Evaluates an application inside {@code ENABLED} as TLC does, outside the treatment of {@code UNCHANGED}. */
   @Override
   protected TLCState enabledAppl(OpApplNode pred, ActionItemList acts, Context c, TLCState s0, TLCState s1,
       CostModel cm) {
@@ -432,6 +461,10 @@ public final class RecordingTool extends Tool {
     }
   }
 
+  /**
+   * Treats {@code UNCHANGED} inside {@code ENABLED} as TLC does, but records it as an evaluation, not a frame: the
+   * lookups it makes are reads.
+   */
   @Override
   protected TLCState enabledUnchanged(SemanticNode expr, ActionItemList acts, Context c, TLCState s0,
       TLCState s1, CostModel cm) {

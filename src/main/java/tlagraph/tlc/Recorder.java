@@ -10,6 +10,7 @@ public final class Recorder {
   public boolean inFrame;
   /** The shapes of the variables for cells finer than variables, by location; null when cells are variables. */
   public byte[] shape;
+  /** A variable that is one cell: every use reads it whole and every assignment writes it whole. */
   public static final byte SCALAR = 0;
   /** A function with a domain that stays the same: one cell for every point of its domain. */
   public static final byte FUNCTION = 1;
@@ -21,6 +22,10 @@ public final class Recorder {
    * variable; -1 if none. The lookup sets {@link #consumed} and resets this.
    */
   public int suppress = -1;
+  /**
+   * Set by the lookup that {@link #suppress} left out of the reads: tells the finer access that asked for it that the
+   * variable was indeed looked up on the current state.
+   */
   public boolean consumed;
   /** The finer reads so far: for a function the texts of the arguments read, for a set of the elements tested. */
   public final java.util.Map<Integer, java.util.Set<String>> points = new java.util.HashMap<>();
@@ -28,6 +33,10 @@ public final class Recorder {
   public final BitSet assignedFinely = new BitSet();
   /** A finer write about to be bound: the location of its variable (-1 if none) and what it writes. */
   public int pendingLoc = -1;
+  /**
+   * What the finer write about to be bound writes; null if none. The bind of the variable at {@link #pendingLoc}
+   * attaches it to the successor and clears it.
+   */
   public FineWrite pending;
 
   /**
@@ -35,9 +44,13 @@ public final class Recorder {
    * of the element.
    */
   public static final class Witness {
+    /** The syntax node of the existential, which identifies it within one evaluation. */
     public final Object node;
+    /** The location of the set variable the existential ranges over. */
     public final int loc;
+    /** The name of the existential in a token: its bound identifier and its place in the text. */
     public final String name;
+    /** The canonical text (see {@link Canon}) of the element chosen. */
     public final String key;
 
     /**
@@ -63,7 +76,15 @@ public final class Recorder {
    * elements are put into {@link #found}, each to be followed by an evaluation of its own.
    */
   public java.util.List<Witness> follow = java.util.Collections.emptyList();
+  /**
+   * The number of witnesses of {@link #follow} already taken by the existentials entered on the current path of the
+   * evaluation. A successor is kept only if it is produced with all of them taken.
+   */
   public int witnessDepth;
+  /**
+   * The choices of witnesses this evaluation found still to be followed: each is {@link #follow} extended by one
+   * element of an existential reached with all of {@link #follow} taken.
+   */
   public final java.util.List<java.util.List<Witness>> found = new java.util.ArrayList<>();
 
   /** Records a finer read of the variable at {@code loc}. */

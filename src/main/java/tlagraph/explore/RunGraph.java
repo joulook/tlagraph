@@ -28,10 +28,21 @@ public final class RunGraph {
   /** The identity of the initial state as the source of a read. */
   private static final List<Object> INIT = Collections.unmodifiableList(new ArrayList<>(List.of("init")));
 
+  /**
+   * The structural form of the graph, compared by {@code equals}: the initial valuation, the map from the identity of
+   * every event to its read map (each value paired with the source of the read) and its write map, and the map from
+   * every written cell to its list of writers in run order.
+   */
   private final List<Object> structure;
+  /** The number of events, which is the length of the run. */
   private final int events;
+  /** The hash code of {@link #structure}, computed once. */
   private final int hash;
 
+  /**
+   * @param structure the structural form of the graph
+   * @param events the number of events
+   */
   private RunGraph(List<Object> structure, int events) {
     this.structure = structure;
     this.events = events;
@@ -83,11 +94,13 @@ public final class RunGraph {
     return new RunGraph(structure, run.size());
   }
 
+  /** Two graphs are equal iff their structural forms are equal; the cached hash codes are compared first. */
   @Override
   public boolean equals(Object o) {
     return o instanceof RunGraph && hash == ((RunGraph) o).hash && structure.equals(((RunGraph) o).structure);
   }
 
+  /** Returns the hash code of the structural form, computed at construction. */
   @Override
   public int hashCode() {
     return hash;

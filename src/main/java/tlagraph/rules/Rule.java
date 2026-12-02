@@ -11,8 +11,14 @@ import java.util.function.Predicate;
  * {@code {cell, value}}; for a cell listed twice the first value counts.
  */
 public final class Rule {
+  /** The name of the token. */
   final String name;
+  /** The cells the function may look at; all other cells are given to it as 0. */
   final int[] reads;
+  /**
+   * The function of the token: from the state with unlisted cells set to 0, null if the token has no step, else the
+   * writes as pairs {@code {cell, value}}.
+   */
   final Function<IntState, int[][]> body;
 
   /**
