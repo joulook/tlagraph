@@ -97,6 +97,15 @@ public final class Recorder {
    */
   public final java.util.Map<String, tlc2.value.IValue> elements = new java.util.HashMap<>();
 
+  /**
+   * A filter waiting for the lookup of its set variable: when the variable at {@link #pendingFilterLoc} is next
+   * looked up on the current state as part of a finer access, that lookup is the read through this filter.
+   * Null if none. Used where the successors are produced before the caller regains control.
+   */
+  public FieldFilter pendingFilter;
+  /** The location of the set variable of {@link #pendingFilter}, or -1. */
+  public int pendingFilterLoc = -1;
+
   /** Records that the set variable at {@code loc} was read through {@code filter}. */
   public void filtered(int loc, FieldFilter filter) {
     filtered.computeIfAbsent(loc, k -> new java.util.LinkedHashSet<>()).add(filter);
@@ -121,6 +130,8 @@ public final class Recorder {
     reads.clear();
     points.clear();
     filtered.clear();
+    pendingFilter = null;
+    pendingFilterLoc = -1;
     assignedFinely.clear();
     suppress = -1;
     consumed = false;

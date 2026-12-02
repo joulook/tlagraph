@@ -25,7 +25,7 @@ public class EqualStatesTest {
    * Runs {@link EqualStatesMain} on a specification of the test resources.
    *
    * @param name the name of the specification, without {@code .tla}, in {@code src/test/resources/specs}
-   * @param modes the modes of the system: {@code fine}, {@code witnesses}
+   * @param modes the modes of the system: {@code fine}, {@code witnesses}, {@code filters}
    * @return the {@code key=value} lines printed after {@code equal-states:}, plus {@code exit} (the exit status)
    *     and {@code output} (everything printed)
    * @throws Exception if the process cannot be started or is interrupted
@@ -91,6 +91,17 @@ public class EqualStatesTest {
     agree("SetForms", "26");
     agree("SetForms", "26", "fine");
     agree("SetForms", "26", "fine", "witnesses");
+    agree("SetForms", "26", "fine", "filters");
+  }
+
+  /**
+   * A set read through a filter by a set constructor, after a record that the filter rejects was added by a
+   * union with a set of records ({@code FilterSetForms}, the 8 states that TLC finds).
+   */
+  @Test
+  public void filteredConstructorOverSeveralForms() throws Exception {
+    agree("FilterSetForms", "8", "fine", "filters");
+    agree("FilterSetForms", "8", "fine", "filters", "witnesses");
   }
 
   /**

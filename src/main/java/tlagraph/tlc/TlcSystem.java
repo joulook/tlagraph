@@ -430,9 +430,11 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
   private boolean witnesses;
 
   /**
-   * Whether, with cells finer than variables, an existential over a set variable that is evaluated as a
-   * predicate, {@code \E m \in S : G /\ R} with {@code G} a filter ({@link FieldFilter}), reads only the
-   * elements the filter admits: those present, and the absence of all others the filter admits. Adding or
+   * Whether, with cells finer than variables, an existential evaluated as a predicate
+   * ({@code \E m \in S : G /\ R}), a set constructor ({@code {m \in S : G /\ R}}) and a guarded universal
+   * quantifier ({@code \A m \in S : G => R}) over a set variable, with {@code G} a filter
+   * ({@link FieldFilter}), read only the elements the filter admits: those present, and the absence of all
+   * others the filter admits. Adding or
    * removing an element the filter does not admit then creates no conflict with this read; other reads, writes
    * and the identity of tokens may still create one. Off by default; to be set before {@link #fineCells(Set)}.
    */

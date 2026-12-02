@@ -409,6 +409,95 @@ public class TlcSuiteTest {
   }
 
   /**
+   * The same protocol with the two conditions written as set constructors ({@code FilterMixedSet}) and as
+   * guarded universal quantifiers ({@code FilterMixedAll}), one of each with a filter on two fields: the
+   * numbers of {@code FilterMixed} and of the protocol with one set for each class of messages.
+   */
+  @Test
+  public void severalReadsOfOneSetByConstructorsAndUniversals() throws Exception {
+    for (String name : new String[] {"FilterMixedSet", "FilterMixedAll"}) {
+      Map<String, String> r = filtered(name, 9);
+      assertEquals(name, "370", r.get("states"));
+      assertEquals(name, "112", r.get("completeGraphs"));
+      assertEquals(name, "898", r.get("consistentGraphs"));
+    }
+  }
+
+  /**
+   * A set constructor and a guarded universal quantifier read a set through their filter as an existential
+   * does. {@code FilterTypeSet} and {@code FilterTypeAll} are {@code FilterType} with the guard written in those
+   * two ways: the same 16 states, 3 complete and 20 consistent graphs as the protocol with one set per type.
+   */
+  @Test
+  public void setConstructorAndUniversalReadThroughAFilter() throws Exception {
+    for (String name : new String[] {"FilterTypeSet", "FilterTypeAll"}) {
+      Map<String, String> r = filtered(name, 6);
+      assertEquals(name, "16", r.get("states"));
+      assertEquals(name, "3", r.get("completeGraphs"));
+      assertEquals(name, "20", r.get("consistentGraphs"));
+    }
+  }
+
+  /**
+   * A set constructor reads a set through its filter whatever the form in which TLC holds the set
+   * ({@code FilterSetForms}): after a record that the filter rejects is added by a union with a set of records,
+   * the constructor still reads what its condition reads on every admitted element. The 8 states that TLC
+   * finds, and 2 complete graphs: the two orders of the action that uses the set and the action that writes
+   * what the condition reads.
+   */
+  @Test
+  public void filteredConstructorWhateverTheFormOfTheSet() throws Exception {
+    for (String witnesses : new String[] {"", "--witnesses"}) {
+      Map<String, String> r = witnesses.isEmpty() ? filtered("FilterSetForms", 6)
+          : filtered("FilterSetForms", 6, witnesses);
+      assertEquals("8", r.get("states"));
+      assertEquals("2", r.get("completeGraphs"));
+      assertEquals("10", r.get("consistentGraphs"));
+    }
+  }
+
+  /**
+   * Set constructors (as a guard, in a LET used twice and filtered again, stored in a variable, counted) and
+   * universal quantifiers (guarded, in a condition and as a conjunct of the action; a conjunction, which has no
+   * filter; a constructor inside ENABLED and a primed one, which read the whole set): the states are those TLC
+   * finds (518 and 598), with and without witnesses, and the footprint check passes.
+   */
+  @Test
+  public void constructorsAndUniversalsAtTheirEdges() throws Exception {
+    String[][] cases = {{"FilterSets", "518", "337"}, {"FilterForalls", "598", "2748"}};
+    for (String[] c : cases) {
+      assertEquals(c[0], c[1], run(c[0], "--bound", "12").get("states"));
+      for (String witnesses : new String[] {"", "--witnesses"}) {
+        Map<String, String> r = witnesses.isEmpty()
+            ? run(c[0], "--bound", "12", "--cells", "fine", "--filters", "--footprints", "20000")
+            : run(c[0], "--bound", "12", "--cells", "fine", "--filters", "--witnesses", "--footprints", "20000");
+        assertEquals(c[0] + "\n" + r.get("output"), "0", r.get("exit"));
+        assertEquals(c[0], c[1], r.get("states"));
+        assertEquals(c[0], c[2], r.get("completeGraphs"));
+        assertEquals(c[0], "0", r.get("footprint.violations"));
+      }
+    }
+  }
+
+  /**
+   * Single-decree Paxos with one set of messages, read through filters by the type of a message: the proposer
+   * no longer depends on the messages of the types it does not read. With witnesses the numbers are those of
+   * the protocol written with one set per type and no filter ({@code SynodSplit}): 13 complete and 114
+   * consistent graphs, against 21 and 155 without filters. The states are the 81 that TLC finds.
+   */
+  @Test
+  public void paxosThroughFilters() throws Exception {
+    Map<String, String> r = filtered("Synod", 20, "--witnesses");
+    assertEquals("81", r.get("states"));
+    assertEquals("13", r.get("completeGraphs"));
+    assertEquals("114", r.get("consistentGraphs"));
+    assertEquals("0", r.get("invariantViolations"));
+    Map<String, String> split = witness("SynodSplit", 20);
+    assertEquals(r.get("completeGraphs"), split.get("completeGraphs"));
+    assertEquals(r.get("consistentGraphs"), split.get("consistentGraphs"));
+  }
+
+  /**
    * Conditions that are no filter (a comparison with a variable or with an operator parameter, a disjunction)
    * and existentials that are not evaluated on the current state (inside ENABLED, primed) read the whole set:
    * the numbers of graphs are those without filters, and the states are the 338 that TLC finds.

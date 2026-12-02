@@ -9,11 +9,12 @@ import java.util.Map;
 import org.junit.Test;
 
 /**
- * A protocol with one set of messages read through a filter by the type of a message, against the same protocol
- * written with one set per type. At every reachable state the steps of the two must have the same read and write
- * maps once the families are written out cell by cell and the cells of the single set are renamed. The families
- * are written out by {@code tlagraph.tlc.StepDumpMain} with rules of its own, so the comparison does not rest on
- * the system's interpretation of its family keys.
+ * A protocol with one set of messages read through a filter by the type of a message (by an existential, a set
+ * constructor or a guarded universal quantifier), against the same protocol written with one set per type. At
+ * every reachable state the steps of the two must have the same read and write maps once the families are
+ * written out cell by cell and the cells of the single set are renamed. The families are written out by
+ * {@code tlagraph.tlc.StepDumpMain} with rules of its own, so the comparison does not rest on the system's
+ * interpretation of its family keys.
  */
 public class StepDumpTest {
   /** The path of a specification of the test resources. */
@@ -45,5 +46,10 @@ public class StepDumpTest {
     assertTrue(two, two.split("\n").length > 40);
     assertEquals(two, dump("FilterType", "filters", "one-set"));
     assertNotEquals(two, dump("FilterType", "one-set"));
+    // The guard written as a set constructor and as a guarded universal quantifier.
+    assertEquals(two, dump("FilterTypeSet", "filters", "one-set"));
+    assertNotEquals(two, dump("FilterTypeSet", "one-set"));
+    assertEquals(two, dump("FilterTypeAll", "filters", "one-set"));
+    assertNotEquals(two, dump("FilterTypeAll", "one-set"));
   }
 }

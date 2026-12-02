@@ -99,6 +99,38 @@ public final class RecordingTool extends Tool {
         return followWitness(rec, loc, action, pred, acts, c, s0, s1, nss, cm);
       }
     }
+    if (rec.filters && rec.shape != null && rec.active && s0 instanceof RecState
+        && ((RecState) s0).isCurrentFor(rec)
+        && BuiltInOPs.getOpCode(pred.getOperator().getName()) == OPCODE_bf) {
+      // \A m \in S : G => R as a conjunct of an action, with S a set variable written directly and G a filter.
+      // TLC evaluates the bound first and then takes the body for every element as a further conjunct; for an
+      // element on which G is FALSE that conjunct is TRUE whatever the state. So the set is read through the
+      // filter. The successors are produced inside the call, so the read is recorded when the bound is looked up.
+      int loc = boundSetVariable(pred, c, rec);
+      FieldFilter filter = loc < 0 ? null : FieldFilter.certify(RecState.varName(loc),
+          FieldFilter.Construct.FORALL, (SemanticNode) pred.getArgs()[0], pred.getBdedQuantSymbolLists()[0][0]);
+      if (filter != null) {
+        int oldSuppress = rec.suppress;
+        boolean oldConsumed = rec.consumed;
+        FieldFilter oldPending = rec.pendingFilter;
+        int oldPendingLoc = rec.pendingFilterLoc;
+        boolean oldFrame = rec.inFrame;
+        rec.inFrame = false;
+        rec.suppress = loc;
+        rec.consumed = false;
+        rec.pendingFilter = filter;
+        rec.pendingFilterLoc = loc;
+        try {
+          return getNextStatesApplImpl(action, pred, acts, c, s0, s1, nss, cm);
+        } finally {
+          rec.suppress = oldSuppress;
+          rec.consumed = oldConsumed;
+          rec.pendingFilter = oldPending;
+          rec.pendingFilterLoc = oldPendingLoc;
+          rec.inFrame = oldFrame;
+        }
+      }
+    }
     if (rec.active && isSelfAssignment(pred, c)) {
       // v' = v with the variable written directly on both sides says what UNCHANGED v says, and TLC treats the
       // two alike (bind the value of v, or compare with the value v' already has): a frame, not a read and a
@@ -132,6 +164,14 @@ public final class RecordingTool extends Tool {
     if (BuiltInOPs.getOpCode(pred.getOperator().getName()) != OPCODE_be) {
       return -1;
     }
+    return boundSetVariable(pred, c, rec);
+  }
+
+  /**
+   * For a bounded quantifier or a set constructor {@code pred}: if it has one bound identifier that is no tuple
+   * and its bound is a set variable written directly, the location of that variable; else -1.
+   */
+  private int boundSetVariable(OpApplNode pred, Context c, Recorder rec) {
     tla2sany.semantic.FormalParamNode[][] formals = pred.getBdedQuantSymbolLists();
     if (formals == null || formals.length != 1 || formals[0].length != 1 || pred.isBdedQuantATuple()[0]) {
       return -1;
@@ -381,11 +421,12 @@ public final class RecordingTool extends Tool {
    * Evaluates an application as TLC does, outside the treatment of {@code UNCHANGED}. With cells finer than variables,
    * {@code f[e]}, {@code r.fld} and {@code DOMAIN f} on a function variable and {@code e \in S} and {@code e \notin S}
    * on a set variable leave the lookup of the variable out of the reads and record the point or element instead
-   * ({@code DOMAIN f} records nothing). With filters on, a bounded existential with one bound identifier that is
-   * no tuple, over a set variable written directly, whose condition starts with comparisons of fields with
-   * literals ({@link FieldFilter}), leaves the lookup of the set by its bound out of the reads and records a read
-   * through that filter; this applies only on the current state and neither inside {@code ENABLED} nor under a
-   * prime.
+   * ({@code DOMAIN f} records nothing). With filters on, a bounded existential, a set constructor
+   * {@code {m \in S : ...}} or a bounded universal quantifier, with one bound identifier that is no tuple, over a
+   * set variable written directly, whose condition has a filter ({@link FieldFilter}: leading comparisons of
+   * fields with literals; for the universal quantifier, the antecedent of an implication), leaves the lookup of
+   * the set by its bound out of the reads and records a read through that filter; this applies only on the
+   * current state and neither inside {@code ENABLED} nor under a prime.
    */
   @Override
   protected Value evalAppl(OpApplNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
@@ -499,14 +540,17 @@ public final class RecordingTool extends Tool {
             }
           }
         }
-        if (rec.filters && op == OPCODE_be && !EvalControl.isEnabled(control) && !EvalControl.isPrimed(control)) {
-          // \E m \in S : G /\ R evaluated as a predicate, with S a set variable written directly and G a filter:
-          // an element on which G is FALSE contributes nothing, so the set is read through the filter only.
-          // TLC evaluates the bound before the body, so the lookup left out is the bound's; a use of S in the
-          // body is an ordinary read of the whole set.
-          int loc = witnessed(expr, c, rec);
+        FieldFilter.Construct construct = op == OPCODE_be ? FieldFilter.Construct.EXISTS
+            : op == OPCODE_bf ? FieldFilter.Construct.FORALL : op == OPCODE_sso ? FieldFilter.Construct.SET : null;
+        if (rec.filters && construct != null && !EvalControl.isEnabled(control) && !EvalControl.isPrimed(control)) {
+          // \E m \in S : G /\ R and {m \in S : G /\ R} and \A m \in S : G => R, evaluated as expressions, with
+          // S a set variable written directly and G a filter: an element on which G is FALSE contributes
+          // nothing (FALSE to the existential, no element to the set, TRUE to the universal), so the set is
+          // read through the filter only. TLC evaluates the bound before the body, so the lookup left out is
+          // the bound's; a use of S in the body is an ordinary read of the whole set.
+          int loc = boundSetVariable(expr, c, rec);
           FieldFilter filter = loc < 0 ? null : FieldFilter.certify(RecState.varName(loc),
-              FieldFilter.Construct.EXISTS, (SemanticNode) expr.getArgs()[0], expr.getBdedQuantSymbolLists()[0][0]);
+              construct, (SemanticNode) expr.getArgs()[0], expr.getBdedQuantSymbolLists()[0][0]);
           if (filter != null) {
             int oldSuppress = rec.suppress;
             boolean oldConsumed = rec.consumed;
@@ -515,6 +559,12 @@ public final class RecordingTool extends Tool {
             try {
               Value result = evalApplImpl(expr, c, s0, s1, control, cm);
               if (rec.consumed) {
+                if (result instanceof tlc2.value.impl.SetPredValue) {
+                  // TLC kept the constructor unevaluated: the value of the variable is no enumeration. The
+                  // condition would then be evaluated later and only for some elements, outside this record.
+                  throw new IllegalStateException("the set " + RecState.varName(loc)
+                      + " of a state is not stored as an enumeration");
+                }
                 rec.filtered(loc, filter);
               }
               return result;

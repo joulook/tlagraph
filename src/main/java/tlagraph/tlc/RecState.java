@@ -239,6 +239,12 @@ public final class RecState extends TLCState {
             // Part of a finer access: recorded by whoever asked for it, not as a read of the whole variable.
             rec.suppress = -1;
             rec.consumed = true;
+            if (rec.pendingFilter != null && rec.pendingFilterLoc == loc) {
+              // The lookup of the bound of a quantifier that reads this set through a filter.
+              rec.filtered(loc, rec.pendingFilter);
+              rec.pendingFilter = null;
+              rec.pendingFilterLoc = -1;
+            }
           } else {
             rec.reads.set(loc);
           }

@@ -42,7 +42,7 @@ import tlc2.value.impl.Value;
  * not followed further: where failures are reported, the transition system was not covered.
  *
  * <pre>
- *   java -cp ... tlagraph.tlc.EqualStatesMain Spec.tla Spec.cfg LENGTH [fine] [witnesses]
+ *   java -cp ... tlagraph.tlc.EqualStatesMain Spec.tla Spec.cfg LENGTH [fine] [witnesses] [filters]
  * </pre>
  *
  * <p>Prints, after the line {@code equal-states:}, the number of states, the number of runs followed, the
@@ -203,7 +203,7 @@ public final class EqualStatesMain {
    * Runs the check on one specification.
    *
    * @param args the specification, its configuration, the greatest length of a run, and optionally
-   *     {@code fine} (cells finer than variables) and {@code witnesses}
+   *     {@code fine} (cells finer than variables), {@code witnesses} and {@code filters}
    */
   public static void main(String[] args) {
     TlcSystem sys = new TlcSystem(new File(args[0]), new File(args[1]));
@@ -214,6 +214,8 @@ public final class EqualStatesMain {
         fine = true;
       } else if (args[i].equals("witnesses")) {
         sys.witnesses(true);
+      } else if (args[i].equals("filters")) {
+        sys.filters(true);
       } else {
         throw new IllegalArgumentException(args[i]);
       }
