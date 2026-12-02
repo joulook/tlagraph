@@ -1,0 +1,96 @@
+package tlagraph.tlc;
+
+import java.util.BitSet;
+
+/** What is recorded while TLC evaluates one action on one state. */
+public final class Recorder {
+  /** True while an action is evaluated. */
+  public boolean active;
+  /** True while TLC treats an {@code UNCHANGED} expression itself (not what it evaluates or continues with). */
+  public boolean inFrame;
+  /** The shapes of the variables for cells finer than variables, by location; null when cells are variables. */
+  public byte[] shape;
+  public static final byte SCALAR = 0;
+  /** A function with a domain that stays the same: one cell for every point of its domain. */
+  public static final byte FUNCTION = 1;
+  /** A set: one cell for the presence of every element. */
+  public static final byte SET = 2;
+  /**
+   * The location of a variable whose next lookup on the current state is part of a finer access (one point of
+   * a function, one element of a set, or an update of some points or elements), not a read of the whole
+   * variable; -1 if none. The lookup sets {@link #consumed} and resets this.
+   */
+  public int suppress = -1;
+  public boolean consumed;
+  /** The finer reads so far: for a function the texts of the arguments read, for a set of the elements tested. */
+  public final java.util.Map<Integer, java.util.Set<String>> points = new java.util.HashMap<>();
+  /** The variables whose whole lookup was left out because their assignment was taken as a finer write. */
+  public final BitSet assignedFinely = new BitSet();
+  /** A finer write about to be bound: the location of its variable (-1 if none) and what it writes. */
+  public int pendingLoc = -1;
+  public FineWrite pending;
+
+  /**
+   * A witness of an existential over a set variable: the node of the existential, the variable, and the text
+   * of the element.
+   */
+  public static final class Witness {
+    public final Object node;
+    public final int loc;
+    public final String name;
+    public final String key;
+
+    public Witness(Object node, int loc, String name, String key) {
+      this.node = node;
+      this.loc = loc;
+      this.name = name;
+      this.key = key;
+    }
+  }
+
+  /** True if an existential over a set variable in an action is followed witness by witness. */
+  public boolean witnesses;
+  /**
+   * The witnesses this evaluation follows, outermost first: at the existential that is entered with
+   * {@link #witnessDepth} of them already taken, only the element of the next one is tried (and no element at
+   * all if the existential is another one). Where all are taken, a further existential is not entered: its
+   * elements are put into {@link #found}, each to be followed by an evaluation of its own.
+   */
+  public java.util.List<Witness> follow = java.util.Collections.emptyList();
+  public int witnessDepth;
+  public final java.util.List<java.util.List<Witness>> found = new java.util.ArrayList<>();
+
+  /** Records a finer read of the variable at {@code loc}. */
+  public void point(int loc, String key) {
+    points.computeIfAbsent(loc, k -> new java.util.TreeSet<>()).add(key);
+  }
+
+  /** The state on which the action is evaluated. */
+  public RecState current;
+  /** The variables read so far, by location. */
+  public final BitSet reads = new BitSet();
+  /** The number of the evaluation in progress; successor states made during it carry this number. */
+  public long epoch;
+
+  public void begin(RecState s0) {
+    current = s0;
+    epoch++;
+    reads.clear();
+    points.clear();
+    assignedFinely.clear();
+    suppress = -1;
+    consumed = false;
+    pendingLoc = -1;
+    pending = null;
+    witnessDepth = 0;
+    found.clear();
+    inFrame = false;
+    active = true;
+  }
+
+  public void end() {
+    active = false;
+    inFrame = false;
+    current = null;
+  }
+}

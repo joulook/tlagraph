@@ -1,0 +1,339 @@
+package tlagraph.tlc;
+
+import java.util.HashSet;
+import java.util.Set;
+import tla2sany.semantic.OpDeclNode;
+import tla2sany.semantic.SymbolNode;
+import tlc2.tool.StateVec;
+import tlc2.tool.TLCState;
+import tlc2.util.FP64;
+import tlc2.value.IValue;
+import tlc2.value.impl.Value;
+import util.UniqueString;
+
+/**
+ * A TLC state that tells the recorder how it is used while an action is evaluated.
+ *
+ * <p>TLC evaluates an action on a current state {@code s0} and builds the successor {@code s1} by binding its
+ * variables. With this class as TLC's state class:
+ * <ul>
+ *   <li>a lookup of a variable on {@code s0}, or on a copy of it (TLC's lazy values keep a copy of the state
+ *       they were made at and evaluate their bodies on it), is a read, unless it is made by TLC's treatment of
+ *       {@code UNCHANGED} (then the variable is only carried over: a frame);</li>
+ *   <li>a bind on {@code s1} is a write, unless it is made by the treatment of {@code UNCHANGED} (a frame);</li>
+ *   <li>a lookup on {@code s1} of a variable that is a frame returns the value of the current state, so it is a
+ *       read; and the treatment of {@code UNCHANGED} for a variable that is already written compares the written
+ *       value with the current one, which is a read as well.</li>
+ * </ul>
+ * A lookup on any other state (one kept inside a value from an earlier evaluation) is not a read of the current
+ * state and is not recorded. The values TLC caches on a state are not kept: a cached value would hide the reads
+ * of a later evaluation.
+ */
+public final class RecState extends TLCState {
+  private static final long serialVersionUID = 1L;
+
+  static final byte NONE = 0;
+  static final byte WRITE = 1;
+  static final byte FRAME = 2;
+
+  /** The recorder of the tool in use, or null. */
+  static Recorder recorder;
+
+  private final IValue[] values;
+  private final byte[] kind;
+  /** For a variable assigned by a finer write (see {@link FineWrite}): what it writes; else null. */
+  private FineWrite[] fine;
+  /** The state this one was copied from, through any number of copies; null for a state that is not a copy. */
+  private RecState root;
+  /** For a successor under construction and its copies: the number of the evaluation that made it; else 0. */
+  private long epoch;
+
+  private RecState(IValue[] values, byte[] kind) {
+    this.values = values;
+    this.kind = kind;
+  }
+
+  private RecState derived(RecState child) {
+    child.root = root != null ? root : this;
+    child.epoch = epoch;
+    child.fine = fine == null ? null : fine.clone();
+    return child;
+  }
+
+  /** True if a lookup on this state is a lookup on the state the recorder's action is evaluated on. */
+  public boolean isCurrentFor(Recorder rec) {
+    return this == rec.current || root == rec.current;
+  }
+
+  /** True if the variable at {@code loc} has a value in this state. Not a read. */
+  public boolean hasValue(int loc) {
+    return values[loc] != null;
+  }
+
+  /** What the assignment of the variable at {@code loc} writes, if it is finer than the variable; else null. */
+  FineWrite fine(int loc) {
+    return fine == null ? null : fine[loc];
+  }
+
+  /** A state with the given values, one per variable in TLC's order; every variable counts as written. */
+  static RecState of(IValue[] values) {
+    byte[] kind = new byte[values.length];
+    java.util.Arrays.fill(kind, WRITE);
+    return new RecState(values.clone(), kind);
+  }
+
+  /** A copy that has no relation to this state: used as a state of the system. */
+  public RecState detached() {
+    RecState c = new RecState(values.clone(), kind.clone());
+    c.fine = fine == null ? null : fine.clone();
+    return c;
+  }
+
+  /**
+   * Evaluates every value completely, as TLC does when it fingerprints a state. A value that cannot be
+   * enumerated makes TLC fail here, as it would in TLC.
+   */
+  public void force() {
+    for (IValue v : values) {
+      if (v != null) {
+        v.deepNormalize();
+        v.fingerPrint(FP64.New());
+      }
+    }
+  }
+
+  /** Makes this class the state class of TLC. Call after the tool is constructed. */
+  public static void install(Recorder rec) {
+    recorder = rec;
+    int n = vars.length;
+    TLCState.Empty = new RecState(new IValue[n], new byte[n]);
+  }
+
+  static int varCount() {
+    return vars.length;
+  }
+
+  static String varName(int loc) {
+    return vars[loc].getName().toString();
+  }
+
+  IValue value(int loc) {
+    return values[loc];
+  }
+
+  byte kind(int loc) {
+    return kind[loc];
+  }
+
+  @Override
+  public TLCState createEmpty() {
+    int n = vars.length;
+    RecState s = new RecState(new IValue[n], new byte[n]);
+    Recorder rec = recorder;
+    if (rec != null && rec.active) {
+      s.epoch = rec.epoch;
+    }
+    return s;
+  }
+
+  @Override
+  public TLCState bind(UniqueString name, IValue value) {
+    int loc = name.getVarLoc();
+    values[loc] = value;
+    Recorder rec = recorder;
+    kind[loc] = rec != null && rec.inFrame ? FRAME : WRITE;
+    if (rec != null && rec.pendingLoc == loc && rec.pending != null && !rec.inFrame) {
+      if (fine == null) {
+        fine = new FineWrite[values.length];
+      }
+      fine[loc] = rec.pending;
+      rec.pending = null;
+      rec.pendingLoc = -1;
+      if (rec.suppress == loc) {
+        rec.suppress = -1; // the assignment is over: no later lookup is part of it
+      }
+    } else if (fine != null) {
+      fine[loc] = null;
+    }
+    return this;
+  }
+
+  @Override
+  public TLCState bind(SymbolNode id, IValue value) {
+    throw new UnsupportedOperationException("bind by symbol node");
+  }
+
+  @Override
+  public TLCState unbind(UniqueString name) {
+    int loc = name.getVarLoc();
+    values[loc] = null;
+    kind[loc] = NONE;
+    if (fine != null) {
+      fine[loc] = null;
+    }
+    return this;
+  }
+
+  @Override
+  public IValue lookup(UniqueString var) {
+    int loc = var.getVarLoc();
+    if (loc < 0) {
+      return null;
+    }
+    IValue v = values[loc];
+    Recorder rec = recorder;
+    if (rec != null && rec.active) {
+      if (this == rec.current || root == rec.current) {
+        if (!rec.inFrame) {
+          if (rec.suppress == loc) {
+            // Part of a finer access: recorded by whoever asked for it, not as a read of the whole variable.
+            rec.suppress = -1;
+            rec.consumed = true;
+          } else {
+            rec.reads.set(loc);
+          }
+        }
+      } else if (epoch == rec.epoch && v != null) {
+        if ((kind[loc] == FRAME && !rec.inFrame) || (kind[loc] == WRITE && rec.inFrame)) {
+          rec.reads.set(loc);
+        } else if (!rec.inFrame && fine != null && fine[loc] != null) {
+          // The variable was assigned by a finer write: its other points or elements are carried over from
+          // the current state, so its successor value depends on them.
+          rec.reads.set(loc);
+        }
+      }
+    }
+    return v;
+  }
+
+  @Override
+  public boolean containsKey(UniqueString var) {
+    int loc = var.getVarLoc();
+    return loc >= 0 && values[loc] != null;
+  }
+
+  @Override
+  public TLCState copy() {
+    return copy(derived(new RecState(values.clone(), kind.clone())));
+  }
+
+  @Override
+  public TLCState deepCopy() {
+    IValue[] vals = new IValue[values.length];
+    for (int i = 0; i < vals.length; i++) {
+      if (values[i] != null) {
+        vals[i] = values[i].deepCopy();
+      }
+    }
+    return deepCopy(derived(new RecState(vals, kind.clone())));
+  }
+
+  @Override
+  public StateVec addToVec(StateVec states) {
+    return states.addElement(this.copy());
+  }
+
+  @Override
+  public void deepNormalize() {
+    for (IValue v : values) {
+      if (v != null) {
+        v.deepNormalize();
+      }
+    }
+  }
+
+  @Override
+  public long fingerPrint() {
+    long fp = FP64.New();
+    for (IValue v : values) {
+      fp = v.fingerPrint(fp);
+    }
+    return fp;
+  }
+
+  @Override
+  public boolean allAssigned() {
+    for (IValue v : values) {
+      if (v == null) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  @Override
+  public Set<OpDeclNode> getUnassigned() {
+    Set<OpDeclNode> out = new HashSet<>();
+    for (int i = 0; i < values.length; i++) {
+      if (values[i] == null) {
+        out.add(vars[i]);
+      }
+    }
+    return out;
+  }
+
+  @Override
+  public Value getCached(int key) {
+    return null;
+  }
+
+  @Override
+  public Value setCached(int key, Value value) {
+    return value;
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (!(obj instanceof RecState)) {
+      return false;
+    }
+    RecState o = (RecState) obj;
+    for (int i = 0; i < values.length; i++) {
+      if (values[i] == null ? o.values[i] != null : (o.values[i] == null || !values[i].equals(o.values[i]))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  @Override
+  public int hashCode() {
+    return (int) fingerPrint();
+  }
+
+  /** The canonical text of the state: its variables with their normalized values. */
+  String text() {
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < values.length; i++) {
+      if (i > 0) {
+        sb.append(", ");
+      }
+      sb.append(varName(i)).append(" = ").append(valueText(i));
+    }
+    return sb.toString();
+  }
+
+  /** The canonical text of the value of a variable: equal texts exactly for equal values (see {@link Canon}). */
+  String valueText(int loc) {
+    IValue v = values[loc];
+    if (v == null) {
+      return "?";
+    }
+    return Canon.text(v);
+  }
+
+  @Override
+  public String toString() {
+    return text();
+  }
+
+  @Override
+  public String toString(TLCState lastState) {
+    return text();
+  }
+
+  @Override
+  public String toString(UniqueString[] vs, TLCState lastState) {
+    return text();
+  }
+}
