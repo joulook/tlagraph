@@ -32,6 +32,9 @@ import tlagraph.core.Step;
  * JMC this project builds against does not end such an execution.
  */
 public final class LockProgram {
+  /**
+   * The internal name of the class of the cells, which JMC's runtime takes as the owner of the field read and written.
+   */
   private static final String OWNER = "tlagraph/lock/LockProgram$Cell";
 
   /**
@@ -62,9 +65,15 @@ public final class LockProgram {
 
   /** A shared location. */
   private static final class Cell {
+    /**
+     * The number from which JMC derives the location of this cell; distinct from the numbers of every other cell and
+     * lock.
+     */
     private final int number;
+    /** The current value of the cell. */
     private Object value;
 
+    /** A cell with the given number for JMC and no value yet. */
     Cell(int number) {
       this.number = number;
     }
@@ -74,12 +83,14 @@ public final class LockProgram {
       return number;
     }
 
+    /** Returns the value of the cell and reports the read of its field {@code value} to JMC. */
     Object get() {
       Object out = value;
       JmcRuntimeUtils.readEvent(OWNER, "value", "Ljava/lang/Object;", this);
       return out;
     }
 
+    /** Stores {@code v} in the cell and reports the write of its field {@code value} to JMC. */
     void set(Object v) {
       value = v;
       JmcRuntimeUtils.writeEvent(v, OWNER, "value", "Ljava/lang/Object;", this);
@@ -97,6 +108,7 @@ public final class LockProgram {
      */
     public final Signature signature;
 
+    /** An empty trace for an execution of the program of {@code model}. */
     Trace(SectionModel model) {
       this.signature = new Signature(model);
     }
@@ -108,13 +120,22 @@ public final class LockProgram {
    * {@link #pending} for the time of the construction.
    */
   private static final class Lock extends JmcReentrantLock {
+    /**
+     * The number of the lock under construction, returned by {@link #jmcHashCode} while {@link #number} is not set yet.
+     */
     private static int pending;
+    /** The number from which JMC derives the location of this lock; zero only while the superclass constructor runs. */
     private final int number;
 
+    /** A lock with the given number; created only through {@link #make}, which sets {@link #pending} first. */
     private Lock(int number) {
       this.number = number;
     }
 
+    /**
+     * Creates a lock with the given number, published in {@link #pending} first so that the event the superclass
+     * constructor reports already carries it. Not thread-safe: locks are created by one thread.
+     */
     static Lock make(int number) {
       pending = number;
       return new Lock(number);
@@ -126,9 +147,19 @@ public final class LockProgram {
     }
   }
 
+  /** The sections the threads of the program run. */
   private final SectionModel model;
+  /**
+   * The numbers for JMC of the cells and then of the locks, each group in the order of the cell names; see
+   * {@link #numbers(int)}.
+   */
   private final int[] numbers;
+  /** The trace of the current execution; replaced by a new one at every {@link #takeTrace}. */
   private Trace trace;
+  /**
+   * The first exception a call of {@link SectionModel#attempt} threw in any execution, or null; set by the threads of
+   * the program.
+   */
   private volatile RuntimeException failure;
 
   /** The first exception a section's attempt threw, or null. An execution after it must not be trusted. */

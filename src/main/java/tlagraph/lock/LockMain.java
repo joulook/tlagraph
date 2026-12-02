@@ -14,9 +14,14 @@ import tlagraph.tlc.TlcSystem;
  *
  * <pre>
  *   java -cp ... tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) --bound N
- *       [--global] [--lock-sets-from-states] [--fine-cells [--witnesses]] [--max-executions N] [--max-states N] [--max-schedules N]
- *       [--report DIR]
+ *       [--global] [--lock-sets-from-states] [--fine-cells [--witnesses]]
+ *       [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit]]
+ *       [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]
  * </pre>
+ *
+ * <p>By default the program of sections is explored by JMC ({@link LockEngine}); with {@code --native}, by the
+ * exploration of {@link tlagraph.trust.TrustEngine}, which also takes the program forms {@code --hold} and
+ * {@code --await} and the options of lock acquisition described in {@link tlagraph.trust.Trust}.
  *
  * <p>For a specification, the threads are the action instances and the lock sets come from the text of the
  * actions ({@link TlcSections}); with {@code --lock-sets-from-states}, and always for a model of the suite, the
@@ -35,17 +40,54 @@ public final class LockMain {
 
   /** How the program of sections is explored. */
   private static String engine = "jmc";
+  /**
+   * Set by {@code --hold}: the program is "hold and block" (a thread whose section has no step blocks while it holds
+   * its locks) instead of "release before block".
+   */
   private static boolean hold;
   /** Cells finer than variables for a specification (points of functions, elements of sets). */
   private static boolean fineCells;
   /** With finer cells: an existential over a set variable reads its witness, which is part of the token. */
   private static boolean witnesses;
+  /**
+   * Set by {@code --await}: the experimental form in which a section without a step leaves no events and its thread
+   * waits for a write to its lock set.
+   */
   private static boolean await;
+  /**
+   * Set by {@code --plain}, which also turns the three options of lock acquisition off; the flag itself is not read.
+   */
   private static boolean plain;
+  /**
+   * For {@code --native}: postpone an acquisition while its lock is held (see {@link tlagraph.trust.Trust}); turned off
+   * by {@code --no-postpone} and {@code --plain}.
+   */
   private static boolean postpone = true;
+  /**
+   * For {@code --native}: a failed acquisition reads only the newest write of its lock; turned off by
+   * {@code --no-newest-only} and {@code --plain}.
+   */
   private static boolean newestOnly = true;
+  /**
+   * For {@code --native}: an acquisition that a revisit makes fail is removed and its thread waits; turned off by
+   * {@code --no-wait-on-revisit} and {@code --plain}.
+   */
   private static boolean waitOnRevisit = true;
 
+  /**
+   * Explores the program of {@code sections} with the selected engine and compares the result with the reference
+   * enumeration of {@code system} and with the enumeration of {@link SerialSchedules}.
+   *
+   * @param system the token system the sections are made from
+   * @param sections the sections of the system
+   * @param lockSets where the lock sets come from, as printed
+   * @param bound the bound of the reference enumeration
+   * @param global whether every lock set is the set of all cells, as printed
+   * @param maxExecutions a limit on the number of executions of the engine
+   * @param maxSchedules a limit on the number of serial executions enumerated
+   * @param report a directory for JMC's report files
+   * @return the output lines as keys and values, in the order in which they are printed
+   */
   private static <S> Map<String, String> run(TokenSystem<S> system, SectionModel sections, String lockSets,
       int bound, boolean global, int maxExecutions, long maxSchedules, String report) throws Exception {
     ReferenceExplorer<S> ref = new ReferenceExplorer<>(system, bound).run();
@@ -224,6 +266,14 @@ public final class LockMain {
     System.exit(ok ? 0 : 20);
   }
 
+  /**
+   * Builds the token system and the sections that the arguments select and runs {@link #run} on them. A model of the
+   * suite takes its lock sets from the reachable states and is explored with its own bound, not {@code bound}. A
+   * specification takes its configuration from {@code cfg}, or else from the {@code .cfg} file next to it, and its lock
+   * sets from the text of its actions, from its reachable states ({@code fromStates}), or over cells finer than
+   * variables ({@code --fine-cells}). Exits the process with status 64 if the suite has no such model or if neither a
+   * suite model nor a specification is given.
+   */
   private static Map<String, String> dispatch(String suite, File spec, File cfg, int bound, boolean global,
       boolean fromStates, int maxExecutions, int maxStates, long maxSchedules, String report) throws Exception {
     Map<String, String> r;

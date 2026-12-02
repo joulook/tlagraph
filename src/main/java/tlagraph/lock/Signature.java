@@ -18,7 +18,9 @@ import java.util.TreeMap;
  * order. Two executions with equal signatures have the same events and the same reads-from and write orders.
  */
 public final class Signature {
+  /** For every cell, the threads that acquired its lock, in the order of the acquisitions. */
   private final SortedMap<String, List<Integer>> acquisitions = new TreeMap<>();
+  /** For every thread, its sections in order, each the pair of the values read and the map written. */
   private final List<List<List<Object>>> sections = new ArrayList<>();
 
   /** An empty signature for an execution of the program of the given model. */
@@ -41,6 +43,10 @@ public final class Signature {
     sections.get(thread).add(List.of(new TreeMap<>(view), writes == null ? new TreeMap<>() : new TreeMap<>(writes)));
   }
 
+  /**
+   * Returns a snapshot of the signature as nested lists, the pair of the acquisition orders and the sections; equality,
+   * hashing and printing use it.
+   */
   private List<Object> structure() {
     List<Object> acq = new ArrayList<>();
     for (Map.Entry<String, List<Integer>> e : acquisitions.entrySet()) {
@@ -53,16 +59,21 @@ public final class Signature {
     return List.of(acq, sec);
   }
 
+  /**
+   * Two signatures are equal if every lock has the same order of acquiring threads and every thread the same sections.
+   */
   @Override
   public boolean equals(Object o) {
     return o instanceof Signature && structure().equals(((Signature) o).structure());
   }
 
+  /** Returns a hash of the same snapshot that {@link #equals} compares. */
   @Override
   public int hashCode() {
     return structure().hashCode();
   }
 
+  /** Renders the acquisition orders and the sections as nested lists. */
   @Override
   public String toString() {
     return structure().toString();

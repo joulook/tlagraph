@@ -17,12 +17,22 @@ public final class Graph {
   /** The value of a lock that is held. */
   public static final Object HELD = Boolean.TRUE;
 
+  /** The program this graph is an execution of; it gives the number of threads and the initial values. */
   final Program program;
+  /**
+   * The entries of each thread in program order, indexed by thread; the entry at position {@code i} has index
+   * {@code i}.
+   */
   final ArrayList<ArrayList<Ev>> threads = new ArrayList<>();
   /** For every location that has writes: their identities in coherence order. */
   final HashMap<String, ArrayList<Integer>> co = new HashMap<>();
+  /**
+   * The stamp the next appended entry receives. It only grows, also across revisits, so stamps order the entries by the
+   * time they were added.
+   */
   int stamp;
 
+  /** An empty graph of {@code program}: no entries and no writes. */
   Graph(Program program) {
     this.program = program;
     for (int t = 0; t < program.threads(); t++) {
@@ -30,6 +40,7 @@ public final class Graph {
     }
   }
 
+  /** Returns a copy that can be changed apart from this graph; the entries, which are immutable, are shared. */
   Graph copy() {
     Graph g = new Graph(program);
     for (int t = 0; t < threads.size(); t++) {
@@ -42,6 +53,7 @@ public final class Graph {
     return g;
   }
 
+  /** Returns the entry with identity {@code id} (see {@link Ev#id(int, int)}). */
   Ev get(int id) {
     return threads.get(Ev.threadOf(id)).get(Ev.indexOf(id));
   }
@@ -59,11 +71,19 @@ public final class Graph {
     return e;
   }
 
+  /**
+   * Removes the last entry of thread {@code t}. The caller ensures that it is not in a coherence order and that nothing
+   * reads from it.
+   */
   void removeLast(int t) {
     ArrayList<Ev> th = threads.get(t);
     th.remove(th.size() - 1);
   }
 
+  /**
+   * Returns the identities of the writes of {@code loc} in coherence order, or an empty list if it has none. A
+   * non-empty list is the one this graph keeps and must not be modified by the caller.
+   */
   List<Integer> order(String loc) {
     ArrayList<Integer> o = co.get(loc);
     return o == null ? List.of() : o;
@@ -197,6 +217,10 @@ public final class Graph {
     return tail == n;
   }
 
+  /**
+   * Adds the edge from node {@code from} to node {@code to} to the successor lists {@code succ} and counts it in the
+   * in-degree of {@code to}.
+   */
   private static void edge(List<List<Integer>> succ, int[] indeg, int from, int to) {
     succ.get(from).add(to);
     indeg[to]++;
@@ -379,6 +403,7 @@ public final class Graph {
     return false;
   }
 
+  /** Renders the entries of every thread and the coherence orders. */
   @Override
   public String toString() {
     return threads.toString() + " co=" + co;

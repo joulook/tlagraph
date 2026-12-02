@@ -25,8 +25,11 @@ import tlagraph.lock.Signature;
  * </pre>
  */
 public final class SectionProgram implements Program {
+  /** The sections the threads run. */
   private final SectionModel model;
+  /** True for "hold and block", false for "release before block". */
   private final boolean hold;
+  /** True in the experimental "await" form, set by {@link #awaiting}. */
   private boolean await;
 
   /**
@@ -69,16 +72,24 @@ public final class SectionProgram implements Program {
     return LOCK_PREFIX + cell;
   }
 
+  /** Returns the initial values of the cells of the model; the lock locations are not in it and so start free. */
   @Override
   public SortedMap<String, Object> initial() {
     return model.initial();
   }
 
+  /** Returns the number of threads of the model. */
   @Override
   public int threads() {
     return model.threads();
   }
 
+  /**
+   * Rebuilds the operations of thread {@code t} section by section, deciding each section by the attempt of the model
+   * at the values it read, until operation {@code done} is known.
+   *
+   * @throws IllegalStateException if {@code reads} has fewer values than the operations done require
+   */
   @Override
   public Op next(int t, int done, List<Object> reads) {
     List<String> ls = model.lockSet(t);

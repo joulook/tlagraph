@@ -25,8 +25,17 @@ import tlagraph.tlc.Unsupported;
  * wrong, and is an error, not a result.
  */
 public final class TlcSections implements SectionModel {
+  /** The TLC front end of the specification; it evaluates the action instances, one thread each. */
   private final TlcSystem system;
+  /**
+   * The single initial state; at the evaluation of a section it supplies the values of the variables outside the lock
+   * set, which the evaluation must not read.
+   */
   private final TlcSystem.State initial;
+  /**
+   * The lock set of each action instance, indexed by its number in {@link #system}: the variables its text names, or
+   * all variables with {@code global}; sorted by name.
+   */
   private final List<List<String>> lockSets = new ArrayList<>();
 
   /**
@@ -55,6 +64,7 @@ public final class TlcSections implements SectionModel {
     }
   }
 
+  /** Returns the valuation {@code cells} restricted to the variables of {@code to}, as a new map sorted by name. */
   private static SortedMap<String, Object> restrict(SortedMap<String, Object> cells, List<String> to) {
     java.util.TreeMap<String, Object> out = new java.util.TreeMap<>();
     for (String c : to) {
@@ -63,21 +73,34 @@ public final class TlcSections implements SectionModel {
     return out;
   }
 
+  /** Returns the values of the variables at the single initial state. */
   @Override
   public SortedMap<String, Object> initial() {
     return system.cells(initial);
   }
 
+  /** Returns the number of action instances of the specification: one thread for each. */
   @Override
   public int threads() {
     return lockSets.size();
   }
 
+  /**
+   * Returns the lock set of action instance {@code i}, sorted by name; the list is the one this object keeps and must
+   * not be modified.
+   */
   @Override
   public List<String> lockSet(int i) {
     return lockSets.get(i);
   }
 
+  /**
+   * Evaluates action instance {@code i} with TLC at the initial state with the variables of {@code view} replaced by
+   * their values there, and checks that the evaluation read and assigned only variables of the lock set.
+   *
+   * @throws IllegalStateException if the evaluation or its step reads or writes a variable outside the lock set
+   * @throws Unsupported if the action instance has more than one successor that changes the state
+   */
   @Override
   public Attempt attempt(int i, SortedMap<String, Object> view) {
     List<Step<TlcSystem.State>> steps = system.stepsOf(system.stateWith(initial, view), i);

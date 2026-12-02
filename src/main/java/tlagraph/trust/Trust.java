@@ -44,6 +44,7 @@ import java.util.Set;
 public final class Trust {
   /** Receives the graphs in which no thread can go on. */
   public interface Listener {
+    /** Receives a graph in which no thread can go on; called once for each such graph, which must not be changed. */
     void full(Graph g);
   }
 
@@ -57,6 +58,7 @@ public final class Trust {
     public long inconsistent;
     /** Revisits considered, and those that passed the condition. */
     public long revisitsConsidered;
+    /** Revisits that passed the condition and were made. */
     public long revisitsTaken;
     /** Acquisitions attempted because nothing else could run. */
     public long rescheduled;
@@ -64,9 +66,13 @@ public final class Trust {
     public long abandoned;
   }
 
+  /** The program explored. */
   private final Program program;
+  /** The {@code postpone} option described in the class comment. */
   private final boolean postpone;
+  /** The {@code newestHeldOnly} option described in the class comment. */
   private final boolean newestHeldOnly;
+  /** The {@code waitOnRevisit} option described in the class comment. */
   private final boolean waitOnRevisit;
   /** Experimental "await" form: a lock write that revisits is marked, whatever becomes of the read. */
   private boolean pinRevisitingLockWrites;
@@ -76,8 +82,11 @@ public final class Trust {
     this.pinRevisitingLockWrites = true;
     return this;
   }
+  /** Receives every full graph. */
   private final Listener listener;
+  /** The counts of this exploration, updated as it goes. */
   private final Stats stats = new Stats();
+  /** The greatest number of full graphs reported; one more ends the exploration with {@link LimitReached}. */
   private final long maxFull;
   /** A guard against a program that does not end: no graph may have more events. */
   private int maxEvents = 10_000;
@@ -102,8 +111,10 @@ public final class Trust {
 
   /** Thrown when more full graphs than the limit were reached. */
   public static final class LimitReached extends RuntimeException {
+    /** The serialization version of this exception class. */
     private static final long serialVersionUID = 1L;
 
+    /** An exception for an exploration that reached more than {@code limit} full graphs. */
     LimitReached(long limit) {
       super("more than " + limit + " full graphs");
     }
@@ -122,6 +133,7 @@ public final class Trust {
     return stats;
   }
 
+  /** The graphs scheduled but not visited yet, used as a stack, so that the exploration is depth first. */
   private final java.util.ArrayDeque<Graph> todo = new java.util.ArrayDeque<>();
 
   /** Schedules {@code g}, which the exploration owns from now on, to be visited. */
@@ -198,6 +210,10 @@ public final class Trust {
     listener.full(g);
   }
 
+  /**
+   * Adds the event of operation {@code op} of thread {@code t} to {@code g} in every way the operation allows and
+   * schedules each resulting graph. The exploration owns {@code g} from now on: it may be changed and scheduled itself.
+   */
   private void step(Graph g, int t, Op op) {
     switch (op.kind) {
       case READ: {

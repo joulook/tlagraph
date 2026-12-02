@@ -19,8 +19,11 @@ public interface SectionModel {
 
   /** A step of a thread: the token and its footprint. */
   final class Attempt {
+    /** The token of the step: the action instance or rule that takes it. */
     public final Token token;
+    /** The cells the step reads, with the values it read there; every cell is in the lock set of the thread. */
     public final SortedMap<String, Object> reads;
+    /** The cells the step writes, with the values written; a successful section stores exactly these values. */
     public final SortedMap<String, Object> writes;
 
     /**

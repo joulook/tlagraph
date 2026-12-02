@@ -24,12 +24,20 @@ public final class Op {
     ABANDON
   }
 
+  /** What the operation does. */
   public final Kind kind;
-  /** The location, or null for {@link Kind#BLOCK}. */
+  /**
+   * The location: a data location, or the location of a lock for {@link Kind#LOCK} and {@link Kind#UNLOCK};
+   * null for {@link Kind#BLOCK}, {@link Kind#BEGIN} and {@link Kind#ABANDON}.
+   */
   public final String loc;
-  /** The value written, for {@link Kind#WRITE}. */
+  /**
+   * The value written, for {@link Kind#WRITE}; for {@link Kind#ABANDON}, the set of locations whose writes wake
+   * the thread; else null.
+   */
   public final Object value;
 
+  /** An operation with the given fields; created through the static factory methods. */
   private Op(Kind kind, String loc, Object value) {
     this.kind = kind;
     this.loc = loc;

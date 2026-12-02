@@ -15,10 +15,15 @@ public final class TrustEngine {
 
   /** Counts of the exploration that the other engine does not have. */
   public static final class Extra {
+    /** Consistent graphs visited (see {@link Trust.Stats#visited}). */
     public long visited;
+    /** Graphs dropped as inconsistent. */
     public long inconsistent;
+    /** Revisits considered. */
     public long revisitsConsidered;
+    /** Revisits that passed the condition and were made. */
     public long revisitsTaken;
+    /** Postponed acquisitions attempted because nothing else could run. */
     public long rescheduled;
     /** Sections given up because they had no step (the experimental "await" form). */
     public long abandoned;
@@ -35,9 +40,16 @@ public final class TrustEngine {
   }
 
   /**
+   * Explores the program of locked sections of {@code model} with {@link Trust} and collects the graphs of the
+   * program and their projections, as {@link LockEngine#explore} does with JMC.
+   *
+   * @param model the sections
    * @param hold "hold and block" instead of "release before block"
-   * @param postpone,newestHeldOnly the two ways of treating lock acquisitions described in {@link Trust}
+   * @param postpone the {@code postpone} treatment of lock acquisitions described in {@link Trust}
+   * @param newestHeldOnly the {@code newestHeldOnly} treatment of lock acquisitions described in {@link Trust}
+   * @param waitOnRevisit the {@code waitOnRevisit} treatment of lock acquisitions described in {@link Trust}
    * @param maxFull a limit on the number of full graphs
+   * @param extra receives the counts that only this engine has
    */
   public static LockEngine.Result explore(SectionModel model, boolean hold, boolean postpone,
       boolean newestHeldOnly, boolean waitOnRevisit, long maxFull, Extra extra) {

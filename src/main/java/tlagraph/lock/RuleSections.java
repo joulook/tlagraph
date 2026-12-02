@@ -29,14 +29,25 @@ import tlagraph.core.TokenSystem;
  * the token at the reachable states that agree with that valuation; by (FS2) they all have the same footprint.
  */
 public final class RuleSections<S> implements SectionModel {
+  /** The valuation of the single initial state of the system: every cell with its value. */
   private final SortedMap<String, Object> initial;
+  /**
+   * The name of the token of each thread, indexed by thread; threads are numbered in the order of the tokens (by rank,
+   * then by name).
+   */
   private final List<String> tokenNames = new ArrayList<>();
+  /**
+   * The lock set of each thread, indexed by thread: the cells its token reads or writes at some reachable state, or all
+   * cells if {@link #global} is set.
+   */
   private final List<TreeSet<String>> lockSets = new ArrayList<>();
   /** Per thread: the steps of its token at the reachable states, by the valuation of its lock set. */
   private final List<java.util.Map<SortedMap<String, Object>, Attempt>> table = new ArrayList<>();
   /** Per thread: the valuations of its lock set at reachable states (to tell "no step" from "never seen"). */
   private final List<Set<SortedMap<String, Object>>> seen = new ArrayList<>();
+  /** True if every lock set is the set of all cells, so that the sections run one at a time. */
   private final boolean global;
+  /** The number of reachable states visited to build the lock sets and the table of steps. */
   private final int states;
 
   /**
@@ -114,6 +125,7 @@ public final class RuleSections<S> implements SectionModel {
     }
   }
 
+  /** Returns the valuation {@code cells} restricted to the cells of {@code to}, as a new map sorted by cell name. */
   private static SortedMap<String, Object> restrict(SortedMap<String, Object> cells, Set<String> to) {
     TreeMap<String, Object> out = new TreeMap<>();
     for (String c : to) {
@@ -137,21 +149,31 @@ public final class RuleSections<S> implements SectionModel {
     return global;
   }
 
+  /** Returns the valuation of the single initial state of the system. */
   @Override
   public SortedMap<String, Object> initial() {
     return initial;
   }
 
+  /** Returns the number of tokens that take a step at some reachable state: one thread for each. */
   @Override
   public int threads() {
     return lockSets.size();
   }
 
+  /** Returns a new list holding the lock set of thread {@code i}, sorted by cell name. */
   @Override
   public List<String> lockSet(int i) {
     return new ArrayList<>(lockSets.get(i));
   }
 
+  /**
+   * Looks the step up in the table built from the reachable states: the step of the token of thread {@code i} at a
+   * reachable state whose cells of the lock set have the values of {@code view}.
+   *
+   * @throws IllegalStateException if no reachable state has this valuation of the lock set, so that the table cannot
+   *     tell whether the token has a step there
+   */
   @Override
   public Attempt attempt(int i, SortedMap<String, Object> view) {
     Attempt a = table.get(i).get(view);

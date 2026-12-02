@@ -40,6 +40,7 @@ public final class LockEngine {
     public final Map<RunGraph, Integer> projections = new LinkedHashMap<>();
     /** The longest projection. */
     public int maxLength;
+    /** The wall-clock time of the exploration, in milliseconds. */
     public long millis;
   }
 

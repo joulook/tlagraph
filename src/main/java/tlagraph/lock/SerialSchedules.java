@@ -14,20 +14,27 @@ import java.util.TreeMap;
  * written; then it releases them one at a time. In any execution, order the sections by their first release
  * (a section without locks may be placed anywhere its thread allows). Of two sections that share a lock, the
  * one that acquired it first has made its first release before the other can finish acquiring, so they are in
- * the order in which they acquired the lock; the sections of one thread are in program order. The serial execution in that order has the same acquisitions per lock, so
- * every section reads the same values, hence the same signature. So the signatures of the serial executions are
+ * the order in which they acquired the lock; the sections of one thread are in program order. The serial
+ * execution in that order has the same acquisitions per lock, so every section reads the same values, hence the
+ * same signature. So the signatures of the serial executions are
  * the signatures of all executions. (The one global order in which locks are taken is needed against deadlock,
  * not for this argument.)
  *
  * <p>This is the number of executions a model checker that visits every graph of the program once must run.
  */
 public final class SerialSchedules {
+  /** The sections whose serial executions are enumerated. */
   private final SectionModel model;
+  /** True for the "hold and block" program, false for "release before block". */
   private final boolean hold;
+  /** The greatest number of serial executions enumerated before the enumeration gives up. */
   private final long maxSchedules;
+  /** The distinct signatures of the serial executions enumerated so far. */
   private final Set<Signature> signatures = new HashSet<>();
+  /** The number of serial executions enumerated so far, counting those with equal signatures. */
   private long schedules;
 
+  /** An enumeration with no execution found yet; created by the static methods {@code of} and {@code ofAwait}. */
   private SerialSchedules(SectionModel model, long maxSchedules, boolean hold) {
     this.model = model;
     this.maxSchedules = maxSchedules;
@@ -71,6 +78,14 @@ public final class SerialSchedules {
     return s.signatures;
   }
 
+  /**
+   * Extends the serial order {@code order} in every way by a section that has a step at {@code cells}, and records the
+   * signature of every order after which no section has one.
+   *
+   * @param cells the values of the cells after the sections of {@code order}
+   * @param order the threads whose sections ran so far, in order; each of these sections had a step
+   * @throws IllegalStateException if more than {@link #maxSchedules} serial executions are reached
+   */
   private void runAwait(TreeMap<String, Object> cells, List<Integer> order) {
     boolean any = false;
     for (int t = 0; t < model.threads(); t++) {
@@ -109,7 +124,17 @@ public final class SerialSchedules {
     }
   }
 
-  /** One serial step of "hold and block": the thread, and how many of its locks it took (all, or fewer if stuck). */
+  /**
+   * Extends the serial order {@code order} of "hold and block" in every way by one more step of a thread that has
+   * not stopped, and records the signature of every order after which all threads have stopped.
+   *
+   * @param cells the values of the cells after the steps of {@code order}
+   * @param stopped which threads have stopped
+   * @param deadLocks the cells whose locks are held by stopped threads, and so are never released
+   * @param order the serial steps so far, each the thread and how many of its locks it took: all of them, or
+   *     fewer if it got stuck on a lock of {@code deadLocks}
+   * @throws IllegalStateException if more than {@link #maxSchedules} serial executions are reached
+   */
   private void runHold(TreeMap<String, Object> cells, boolean[] stopped, Set<String> deadLocks,
       List<int[]> order) {
     boolean all = true;
