@@ -158,7 +158,8 @@ public class SuiteTest {
     RunGraph readFirst = RunGraph.of(init, java.util.List.of(reader, adder));
     RunGraph addFirst = RunGraph.of(init, java.util.List.of(adder, reader));
     assertTrue(!readFirst.equals(addFirst));
-    assertEquals(RunGraph.of(init, java.util.List.of(reader, other)), RunGraph.of(init, java.util.List.of(other, reader)));
+    assertEquals(RunGraph.of(init, java.util.List.of(reader, other)),
+        RunGraph.of(init, java.util.List.of(other, reader)));
   }
 
   /**

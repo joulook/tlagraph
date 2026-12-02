@@ -274,7 +274,8 @@ public class TlcSuiteTest {
     assertEquals("0", r.get("maxLength"));
     r = sound("ValueIdentity", 1, "0");
     assertEquals("2", r.get("states"));
-    assertTrue(r.get("output"), r.get("output").contains("| R{done=0} | W{a=<<7, 8>>, b=(\"k\" :> 1), c={1, 2, 3}, done=1}"));
+    assertTrue(r.get("output"),
+        r.get("output").contains("| R{done=0} | W{a=<<7, 8>>, b=(\"k\" :> 1), c={1, 2, 3}, done=1}"));
   }
 
   /** The operators of the module TLC that are functions of their arguments are accepted. */

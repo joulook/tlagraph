@@ -24,7 +24,8 @@ import tlagraph.rules.IntState;
  * global runtime).
  *
  * <pre>
- *   LockAttackMain (table|tree) SEED [global] REPORTDIR
+ *   LockAttackMain (table|tree) SEED [global|per-cell] REPORTDIR
+ *   LockAttackMain tla SPEC [global|per-cell] REPORTDIR
  * </pre>
  *
  * <p>The expected numbers come from a section-level simulation of the program of locked sections, written here
@@ -61,8 +62,6 @@ public final class LockAttackMain {
     final List<TreeSet<String>> lockSets = new ArrayList<>();
     /** The number of reachable states. */
     int states;
-    /** The length of the longest run; not computed by {@link #shape}, so it stays zero. */
-    int longest;
   }
 
   /**
@@ -185,11 +184,18 @@ public final class LockAttackMain {
   }
 
   /**
-   * Checks one system; the arguments are {@code (table|tree) SEED [global] REPORTDIR} or
-   * {@code tla SPEC [global] REPORTDIR}. Ends the process with {@link System#exit} so that the engine's runtime
-   * does not keep it alive.
+   * Checks one system; the arguments are {@code (table|tree) SEED [global|per-cell] REPORTDIR} or
+   * {@code tla SPEC [global|per-cell] REPORTDIR}, with one lock per cell if neither word is given. Ends the
+   * process with {@link System#exit} so that the engine's runtime does not keep it alive. A wrong number of
+   * arguments or another word in the place of the lock mode prints the usage and ends with status 64.
    */
   public static void main(String[] args) throws Exception {
+    if (args.length < 3 || args.length > 4
+        || args.length == 4 && !args[2].equals("global") && !args[2].equals("per-cell")) {
+      System.err.println("usage: LockAttackMain (table|tree) SEED [global|per-cell] REPORTDIR"
+          + " | tla SPEC [global|per-cell] REPORTDIR");
+      System.exit(64);
+    }
     String kind = args[0];
     long seed = kind.equals("tla") ? 0 : Long.parseLong(args[1]);
     boolean global = args.length > 3 && args[2].equals("global");

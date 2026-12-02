@@ -175,7 +175,7 @@ public class TrustSuiteTest {
    * The experimental "await" form: on every model the distinct graphs reported are exactly the maximal runs of
    * the model up to the order of sections with disjoint lock sets, and their projections are exactly the
    * complete graphs of the model. On the small models every graph is reported once; on two-phase commit some
-   * are reported more than once (40 executions for 31 graphs). Executions that do not end in a state where no
+   * are reported more than once. Executions that do not end in a state where no
    * section has a step are left out. This holds on the suite only: on random systems the await form loses a
    * graph now and then (see the other test of this package), so it is not complete in general.
    */

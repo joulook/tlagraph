@@ -322,9 +322,17 @@ public class BruteForceTrustTest {
     return key(threads, co);
   }
 
-  /** Runs the exploration; a failure description or null. */
+  /** Runs the brute-force enumeration and the exploration; a failure description or null. */
   static String compare(String name, Program p, boolean postpone, boolean newest, boolean wait) {
-    Set<String> expected = bruteForce(p, 3_000_000);
+    return compare(name, p, bruteForce(p, 3_000_000), postpone, newest, wait);
+  }
+
+  /**
+   * Runs the exploration and compares the graphs it reports with {@code expected}, the graphs of the brute-force
+   * enumeration; a failure description or null.
+   */
+  static String compare(String name, Program p, Set<String> expected, boolean postpone, boolean newest,
+      boolean wait) {
     Map<String, Integer> got = new HashMap<>();
     Trust trust = new Trust(p, postpone, newest, wait, 1_000_000, g -> got.merge(key(g), 1, Integer::sum));
     try {
@@ -380,7 +388,10 @@ public class BruteForceTrustTest {
     return out;
   }
 
-  /** Litmus programs without locks: w+w+rr, r+ww, store buffering, message passing, coherence tests. */
+  /**
+   * Litmus programs without locks: w+w+rr, r+ww, store buffering, message passing, coherence tests. Each runs
+   * without and with the treatments of acquisitions, which must change nothing in a program that takes no lock.
+   */
   @Test
   public void litmus() {
     SortedMap<String, Object> xy = init("x", 0, "y", 0);
@@ -450,6 +461,7 @@ public class BruteForceTrustTest {
   @Test
   public void randomPrograms() {
     int n = Integer.getInteger("tester.bruteSystems", 400);
+    descriptions.clear();
     List<String> failures = new ArrayList<>();
     long graphs = 0;
     int skipped = 0;
@@ -463,7 +475,7 @@ public class BruteForceTrustTest {
         skipped++;
         continue;
       }
-      String f = compare("seed " + (5000L + i), p, false, false, false);
+      String f = compare("seed " + (5000L + i), p, all, false, false, false);
       if (f != null) {
         failures.add(f + "\n  program: " + describe(p));
       }
@@ -541,7 +553,8 @@ public class BruteForceTrustTest {
 
   /**
    * The code of every program made by {@link #randomProgram}, by identity, for {@link #describe}: per thread a
-   * list of operations {@code {kind, location or lock, constant}}.
+   * list of operations {@code {kind, location or lock, constant}}. Emptied at the start of every test that makes
+   * random programs.
    */
   private static final Map<Program, List<List<int[]>>> descriptions = new java.util.IdentityHashMap<>();
 
@@ -573,6 +586,7 @@ public class BruteForceTrustTest {
   @Test
   public void randomProgramsWithWaitingLocks() {
     int n = Integer.getInteger("tester.bruteSystems", 400);
+    descriptions.clear();
     List<String> failures = new ArrayList<>();
     long graphs = 0;
     int skipped = 0;
@@ -588,7 +602,7 @@ public class BruteForceTrustTest {
           skipped++;
           continue;
         }
-        String f = compare("seed " + (9000L + i), p, true, true, true);
+        String f = compare("seed " + (9000L + i), p, all, true, true, true);
         if (f != null) {
           failures.add(f + "\n  program: " + describe(p));
         }

@@ -109,7 +109,8 @@ public class LockAttackTest {
   /** S1 has 4 executions: a limit of 3 cuts the exploration, and LockMain must not call it complete. */
   @Test
   public void limitBelowTheCountIsReported() throws Exception {
-    Map<String, String> r = runMain("tlagraph.lock.LockMain", "tlagraph-lock:", "--suite", "S1", "--max-executions", "3");
+    Map<String, String> r =
+        runMain("tlagraph.lock.LockMain", "tlagraph-lock:", "--suite", "S1", "--max-executions", "3");
     assertEquals(r.get("output"), "3", r.get("executions"));
     assertEquals(r.get("output"), "true", r.get("limitReached"));
     assertEquals(r.get("output"), "false", r.get("complete"));
