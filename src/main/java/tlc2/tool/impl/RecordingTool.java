@@ -20,7 +20,11 @@ import tlagraph.tlc.FineWrite;
 import tlagraph.tlc.RecState;
 import tlagraph.tlc.Recorder;
 import tlc2.util.Context;
+import tlc2.value.impl.FcnRcdValue;
+import tlc2.value.impl.IntValue;
+import tlc2.value.impl.TupleValue;
 import tlc2.value.impl.Value;
+import tlc2.value.impl.ValueExcept;
 import util.FilenameToStream;
 
 /**
@@ -374,6 +378,72 @@ public final class RecordingTool extends Tool {
    */
   @Override
   protected Value evalAppl(OpApplNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
+    if (BuiltInOPs.getOpCode(expr.getOperator().getName()) == OPCODE_exc) {
+      return evalExcept(expr, c, s0, s1, control, cm);
+    }
+    return evalRecorded(expr, c, s0, s1, control, cm);
+  }
+
+  /**
+   * Evaluates {@code [f EXCEPT ![a] = e, ...]} as TLC does, except for how an argument is looked up in a tuple.
+   *
+   * <p>TLC first looks every argument {@code a} up in {@code f}; if {@code f} has no value there, it leaves
+   * {@code f} unchanged and prints a warning. A function that TLC holds as an explicit list of arguments and
+   * values answers that an argument of another kind, such as a model value, is not in its domain. A tuple
+   * rejects every argument that is no integer with an error. The values of a state hold every function on
+   * {@code 1..n} as a tuple ({@link Canon#normal}), however the specification built it, so here a tuple is
+   * asked as the explicit function it equals: an expression that TLC evaluates on its own form of the value is
+   * evaluated to the same result.
+   */
+  private Value evalExcept(OpApplNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
+    ExprOrOpArgNode[] args = expr.getArgs();
+    Value result = this.eval((SemanticNode) args[0], c, s0, s1, control, cm);
+    for (int i = 1; i < args.length; i++) {
+      ExprOrOpArgNode[] pair = ((OpApplNode) args[i]).getArgs();
+      ExprOrOpArgNode[] components = ((OpApplNode) pair[0]).getArgs();
+      Value[] path = new Value[components.length];
+      for (int j = 0; j < path.length; j++) {
+        path[j] = this.eval((SemanticNode) components[j], c, s0, s1, control, cm);
+      }
+      Value at = selectPath(result, path);
+      if (at != null) {
+        Value rhs = this.eval((SemanticNode) pair[1], c.cons(EXCEPT_AT, at), s0, s1, control, cm);
+        result = (Value) result.takeExcept(new ValueExcept(path, rhs));
+      }
+    }
+    return result;
+  }
+
+  /**
+   * The value of {@code function} at the path of arguments, or null if some argument on the way is not in the
+   * domain. A tuple that is asked for an argument that is no integer answers as the function with the explicit
+   * domain {@code 1..n} that it equals. Everything else is TLC's own lookup, with TLC's own errors.
+   */
+  private static Value selectPath(Value function, Value[] path) {
+    Value current = function;
+    for (Value argument : path) {
+      if (current instanceof TupleValue && !(argument instanceof IntValue)) {
+        Value[] elems = ((TupleValue) current).elems;
+        Value[] domain = new Value[elems.length];
+        for (int i = 0; i < domain.length; i++) {
+          domain[i] = IntValue.gen(i + 1);
+        }
+        current = new FcnRcdValue(domain, elems, true).select(argument);
+      } else {
+        current = current.select(new Value[] {argument});
+      }
+      if (current == null) {
+        return null;
+      }
+    }
+    return current;
+  }
+
+  /**
+   * Evaluates an application that is no EXCEPT as TLC does, with the additions that {@link #evalAppl} describes
+   * while an action is recorded.
+   */
+  private Value evalRecorded(OpApplNode expr, Context c, TLCState s0, TLCState s1, int control, CostModel cm) {
     final Recorder rec = recorder;
     if (rec == null) {
       return evalApplImpl(expr, c, s0, s1, control, cm);

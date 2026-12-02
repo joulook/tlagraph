@@ -96,9 +96,20 @@ public final class RecState extends TLCState {
     return new RecState(values.clone(), kind);
   }
 
-  /** A copy that has no relation to this state: used as a state of the system. */
+  /**
+   * A copy that has no relation to this state, used as a state of the system. The copy holds every value in the
+   * one representation of {@link Canon#normal}, so that what later actions read depends on the values of the
+   * state only and not on how they were built. This state keeps its own values: TLC may still be evaluating
+   * with it. Call {@link #force} first, and call this while the step that produced the state is still recorded.
+   */
   public RecState detached() {
-    RecState c = new RecState(values.clone(), kind.clone());
+    IValue[] normal = values.clone();
+    for (int i = 0; i < normal.length; i++) {
+      if (normal[i] != null) {
+        normal[i] = Canon.normal((Value) normal[i]);
+      }
+    }
+    RecState c = new RecState(normal, kind.clone());
     c.fine = fine == null ? null : fine.clone();
     return c;
   }

@@ -728,4 +728,104 @@ public class TlcSuiteTest {
     Map<String, String> r = run("S13", "--bound", "3");
     assertEquals("2", r.get("exit"));
   }
+  /**
+   * Values built in several forms: a set as an enumeration, as a set of records and by unions with either
+   * ({@code SetForms}; inside a record and a function in {@code SetFormsNested}); a sequence as a tuple and as a
+   * function ({@code FunctionForms}); a record as a record and as a function ({@code RecordForms}); a pair
+   * matched by bound identifiers as a tuple and as a function ({@code TupleForms}); and the new value of a
+   * variable used while the action still has a choice to make ({@code PrimedForms}); EXCEPT with an argument of
+   * another kind than the arguments of the function ({@code ExceptForms}) and equality between functions of
+   * different kinds ({@code CompareForms}), which TLC evaluates on the functions as these specifications write
+   * them. In both cell modes: the states that TLC finds, no invariant violated, and the numbers of graphs that
+   * follow when an action reads the same whatever the form of a value.
+   */
+  @Test
+  public void valuesBuiltInSeveralForms() throws Exception {
+    String[][] cases = {{"SetForms", "26", "36"}, {"SetFormsNested", "18", "12"}, {"FunctionForms", "10", "3"},
+        {"RecordForms", "9", "6"}, {"TupleForms", "7", "6"}, {"PrimedForms", "3", "2"}, {"ExceptForms", "5", "1"},
+        {"CompareForms", "2", "1"}};
+    for (String[] c : cases) {
+      Map<String, String> r = run(c[0], "--bound", "12", "--reference", "--footprints", "5000");
+      assertEquals(c[0] + "\n" + r.get("output"), "0", r.get("exit"));
+      assertEquals(c[0], c[1], r.get("states"));
+      assertEquals(c[0], c[2], r.get("completeGraphs"));
+      assertEquals(c[0], "0", r.get("invariantViolations"));
+      assertEquals(c[0], "true", r.get("reference.agrees"));
+      assertEquals(c[0], "0", r.get("footprint.violations"));
+      Map<String, String> f = fine(c[0], 12);
+      assertEquals(c[0], c[1], f.get("states"));
+      assertEquals(c[0], c[2], f.get("completeGraphs"));
+    }
+  }
+
+  /**
+   * A specification that TLC checks without error only because it evaluates a set constructor lazily over a set
+   * of records ({@code SetFormsLazy}): the values of a state are stored as enumerations, so the condition is
+   * evaluated for every element and the run stops with the evaluation error, as TLC does when the same set is
+   * written as an enumeration.
+   */
+  @Test
+  public void lazilyHiddenErrorIsReported() throws Exception {
+    Map<String, String> r = run("SetFormsLazy", "--bound", "4");
+    assertEquals(r.get("output"), "1", r.get("exit"));
+    assertTrue(r.get("output"), r.get("error").contains("\\div"));
+  }
+
+  /**
+   * A kind of specification on which TLC stops and this tool does not ({@code PatternForms}): a
+   * pair of bound identifiers over a function on {@code {1, 2}} that is not written as a tuple. TLC matches
+   * the pattern against tuples only and reports an error after 2 states; the function is stored as the tuple it
+   * equals, the pattern matches, and the run has 3 states.
+   */
+  @Test
+  public void patternOverAFunctionThatIsATuple() throws Exception {
+    Map<String, String> r = run("PatternForms", "--bound", "4");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("3", r.get("states"));
+  }
+
+  /**
+   * Another kind of specification on which TLC stops and this tool does not ({@code ExceptKinds}): EXCEPT
+   * with an argument of another kind than the arguments of a value written as a tuple or as a record. TLC
+   * reports an error at the first such step; here the value is left unchanged, as TLC leaves the same value
+   * when it is written as a function, and the run has 4 states with the invariant true.
+   */
+  @Test
+  public void exceptWithAnArgumentOfAnotherKind() throws Exception {
+    Map<String, String> r = run("ExceptKinds", "--bound", "4");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("4", r.get("states"));
+    assertEquals("0", r.get("invariantViolations"));
+  }
+
+  /**
+   * The known case in which this tool stops and TLC does not: a function on {@code {1}} that TLC holds with an
+   * explicit domain, compared with a function whose domain holds a model value. TLC compares the two domains
+   * and answers; the function is stored as the tuple it equals, and the comparison of a tuple rejects that
+   * domain, as in TLC when the function is written as a tuple. Four paths to the comparison, each with
+   * variables and with finer cells: an action ({@code SequenceAndModelValues}), a set that holds both functions
+   * ({@code ...Set}), an initial state ({@code ...Init}) and an invariant ({@code ...Invariant}). Every run
+   * must end with exit status 1 and the error, and must not print the result of an exploration. In the control
+   * ({@code ...Sizes}) the domains differ in size and the comparison is answered: 2 states, as in TLC.
+   */
+  @Test
+  public void sequenceComparedWithAFunctionOnModelValues() throws Exception {
+    for (String path : new String[] {"", "Set", "Init", "Invariant"}) {
+      for (String cells : new String[] {"variables", "fine"}) {
+        String name = "SequenceAndModelValues" + path;
+        Map<String, String> r = run(name, "--bound", "4", "--cells", cells);
+        String what = name + " (" + cells + ")\n" + r.get("output");
+        assertEquals(what, "1", r.get("exit"));
+        assertTrue(what, r.get("error").contains("with non-integer"));
+        assertEquals(what, null, r.get("completeGraphs"));
+        assertEquals(what, null, r.get("invariantViolations"));
+      }
+    }
+    for (String cells : new String[] {"variables", "fine"}) {
+      Map<String, String> r = run("SequenceAndModelValuesSizes", "--bound", "4", "--cells", cells);
+      assertEquals(r.get("output"), "0", r.get("exit"));
+      assertEquals("2", r.get("states"));
+      assertEquals("0", r.get("invariantViolations"));
+    }
+  }
 }

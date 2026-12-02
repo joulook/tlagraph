@@ -10,6 +10,7 @@ import tlc2.value.impl.IntValue;
 import tlc2.value.impl.ModelValue;
 import tlc2.value.impl.SetEnumValue;
 import tlc2.value.impl.StringValue;
+import tlc2.value.impl.TupleValue;
 import tlc2.value.impl.Value;
 
 /**
@@ -65,6 +66,109 @@ public final class Canon {
       out.put(key, text(fr.values[i]));
     }
     return n == 0 ? null : out;
+  }
+
+  /**
+   * The one representation of a value: a value equal to {@code v} whose form depends on the value alone.
+   * <ul>
+   *   <li>A number, a string, a Boolean and a model value are kept.</li>
+   *   <li>A set is an explicit enumeration of the representations of its elements.</li>
+   *   <li>A function whose domain is {@code 1..n} with {@code n > 0} is a tuple.</li>
+   *   <li>Any other function, a record and the empty function included, is an explicit list of the
+   *       representations of its arguments, in TLC's order, and of its values.</li>
+   * </ul>
+   * The value itself is returned when it already has this form.
+   *
+   * <p>TLC holds equal values in objects of several classes (a set as an enumeration, a union, a set of records
+   * or a set constructor that is not yet evaluated; a sequence as a tuple or as a function; a record as a record
+   * or as a function) and evaluates some expressions differently for different classes: a set constructor over an
+   * enumeration is evaluated at once on every element and over another class only on the elements that are asked
+   * for later; a tuple of bound identifiers is matched against a tuple only; a record cannot be compared with a
+   * function whose domain holds an untyped model value, while a function with an explicit domain can. What an
+   * action reads, and whether its evaluation succeeds, would then depend on how the value of a variable was
+   * built. The values of a state are therefore stored in this form. A tuple is chosen for a non-empty sequence
+   * because some of TLC's paths that bind a tuple of identifiers or build a function require that class. Explicit
+   * domains avoid the restrictions of TLC's records on comparisons and lookups. The lookup of an argument that is
+   * no integer by EXCEPT, which a tuple refuses, is evaluated by {@code RecordingTool} through an explicit
+   * domain.
+   *
+   * <p>A known limitation remains. The equality and the order of a tuple reject a function of the same size whose
+   * domain holds an untyped model value, where two functions with explicit domains are compared element by
+   * element. A non-empty function on {@code 1..n} that TLC holds with an explicit domain can therefore be
+   * compared with such a function in TLC and not here; this also shows in membership, in comparisons of values
+   * that contain the two, and when a set that holds both is ordered. The methods of TLC's tuple that decide this
+   * are final, so a subclass cannot remove the limitation in the TLC this tool is built on.
+   *
+   * <p>The value is expected to have been evaluated completely before (see {@link RecState#force}). A part
+   * that TLC did not keep from that evaluation is evaluated again here, with the same result and the same
+   * reads, so the caller must still be recording the step that produced the value.
+   */
+  public static Value normal(Value v) {
+    if (v instanceof IntValue || v instanceof BoolValue || v instanceof StringValue || v instanceof ModelValue) {
+      return v;
+    }
+    if (v instanceof TupleValue && ((TupleValue) v).elems.length > 0) {
+      TupleValue t = (TupleValue) v;
+      Value[] elems = normalAll(t.elems);
+      return elems == t.elems ? t : new TupleValue(elems);
+    }
+    Value f = v.toFcnRcd();
+    if (f instanceof FcnRcdValue) {
+      FcnRcdValue g = (FcnRcdValue) f;
+      if (g.values.length > 0) {
+        Value tuple = g.toTuple();
+        if (tuple instanceof TupleValue) {
+          return new TupleValue(normalAll(((TupleValue) tuple).elems));
+        }
+      }
+      g.normalize();
+      Value[] domain;
+      if (g.intv != null) {
+        domain = new Value[g.intv.size()];
+        for (int i = 0; i < domain.length; i++) {
+          domain[i] = IntValue.gen(g.intv.low + i);
+        }
+      } else {
+        domain = normalAll(g.domain);
+      }
+      Value[] values = normalAll(g.values);
+      return v == g && g.intv == null && domain == g.domain && values == g.values ? g
+          : new FcnRcdValue(domain, values, true);
+    }
+    Value e = v.toSetEnum();
+    if (e instanceof SetEnumValue) {
+      SetEnumValue se = (SetEnumValue) e;
+      se.normalize();
+      Value[] elems = new Value[se.elems.size()];
+      boolean same = v instanceof SetEnumValue;
+      for (int i = 0; i < elems.length; i++) {
+        Value x = se.elems.elementAt(i);
+        elems[i] = normal(x);
+        same &= elems[i] == x;
+      }
+      if (same) {
+        return v;
+      }
+      SetEnumValue out = new SetEnumValue(elems, false);
+      out.normalize();
+      return out;
+    }
+    return v;
+  }
+
+  /** {@link #normal} of every value of {@code values}: the array itself if none changes, else a new array. */
+  private static Value[] normalAll(Value[] values) {
+    Value[] out = values;
+    for (int i = 0; i < values.length; i++) {
+      Value n = normal(values[i]);
+      if (n != values[i]) {
+        if (out == values) {
+          out = values.clone();
+        }
+        out[i] = n;
+      }
+    }
+    return out;
   }
 
   /** The texts of the elements of a set, sorted; null for a value that is not a set. */

@@ -637,10 +637,14 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
           throw new IllegalStateException("a successor of " + actionNames[action]
               + " does not give a value to every variable");
         }
+        // The successor is evaluated completely and copied in its normal representation while the step is still
+        // recorded. TLC's own state is left as it is: TLC goes on evaluating with it for its other successors.
         boolean wasInFrame = rec.inFrame;
         rec.inFrame = false;
+        RecState next;
         try {
           ((RecState) s1).force();
+          next = ((RecState) s1).detached();
         } finally {
           rec.inFrame = wasInFrame;
         }
@@ -649,7 +653,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
             written.set(v);
           }
         }
-        out.add(new Emitted(((RecState) s1).detached(), rec));
+        out.add(new Emitted(next, rec));
         return this;
       }
     };
