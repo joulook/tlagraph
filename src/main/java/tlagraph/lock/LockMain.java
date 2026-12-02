@@ -13,7 +13,7 @@ import tlagraph.tlc.TlcSystem;
  * Command line of the lock engine.
  *
  * <pre>
- *   java -cp ... tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) --bound N
+ *   java -cp ... tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) [--bound N]
  *       [--global] [--lock-sets-from-states] [--fine-cells [--witnesses] [--filters]]
  *       [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit]]
  *       [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]
@@ -21,7 +21,11 @@ import tlagraph.tlc.TlcSystem;
  *
  * <p>By default the program of sections is explored by JMC ({@link LockEngine}); with {@code --native}, by the
  * exploration of {@link tlagraph.trust.TrustEngine}, which also takes the program forms {@code --hold} and
- * {@code --await} and the options of lock acquisition described in {@link tlagraph.trust.Trust}.
+ * {@code --await} and the options of lock acquisition described in {@link tlagraph.trust.Trust}. The two
+ * program forms are refused, with exit status 64, without {@code --native}: JMC runs the program in which a
+ * section without a step releases its locks, and its executions cannot be compared with the graphs of another
+ * program. {@code --bound} is the greatest length of a run of a specification (1000 if it is not given); a model
+ * of the suite has its own bound, and {@code --bound} is ignored for it.
  *
  * <p>{@code --witnesses} and {@code --filters} refine cells finer than variables and are refused, with exit
  * status 64, without {@code --fine-cells}.
@@ -59,10 +63,6 @@ public final class LockMain {
    * waits for a write to its lock set.
    */
   private static boolean await;
-  /**
-   * Set by {@code --plain}, which also turns the three options of lock acquisition off; the flag itself is not read.
-   */
-  private static boolean plain;
   /**
    * For {@code --native}: postpone an acquisition while its lock is held (see {@link tlagraph.trust.Trust}); turned off
    * by {@code --no-postpone} and {@code --plain}.
@@ -105,7 +105,9 @@ public final class LockMain {
       res = LockEngine.explore(sections, maxExecutions, report);
     }
     Map<String, String> r = new LinkedHashMap<>();
-    r.put("engine", engine + (engine.equals("native") ? (await ? ", await (EXPERIMENT: every result is a maximal run, but a graph can be missing or reported twice)" : hold ? ", hold and block" : ", release before block")
+    r.put("engine", engine + (engine.equals("native")
+        ? (await ? ", await (EXPERIMENT: every result is a maximal run, but a graph can be missing or reported twice)"
+            : hold ? ", hold and block" : ", release before block")
         + ", postpone=" + postpone + ", newestHeldOnly=" + newestOnly + ", waitOnRevisit=" + waitOnRevisit
         : ", release before block"));
     r.put("threads", String.valueOf(sections.threads()));
@@ -120,7 +122,8 @@ public final class LockMain {
     if (engine.equals("native")) {
       r.put("executionsWithAStoppedThread", String.valueOf(res.blocked));
     } else {
-      r.put("jmcReportedBlocked", String.valueOf(res.blocked) + (res.limitReached ? " (may omit the last execution)" : ""));
+      r.put("jmcReportedBlocked",
+          String.valueOf(res.blocked) + (res.limitReached ? " (may omit the last execution)" : ""));
     }
     r.put("limitReached", String.valueOf(res.limitReached));
     r.put("jmcError", String.valueOf(res.error));
@@ -215,7 +218,6 @@ public final class LockMain {
           await = true;
           break;
         case "--plain":
-          plain = true;
           postpone = false;
           newestOnly = false;
           waitOnRevisit = false;
@@ -255,6 +257,10 @@ public final class LockMain {
     }
     if ((witnesses || filters) && !fineCells) {
       System.err.println("--witnesses and --filters need --fine-cells");
+      System.exit(64);
+    }
+    if ((hold || await) && !engine.equals("native")) {
+      System.err.println("--hold and --await need --native");
       System.exit(64);
     }
     PrintStream out = System.out;
@@ -342,8 +348,10 @@ public final class LockMain {
             maxSchedules, report);
       }
     } else {
-      System.err.println("usage: tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) --bound N [--global] "
-          + "[--lock-sets-from-states] [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]");
+      System.err.println("usage: tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) [--bound N]\n"
+          + "    [--global] [--lock-sets-from-states] [--fine-cells [--witnesses] [--filters]]\n"
+          + "    [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit]]\n"
+          + "    [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]");
       System.exit(64);
       return null;
     }

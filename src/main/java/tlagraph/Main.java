@@ -35,7 +35,9 @@ import tlagraph.tlc.Unsupported;
  * deadlock (unless the configuration says {@code CHECK_DEADLOCK FALSE}); 10 a false assumption; 2 a run longer
  * than the bound and nothing found before it; 3 the specification uses something that is refused; 30 a check
  * that was asked for failed ({@code --reference} disagrees, or {@code --footprints} found a violation): then no
- * other number printed is to be trusted; 1 any other error; 64 bad arguments.
+ * other number printed is to be trusted; also 30, when nothing else was found, if {@code --footprints N} could
+ * not run because the specification has more than N reachable states ({@code footprint.notRun} is printed, and
+ * the other numbers stand); 1 any other error; 64 bad arguments.
  *
  * <p>What the numbers are: {@code states} is the number of distinct states at the ends of the consistent graphs
  * visited (kept in memory, unlike the exploration itself, which keeps one run); {@code deadlocks} is the number

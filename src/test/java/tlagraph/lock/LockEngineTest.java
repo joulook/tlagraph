@@ -184,8 +184,9 @@ public class LockEngineTest {
   /**
    * Checks the result of the lock engine on a specification: exit status 0, the given numbers of threads, of
    * cells summed over the lock sets of all threads, of executions and of distinct projections, and every
-   * comparison true: projections consistent, complete graphs covered, no program graph twice, and exactly the
-   * graphs of the program run.
+   * comparison true: projections consistent, complete graphs covered, no JMC error, no program graph twice, and
+   * exactly the graphs of the program run, whose number, enumerated apart from JMC, must also equal
+   * {@code executions}.
    *
    * @param r the result of {@link #spec}
    * @param what the name used in failure messages
@@ -199,7 +200,10 @@ public class LockEngineTest {
     assertEquals(what + ": projections", String.valueOf(projections), r.get("projections"));
     assertEquals(what, "true", r.get("sound"));
     assertEquals(what, "true", r.get("complete"));
+    assertEquals(what + ": JMC error", "null", r.get("jmcError"));
     assertEquals(what, "true", r.get("eachProgramGraphOnce"));
+    assertEquals(what + ": graphs of the program, enumerated apart", String.valueOf(executions),
+        r.get("programGraphsExpected"));
     assertEquals(what, "true", r.get("allProgramGraphs"));
   }
 
@@ -236,6 +240,19 @@ public class LockEngineTest {
       Map<String, String> r = spec("Fork", "--native", option);
       assertEquals(option + "\n" + r.get("output"), "64", r.get("exit"));
       assertEquals(option, null, r.get("executions"));
+    }
+  }
+
+  /**
+   * The program forms "hold and block" and "await" exist on the engine of this repository only: without
+   * {@code --native} they are refused with exit status 64, before anything is explored.
+   */
+  @Test
+  public void programFormsNeedTheNativeEngine() throws Exception {
+    for (String form : new String[] {"--hold", "--await"}) {
+      Map<String, String> r = spec("Fork", form);
+      assertEquals(form + "\n" + r.get("output"), "64", r.get("exit"));
+      assertEquals(form, null, r.get("executions"));
     }
   }
 
