@@ -1,4 +1,6 @@
 ---- MODULE ChooseState ----
+\* A writes CHOOSE over a set variable that B changes.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, S
 Init == x = 0 /\ S = {3}

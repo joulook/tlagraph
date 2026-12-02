@@ -1,4 +1,6 @@
 ---- MODULE WH42 ----
+\* One operator with an existential called twice in a disjunction, with different arguments.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 OpB(v) == \E x \in S : y' = x + v

@@ -1,4 +1,6 @@
 ---- MODULE Implicit ----
+\* Instantiates M without WITH: every declaration is replaced by the variable of the same name.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, w, f, g, S, T, k0, k1, k2, k3, k4
 INSTANCE M

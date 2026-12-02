@@ -1,4 +1,6 @@
 ---- MODULE Param ----
+\* A parameterized instance of M used with six different argument lists.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, w, f, g, S, T, k0, k1, k2, k3, k4, k5
 P(a, b, F, U) == INSTANCE M WITH x <- a, y <- b, w <- w, f <- F, S <- U

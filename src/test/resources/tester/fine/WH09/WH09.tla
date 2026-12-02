@@ -1,4 +1,6 @@
 ---- MODULE WH09 ----
+\* An existential inside an operator used twice in one disjunction.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 Op == \E x \in S : y' = x + 10

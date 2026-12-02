@@ -27,30 +27,41 @@ import tlagraph.explore.RunGraph;
 import tlagraph.rules.IntState;
 
 /**
- * Systems that violate the contract in one point each (does FootprintCheck see it, what does the
- * exploration do), and systems that meet it in unusual ways (step order, ties, values).
+ * Edge cases of the {@link TokenSystem} contract, on small hand-written systems.
+ *
+ * <p>Some systems violate the contract in exactly one point: a read that is not declared, a write map that misses
+ * a changed cell, a read map with a wrong value, two steps of one token, a step that changes nothing, a repeated
+ * initial state. For each, the test states whether {@link FootprintCheck} reports it and what the exploration then
+ * does. Other systems meet the contract in unusual ways (order of steps, equal ranks, unusual values), and the
+ * exploration must then agree with the brute-force {@link Oracle} and with {@link ReferenceExplorer}.
  */
 public class ContractEdgeTest {
 
   /** A hand-written system over int cells c0..c(k-1): each token is a function from a state to a step or null. */
   static final class Hand implements TokenSystem<IntState> {
+    /** The initial states, as given (repetitions are kept). */
     final List<IntState> inits;
+    /** The tokens; each returns the step of its token at a state, or null if the token is undefined there. */
     final List<Function<IntState, Step<IntState>>> tokens = new ArrayList<>();
 
+    /** Creates a system with the given initial states and no tokens. */
     Hand(IntState... inits) {
       this.inits = Arrays.asList(inits);
     }
 
+    /** Adds a token and returns this system. */
     Hand add(Function<IntState, Step<IntState>> f) {
       tokens.add(f);
       return this;
     }
 
+    /** The initial states as given, repetitions included. */
     @Override
     public List<IntState> initialStates() {
       return inits;
     }
 
+    /** The non-null results of the tokens at {@code s}, in the order the tokens were added. */
     @Override
     public List<Step<IntState>> steps(IntState s) {
       List<Step<IntState>> out = new ArrayList<>();
@@ -63,6 +74,7 @@ public class ContractEdgeTest {
       return out;
     }
 
+    /** Every cell of the state, named {@code c0}, {@code c1}, and so on. */
     @Override
     public SortedMap<String, Object> cells(IntState s) {
       TreeMap<String, Object> m = new TreeMap<>();
@@ -73,6 +85,7 @@ public class ContractEdgeTest {
     }
   }
 
+  /** A map from alternating keys and values: {@code m("c0", 1, "c1", 2)}. */
   static Map<String, Object> m(Object... kv) {
     Map<String, Object> out = new HashMap<>();
     for (int i = 0; i < kv.length; i += 2) {
@@ -81,6 +94,7 @@ public class ContractEdgeTest {
     return out;
   }
 
+  /** The state {@code s} with cell {@code c} set to {@code v}. */
   static IntState set(IntState s, int c, int v) {
     int[] a = new int[s.size()];
     for (int i = 0; i < a.length; i++) {
@@ -100,9 +114,11 @@ public class ContractEdgeTest {
         .add(s -> s.get(1) != 0 ? null : new Step<>(tB, m("c1", 0), m("c1", 1), set(s, 1, 1)));
   }
 
+  /** The number of distinct states visited by {@link AppendExplorer} with the given bound. */
   static int appendStates(TokenSystem<IntState> sys, int bound) {
     java.util.Set<IntState> st = new java.util.HashSet<>();
     new AppendExplorer<>(sys, bound, new AppendExplorer.Visitor<IntState>() {
+      /** Records the state of every visited node. */
       @Override
       public void onNode(IntState s0, List<Step<IntState>> run, IntState state) {
         st.add(state);
@@ -111,6 +127,10 @@ public class ContractEdgeTest {
     return st.size();
   }
 
+  /**
+   * A step that reads a cell without declaring it: the footprint check reports it, and the exploration loses a
+   * state because it takes two dependent steps for independent ones.
+   */
   @Test
   public void missedReadIsCaughtAndLosesStates() {
     Hand ok = copyAndSet(true);
@@ -125,6 +145,7 @@ public class ContractEdgeTest {
     assertEquals(4, appendStates(bad, 10));
   }
 
+  /** A step that changes a cell missing from its write map is reported by the footprint check. */
   @Test
   public void writeMapMissingACellIsCaught() {
     Token t = new Token(0, "A");
@@ -133,6 +154,7 @@ public class ContractEdgeTest {
     assertFalse(new FootprintCheck<>(h, 100).run().violations.isEmpty());
   }
 
+  /** A read map whose value differs from the value in the state is reported by the footprint check. */
   @Test
   public void wrongReadValueIsCaught() {
     Token t = new Token(0, "A");
@@ -141,6 +163,7 @@ public class ContractEdgeTest {
     assertFalse(new FootprintCheck<>(h, 100).run().violations.isEmpty());
   }
 
+  /** Two steps of one token at one state are reported by the footprint check. */
   @Test
   public void twoStepsOfOneTokenAreCaught() {
     Token t = new Token(0, "A");
@@ -150,6 +173,7 @@ public class ContractEdgeTest {
     assertFalse(new FootprintCheck<>(h, 100).run().violations.isEmpty());
   }
 
+  /** A step that changes nothing is reported by the footprint check. */
   @Test
   public void stutteringStepIsCaught() {
     Token t = new Token(0, "A");
@@ -181,11 +205,13 @@ public class ContractEdgeTest {
       TableSystem base = TableSystem.random(new Random(777000L + i));
       Random shuffle = new Random(i);
       TokenSystem<IntState> sh = new TokenSystem<IntState>() {
+        /** The initial states of the underlying system. */
         @Override
         public List<IntState> initialStates() {
           return base.initialStates();
         }
 
+        /** The steps of the underlying system in a random order. */
         @Override
         public List<Step<IntState>> steps(IntState s) {
           List<Step<IntState>> l = new ArrayList<>(base.steps(s));
@@ -193,6 +219,7 @@ public class ContractEdgeTest {
           return l;
         }
 
+        /** The cells of the underlying system. */
         @Override
         public SortedMap<String, Object> cells(IntState s) {
           return base.cells(s);
@@ -222,11 +249,13 @@ public class ContractEdgeTest {
   public void valuesWithoutValueEquality() {
     Token t = new Token(0, "A");
     TokenSystem<IntState> h = new TokenSystem<IntState>() {
+      /** The single initial state, with cell {@code c0} at 0. */
       @Override
       public List<IntState> initialStates() {
         return Collections.singletonList(new IntState(0));
       }
 
+      /** At 0, one step to 1 whose read and write maps hold arrays, which have no value equality; none elsewhere. */
       @Override
       public List<Step<IntState>> steps(IntState s) {
         if (s.get(0) != 0) {
@@ -236,6 +265,7 @@ public class ContractEdgeTest {
             new Step<>(t, m("c0", new int[] {0}), m("c0", new int[] {1}), new IntState(1)));
       }
 
+      /** Cell {@code c0} as a one-element array, a value without value equality. */
       @Override
       public SortedMap<String, Object> cells(IntState s) {
         TreeMap<String, Object> mm = new TreeMap<>();
@@ -258,6 +288,7 @@ public class ContractEdgeTest {
   public void graphsWithForgedValueTextsDiffer() {
     Token t = new Token(0, "T");
     Object forged = new Object() {
+      /** A text that imitates the separators of a printed graph. */
       @Override
       public String toString() {
         return "v<init;c1=1";

@@ -1,4 +1,6 @@
 ---- MODULE F15 ----
+\* P computes z from an ENABLED that assigns y from x before framing x.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

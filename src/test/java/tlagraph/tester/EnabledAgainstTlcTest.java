@@ -19,6 +19,7 @@ import org.junit.Test;
  */
 public class EnabledAgainstTlcTest {
 
+  /** Every specification of the family, with variables as cells and with finer cells; failures are collected. */
   @Test
   public void enabledOfSubActions() throws Exception {
     Object[][] cases = {

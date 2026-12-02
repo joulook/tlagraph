@@ -1,4 +1,6 @@
 ---- MODULE WH41 ----
+\* One operator with an existential called twice in a conjunction, with different arguments.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 OpA(v) == \E x \in S : ((v = 1 /\ y' = x) \/ (v = 2 /\ z' = x))

@@ -1,4 +1,6 @@
 ---- MODULE C2 ----
+\* A definition replaced in the configuration (Def <- Other) is used with a LAMBDA argument.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, d1, d2
 Def == x

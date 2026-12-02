@@ -1,4 +1,6 @@
 ---- MODULE C4 ----
+\* Instantiates MS twice: once with S <- T and once with S replaced by an expression over T.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES S, T, f, g, y, d1, d2, d3, d4, d5
 I == INSTANCE MS WITH S <- T, f <- g

@@ -1,4 +1,6 @@
 ---- MODULE SetElemTest ----
+\* Membership tests on a set variable, one of them on an element chosen from the set itself.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES S, x
 Init == S = {} /\ x = 0

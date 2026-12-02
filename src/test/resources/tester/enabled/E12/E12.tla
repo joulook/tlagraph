@@ -1,4 +1,6 @@
 ---- MODULE E12 ----
+\* P computes z from ENABLED (UNCHANGED x /\ y' = x' /\ y' = 0): x flows into y through the frame.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

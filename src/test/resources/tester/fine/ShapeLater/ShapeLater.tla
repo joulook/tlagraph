@@ -1,4 +1,6 @@
 ---- MODULE ShapeLater ----
+\* A replaces f by a function with a larger domain.
+\* Tests that f is then taken as one cell and the result equals TLC's.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES f, x
 Init == f = [i \in 1..2 |-> 0] /\ x = 0

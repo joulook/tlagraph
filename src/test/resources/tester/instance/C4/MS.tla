@@ -1,4 +1,5 @@
 ---- MODULE MS ----
+\* Helper module instantiated by C4: an existential over the set S, an update of f and a removal from S.
 EXTENDS Naturals
 VARIABLES S, f, y
 Wit == \E e \in S : y' = e /\ UNCHANGED <<S, f>>

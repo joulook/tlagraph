@@ -1,4 +1,6 @@
 ---- MODULE Extends ----
+\* Instantiates M4, which extends M, with crossed names.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, w, f, g, S, T, k0, k1, k2, k3
 E4 == INSTANCE M4 WITH x <- y, y <- x, w <- w, f <- g, S <- T

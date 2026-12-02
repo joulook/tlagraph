@@ -1,4 +1,6 @@
 ---- MODULE Consts ----
+\* Constants from the configuration: a number and two model values.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 CONSTANTS N, P, Q
 VARIABLES x, y, z

@@ -1,4 +1,6 @@
 ---- MODULE Sets2 ----
+\* Two set variables, one added to the other, read with \subseteq and an existential.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES S, T, x
 Init == S = {1} /\ T = {} /\ x = 0

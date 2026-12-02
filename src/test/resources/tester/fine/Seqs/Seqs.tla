@@ -1,4 +1,6 @@
 ---- MODULE Seqs ----
+\* A sequence of fixed length read by index, by Head and by Len.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES s, x
 Init == s = <<0, 0, 0>> /\ x = 0

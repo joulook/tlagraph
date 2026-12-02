@@ -1,4 +1,6 @@
 ---- MODULE LamApp ----
+\* A writes the application of a function constructor over y.
+\* Tests that a read made inside a lazily evaluated function is recorded.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y
 

@@ -1,4 +1,6 @@
 ---- MODULE SetPredNat ----
+\* A writes {v \in Nat : v = y}, a set that cannot be enumerated.
+\* Tests that such a value is refused as part of a state, as TLC refuses it.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y
 

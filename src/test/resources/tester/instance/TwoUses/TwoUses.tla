@@ -1,4 +1,6 @@
 ---- MODULE TwoUses ----
+\* An operator argument used twice in an action.
+\* Tests that the action reads only the variables of the argument, so one complete graph is found.
 EXTENDS Naturals
 VARIABLES x, y, q
 Two(a) == a + a

@@ -15,13 +15,21 @@ import tlagraph.tlc.TlcSystem;
  * classes of maximal runs under these swaps must be as many as the complete graphs the exploration reports.
  *
  * <pre>
- *   FineC2Main Spec.tla Spec.cfg BOUND [whole|fine] [variables taken whole from the start, comma-separated]
+ *   FineC2Main Spec.tla Spec.cfg BOUND [whole|fine] [variables taken whole, comma-separated] [witnesses]
  * </pre>
- * Prints {@code key=value} lines after a line {@code fine-c2:}.
+ * Prints {@code key=value} lines after a line {@code fine-c2:}: the numbers of runs, states, failed swaps, swaps
+ * that end in different states, classes of runs and of maximal runs, the graphs the exploration reports, and the
+ * results of {@link Oracle#checkRunGraph} and {@link Oracle#checkAppend}. A specification with too many runs
+ * prints {@code skip=...} instead.
  */
 public final class FineC2Main {
+  /** Not instantiable: the class only has a {@code main} method. */
   private FineC2Main() {}
 
+  /**
+   * Checks one specification. When a variable changes its shape during the enumeration, it is taken whole and
+   * the check starts again. Ends the process with {@link System#exit}.
+   */
   public static void main(String[] args) {
     File spec = new File(args[0]);
     File cfg = new File(args[1]);
@@ -43,6 +51,7 @@ public final class FineC2Main {
         o.run();
         long[] complete = new long[1];
         AppendExplorer.Stats st = new AppendExplorer<>(sys, bound, new AppendExplorer.Visitor<TlcSystem.State>() {
+          /** Counts the complete graphs the exploration reports. */
           @Override
           public void onComplete(TlcSystem.State s0, List<Step<TlcSystem.State>> run, TlcSystem.State s) {
             complete[0]++;

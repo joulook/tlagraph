@@ -1,4 +1,6 @@
 ---- MODULE WH29 ----
+\* Two actions, each with an existential over S, writing different variables.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 

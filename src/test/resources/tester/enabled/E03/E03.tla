@@ -1,4 +1,6 @@
 ---- MODULE E03 ----
+\* P computes z from ENABLED <<x' = 0>>_x, an angle-bracket action over x.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

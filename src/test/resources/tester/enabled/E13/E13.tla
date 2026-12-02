@@ -1,4 +1,6 @@
 ---- MODULE E13 ----
+\* P computes z from an ENABLED evaluated inside a function constructor.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

@@ -1,4 +1,6 @@
 ---- MODULE C3 ----
+\* Instantiates MD with x <- y; MD defines an operator named y, like a variable of this module.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, d1, d2
 I == INSTANCE MD WITH x <- y

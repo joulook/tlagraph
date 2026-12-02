@@ -1,4 +1,6 @@
 ---- MODULE Mixed ----
+\* Actions of an instance with crossed names mixed with actions of this module on the same variables.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, w, f, g, S, T, k0, k1, k2, k3, k4, k5, k6, k7
 I == INSTANCE M WITH x <- y, y <- x, w <- w, f <- g, S <- T

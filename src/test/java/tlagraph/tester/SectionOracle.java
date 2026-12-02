@@ -16,15 +16,34 @@ import tlagraph.lock.Signature;
  * them, and every thread that waits for one of them waits for ever. An execution ends when no thread can move.
  * Its graph is given by, for every lock, the threads that took it in order, and for every thread what each of
  * its sections read and wrote ({@link Signature}).
+ *
+ * <p>The search is exhaustive and memoized on the cells, the locks held, the stopped threads and the graph built so
+ * far, so two interleavings that differ only in the order of independent events are explored once. It serves as an
+ * independent reference for the lock engine: the set of graphs it finds must equal the set of graphs the engine
+ * reports. Typical use: {@code new SectionOracle(model, hold, maxStates).run().graphs}.
  */
 public final class SectionOracle {
+  /** The program of locked sections. */
   private final SectionModel model;
+  /** True for "hold and block", false for "release before block". */
   private final boolean hold;
+  /** The largest number of configurations visited before {@link #run} gives up. */
   private final long maxStates;
+  /** The keys of the configurations visited: cells, locks, stopped threads and the graph so far. */
   private final Set<String> seen = new HashSet<>();
+  /** The graphs of all executions, filled by {@link #run}. */
   public final Set<Signature> graphs = new HashSet<>();
+  /** The number of terminal configurations reached, counted with repetitions of equal graphs. */
   public long terminals;
 
+  /**
+   * Creates an oracle; nothing is computed until {@link #run}.
+   *
+   * @param model the program of locked sections
+   * @param hold true for "hold and block" (a stopped thread keeps its locks), false for "release before block"
+   * @param maxStates the largest number of configurations to visit; more make {@link #run} throw
+   *     {@link IllegalStateException}
+   */
   public SectionOracle(SectionModel model, boolean hold, long maxStates) {
     this.model = model;
     this.hold = hold;
@@ -33,11 +52,16 @@ public final class SectionOracle {
 
   /** One acquisition (thread, cell) or one section (thread, view, writes or null). */
   private static final class Event {
+    /** The thread of the event. */
     final int thread;
+    /** The lock acquired, or null if the event is a section. */
     final String cell;
+    /** For a section, the values of the cells of the thread's lock set when it ran; null for an acquisition. */
     final TreeMap<String, Object> view;
+    /** For a section, the values it wrote; null for an acquisition or for a section that stopped the thread. */
     final TreeMap<String, Object> writes;
 
+    /** Creates an acquisition ({@code cell} not null) or a section ({@code cell} null). */
     Event(int thread, String cell, TreeMap<String, Object> view, TreeMap<String, Object> writes) {
       this.thread = thread;
       this.cell = cell;
@@ -45,18 +69,36 @@ public final class SectionOracle {
       this.writes = writes;
     }
 
+    /** {@code A<thread><cell>} for an acquisition, {@code S<thread><view><writes>} for a section. */
     @Override
     public String toString() {
       return cell != null ? "A" + thread + cell : "S" + thread + view + writes;
     }
   }
 
+  /**
+   * Explores every execution from the initial cells and collects the graphs of those that end.
+   *
+   * @return this oracle
+   * @throws IllegalStateException if more than {@code maxStates} configurations are visited
+   */
   public SectionOracle run() {
     int n = model.threads();
     explore(new TreeMap<>(model.initial()), new int[n], new boolean[n], new TreeMap<>(), new ArrayList<>());
     return this;
   }
 
+  /**
+   * Explores every move from one configuration: a thread that lacks a lock of its lock set takes the next one if
+   * it is free; a thread with all of its locks runs its section. A configuration where no thread can move is
+   * terminal, and the graph of its trace is added to {@link #graphs}.
+   *
+   * @param cells the current values of the cells
+   * @param taken for each thread, the number of locks of its lock set it holds
+   * @param stopped for each thread, whether it has stopped
+   * @param holder the thread holding each held lock
+   * @param trace the events so far
+   */
   private void explore(TreeMap<String, Object> cells, int[] taken, boolean[] stopped, TreeMap<String, Integer> holder,
       List<Event> trace) {
     // The state and the graph so far (in a form independent of the interleaving of independent events).

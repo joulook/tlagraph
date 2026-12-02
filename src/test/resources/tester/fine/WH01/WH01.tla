@@ -1,4 +1,6 @@
 ---- MODULE WH01 ----
+\* An existential over S writes y from its witness; other actions add and remove elements.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 

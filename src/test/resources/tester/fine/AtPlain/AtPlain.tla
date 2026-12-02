@@ -1,4 +1,6 @@
 ---- MODULE AtPlain ----
+\* A writes f[1] from @ + 1.
+\* Tests that an EXCEPT whose value uses @ reads the point it writes.
 EXTENDS Naturals
 VARIABLES f, x
 Init == f = <<0, 0>> /\ x = 0

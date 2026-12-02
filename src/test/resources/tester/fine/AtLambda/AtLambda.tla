@@ -1,4 +1,6 @@
 ---- MODULE AtLambda ----
+\* A writes f[1] from @ used inside a LAMBDA.
+\* Tests that the old value of the point is read when @ is hidden in a LAMBDA.
 EXTENDS Naturals
 VARIABLES f, x
 Ap(Op(_), v) == Op(v)

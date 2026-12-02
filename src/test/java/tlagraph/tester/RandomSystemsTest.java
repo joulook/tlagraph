@@ -14,12 +14,24 @@ import tlagraph.rules.Suite;
  * The append-only exploration and RunGraph against an independent oracle (classes of runs under
  * adjacent swaps, brute force), on the suite and on thousands of random table systems with fixed seeds. The
  * number of systems is {@code -Dtester.systems=N} (default 3000).
+ *
+ * <p>For each system the {@link Oracle} enumerates the runs up to 12 steps (systems with more runs are skipped);
+ * then the swaps of independent steps must be runs, no class may mix maximal and non-maximal runs,
+ * {@link FootprintCheck} must report nothing, {@link tlagraph.explore.RunGraph} must identify exactly the classes,
+ * and the append-only exploration must visit each class once. A failing table system is shrunk before it is
+ * reported. The first seed is {@code -Dtester.seed=S} (default 20261202); system {@code i} uses seed {@code S + i}.
  */
 public class RandomSystemsTest {
+  /** The largest number of steps of a run enumerated by the oracle. */
   private static final int BOUND = 12;
+  /** The largest number of runs the oracle enumerates; bigger systems are skipped. */
   private static final int MAX_RUNS = 60000;
 
-  /** The failure of one system, or null. */
+  /**
+   * Checks one system that meets the contract.
+   *
+   * @return a description of the first failure, or null if there is none or the system is too big for the oracle
+   */
   static String check(tlagraph.core.TokenSystem<IntState> s) {
     Oracle<IntState> o;
     try {
@@ -44,6 +56,7 @@ public class RandomSystemsTest {
     return o.checkAppend();
   }
 
+  /** Reduces a failing system, one rule, initial state or table entry at a time, while it still fails. */
   static TableSystem shrink(TableSystem s) {
     boolean progress = true;
     while (progress) {
@@ -59,6 +72,10 @@ public class RandomSystemsTest {
     return s;
   }
 
+  /**
+   * The models of the suite (except the largest) against the oracle: the numbers of classes and of complete
+   * classes must be the numbers the suite gives.
+   */
   @Test
   public void suiteAgainstOracle() {
     for (Suite.Model m : Suite.models()) {
@@ -74,6 +91,7 @@ public class RandomSystemsTest {
     }
   }
 
+  /** Random table systems: value-dependent writes over fixed read and write sets. */
   @Test
   public void randomTableSystems() {
     int n = Integer.getInteger("tester.systems", 3000);

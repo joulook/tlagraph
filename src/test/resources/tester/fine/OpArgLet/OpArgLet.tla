@@ -1,4 +1,6 @@
 ---- MODULE OpArgLet ----
+\* A point of f passed to an operator and bound in a LET used twice.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES f, x, y
 Init == f = [i \in 1..2 |-> 0] /\ x = 0 /\ y = 0

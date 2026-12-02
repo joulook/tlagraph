@@ -1,4 +1,6 @@
 ---- MODULE UnchangedOp ----
+\* UNCHANGED of an operator defined as a tuple of variables.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y, z
 vars == <<x, y>>

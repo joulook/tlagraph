@@ -1,4 +1,6 @@
 ---- MODULE E11 ----
+\* P computes z from ENABLED (UNCHANGED x /\ (x + 0)' = 0): a primed expression over a framed variable.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

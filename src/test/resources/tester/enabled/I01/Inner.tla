@@ -1,4 +1,5 @@
 ---- MODULE Inner ----
+\* Helper module instantiated by I01: declares v and defines ENABLED expressions over it.
 EXTENDS Naturals
 VARIABLE v
 E == ENABLED (UNCHANGED v /\ v' = 0)

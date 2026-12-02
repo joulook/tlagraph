@@ -1,4 +1,6 @@
 ---- MODULE PcFlags ----
+\* Processes raise a Boolean flag each and check the flags of the others.
+\* Tests finer cells on Boolean points of a function over processes.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 CONSTANT N
 VARIABLES pc, flag

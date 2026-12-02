@@ -163,7 +163,7 @@ public class TlcAttackTest {
     assertEquals(r.get("output"), "3", r.get("states"));
   }
 
-  // ---------------------------------------------------------------------------------------------- regressions
+  // ------------------------------------------------------------------------------- successors and frames
 
   /**
    * One action instance with two successors: the first is produced before y is read, so its read map is empty.
@@ -199,6 +199,7 @@ public class TlcAttackTest {
     assertEquals(o, "2", r.get("completeGraphs"));
   }
 
+  /** The specifications of {@code /tester/t4/}, one construct of TLA+ each, against TLC's state counts. */
   @Test
   public void constructsAgreeWithTlc() throws Exception {
     Object[][] cases = {

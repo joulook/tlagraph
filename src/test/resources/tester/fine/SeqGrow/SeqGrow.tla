@@ -1,4 +1,6 @@
 ---- MODULE SeqGrow ----
+\* A sequence that grows by Append, so that its domain changes.
+\* Tests that the variable is then taken as one cell and the result equals TLC's.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES s, x
 Init == s = <<0, 0>> /\ x = 0

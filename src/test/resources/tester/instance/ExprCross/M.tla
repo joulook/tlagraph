@@ -1,4 +1,6 @@
 ---- MODULE M ----
+\* Helper module: declares x, y, w, f and S; its actions swap, frame, use EXCEPT, change S and use an existential.
+\* Not used by ExprCross; present so that the modules of this family are the same in every directory.
 EXTENDS Naturals
 VARIABLES x, y, w, f, S
 Sw == x' = y /\ y' = x /\ UNCHANGED <<w, f, S>>

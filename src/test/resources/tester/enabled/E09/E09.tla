@@ -1,4 +1,6 @@
 ---- MODULE E09 ----
+\* P computes z from ENABLED (x' = 0 /\ x = x'): the current x is compared with the primed one.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

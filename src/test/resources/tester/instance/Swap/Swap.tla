@@ -1,4 +1,6 @@
 ---- MODULE Swap ----
+\* Instantiates M with crossed names: x <- y, y <- x, f <- g, S <- T.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, w, f, g, S, T, k0, k1, k2, k3, k4, k5, k6, k7, k8
 I == INSTANCE M WITH x <- y, y <- x, w <- w, f <- g, S <- T

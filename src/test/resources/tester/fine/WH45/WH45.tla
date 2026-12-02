@@ -1,4 +1,6 @@
 ---- MODULE WH45 ----
+\* An existential with a nested existential over S without its witness.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 

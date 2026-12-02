@@ -1,4 +1,6 @@
 ---- MODULE PcProcs ----
+\* Three processes with a program counter each take a lock, increment a counter and release.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 CONSTANT N
 VARIABLES pc, lock, c

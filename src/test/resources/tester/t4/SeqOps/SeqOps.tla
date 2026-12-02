@@ -1,4 +1,6 @@
 ---- MODULE SeqOps ----
+\* Sequence operators: concatenation, Len and Head.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES s, y
 Init == s = <<>> /\ y = 0

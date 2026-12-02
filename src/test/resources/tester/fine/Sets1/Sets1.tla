@@ -1,4 +1,6 @@
 ---- MODULE Sets1 ----
+\* A set read element by element, with a universal quantifier and with Cardinality.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES S, x
 Init == S = {1} /\ x = 0

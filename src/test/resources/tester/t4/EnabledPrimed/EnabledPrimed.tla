@@ -1,4 +1,6 @@
 ---- MODULE EnabledPrimed ----
+\* A is guarded by ENABLED of an action with a prime and a guard on y.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y
 Init == x = 0 /\ y = 0

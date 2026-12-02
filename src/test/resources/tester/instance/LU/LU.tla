@@ -1,4 +1,6 @@
 ---- MODULE LU ----
+\* Instantiates MU, whose declarations u and v are not variables of this module (u <- a + b, v <- c).
+\* Tests TLC's count and verdict, and that lock sets from the text name only variables of this module.
 EXTENDS Naturals
 VARIABLES a, b, c, d1, d2, d3
 I == INSTANCE MU WITH u <- a + b, v <- c

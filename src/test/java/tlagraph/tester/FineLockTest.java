@@ -16,6 +16,7 @@ import org.junit.Test;
  */
 public class FineLockTest {
 
+  /** Three specifications with records, sets and functions of functions, in both blocking modes. */
   @Test
   public void specificationsWithFinerCells() throws Exception {
     List<String> failures = new ArrayList<>();

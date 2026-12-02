@@ -1,4 +1,6 @@
 ---- MODULE FunEq ----
+\* A compares two function variables as wholes; B and C change one point of each.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES f, g, x
 Init == f = [i \in 1..2 |-> 0] /\ g = [i \in 1..2 |-> 0] /\ x = 0

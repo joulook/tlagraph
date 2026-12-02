@@ -25,6 +25,13 @@ import org.junit.Test;
  */
 public class FineCellsTest {
 
+  /**
+   * Runs a Java main class in a new JVM with the test class path and 1 GB of heap, and parses the
+   * {@code key=value} lines printed after the line {@code marker}.
+   *
+   * @param cmdArgs JVM options (if any), the main class and its arguments
+   * @return the parsed values, plus {@code exit} (the exit code) and {@code output} (everything printed)
+   */
   static Map<String, String> process(String marker, String... cmdArgs) throws Exception {
     List<String> cmd = new ArrayList<>();
     cmd.add(new File(System.getProperty("java.home"), "bin/java").getPath());
@@ -57,6 +64,7 @@ public class FineCellsTest {
     return out;
   }
 
+  /** The path of the specification {@code /tester/fine/<name>/<name>.tla}; fails if it does not exist. */
   static String path(String name) {
     URL u = FineCellsTest.class.getResource("/tester/fine/" + name + "/" + name + ".tla");
     assertNotNull(name, u);
@@ -113,6 +121,10 @@ public class FineCellsTest {
     return null;
   }
 
+  /**
+   * The specifications without witnesses; failures are collected, and the test is reported as skipped if the
+   * equivalence check of any of them was cut by its limit.
+   */
   @Test
   public void specifications() throws Exception {
     Object[][] cases = {

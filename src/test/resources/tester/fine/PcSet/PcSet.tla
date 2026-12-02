@@ -1,4 +1,6 @@
 ---- MODULE PcSet ----
+\* Three processes enter and leave a waiting set kept as a set variable.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 CONSTANT N
 VARIABLES pc, waiting

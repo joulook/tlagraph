@@ -35,22 +35,41 @@ import tlagraph.rules.IntState;
  * execution is equivalent to a sequence of whole sections). An execution graph of the program is determined by,
  * for every lock, the sequence of the sections that took it; the expected number of executions is the number of
  * distinct such tuples over all sequences of sections. The projections are the runs of successful sections.
+ *
+ * <p>The process prints the system, then a line {@code result:} followed by {@code key=value} lines: the numbers
+ * of threads, executions and projections reported by the engine and expected here, whether the projections are the
+ * same, whether the engine reported an error or reached its limit, and, against the brute-force {@link Oracle},
+ * the number of projections that are not graphs of runs and of complete graphs the engine missed. Systems with
+ * several initial states only report whether the engine refused them; systems with fewer than two or more than
+ * four threads, or with runs longer than four steps, print {@code skip=...}. With {@code tla} in place of the
+ * kind, the second argument is a specification, explored with the configuration next to it.
  */
 public final class LockAttackMain {
+  /** Not instantiable: the class only has a {@code main} method and static helpers. */
   private LockAttackMain() {}
 
+  /** The random system of the given kind ({@code tree} or {@code table}) made from the given seed. */
   static TokenSystem<IntState> system(String kind, long seed) {
     return kind.equals("tree") ? TreeSystem.random(new Random(seed)) : TableSystem.random(new Random(seed));
   }
 
   /** The tokens that fire somewhere, their lock sets, and the reachable states. */
   static final class Shape {
+    /** The tokens that have a step at some reachable state, ordered by rank and then name; one thread each. */
     final List<Token> tokens = new ArrayList<>();
+    /** The lock set of each thread, in the order of {@link #tokens}. */
     final List<TreeSet<String>> lockSets = new ArrayList<>();
+    /** The number of reachable states. */
     int states;
+    /** The length of the longest run; not computed by {@link #shape}, so it stays zero. */
     int longest;
   }
 
+  /**
+   * Explores the reachable states from the first initial state and builds the threads and their lock sets.
+   *
+   * @param global true to give every thread every cell as its lock set
+   */
   static <S> Shape shape(TokenSystem<S> sys, boolean global) {
     Shape sh = new Shape();
     S s0 = sys.initialStates().get(0);
@@ -86,11 +105,15 @@ public final class LockAttackMain {
 
   /** The expected executions and projections. */
   static final class Expect {
+    /** The distinct executions: for each cell, the threads whose sections took its lock, in order. */
     final Set<List<List<Integer>>> executions = new HashSet<>();
+    /** The distinct graphs of the runs made by the successful sections of an execution. */
     final Set<RunGraph> projections = new HashSet<>();
+    /** The number of sequences of whole sections simulated, counting equal executions again. */
     long sequences;
   }
 
+  /** Simulates every sequence of whole sections of the threads of {@code sh} and collects the expectations. */
   static <S> Expect expect(TokenSystem<S> sys, Shape sh) {
     Expect ex = new Expect();
     List<String> cells = new ArrayList<>(sys.cells(sys.initialStates().get(0)).keySet());
@@ -107,6 +130,18 @@ public final class LockAttackMain {
     return ex;
   }
 
+  /**
+   * Extends a sequence of sections by one section of each thread that has not stopped, recursively. The section
+   * records its thread in the log of every cell of its lock set, then makes the step of its token or, if the
+   * token has no step, stops the thread. When every thread has stopped, the logs and the run are recorded.
+   *
+   * @param cellIdx the index of each cell in {@code logs}
+   * @param s the current state
+   * @param stopped for each thread, whether it has stopped
+   * @param logs for each cell, the threads that took its lock so far
+   * @param run the steps made so far
+   * @param ex where the results are collected
+   */
   private static <S> void simulate(TokenSystem<S> sys, Shape sh, Map<String, Integer> cellIdx, S s,
       boolean[] stopped, List<List<Integer>> logs, List<Step<S>> run, Expect ex) {
     boolean any = false;
@@ -149,6 +184,11 @@ public final class LockAttackMain {
     }
   }
 
+  /**
+   * Checks one system; the arguments are {@code (table|tree) SEED [global] REPORTDIR} or
+   * {@code tla SPEC [global] REPORTDIR}. Ends the process with {@link System#exit} so that the engine's runtime
+   * does not keep it alive.
+   */
   public static void main(String[] args) throws Exception {
     String kind = args[0];
     long seed = kind.equals("tla") ? 0 : Long.parseLong(args[1]);
@@ -162,6 +202,13 @@ public final class LockAttackMain {
     check(system(kind, seed), global, report);
   }
 
+  /**
+   * Runs the lock engine on {@code sys}, compares it with the simulation and the oracle, prints the result block
+   * and exits the process.
+   *
+   * @param global true to give every section every cell as its lock set
+   * @param report the directory where the engine writes its report
+   */
   static <S> void check(TokenSystem<S> sys, boolean global, String report) throws Exception {
     System.out.println("system:\n" + sys);
     if (sys.initialStates().size() != 1) {
@@ -199,7 +246,7 @@ public final class LockAttackMain {
     r.put("sameProjections", String.valueOf(res.projections.keySet().equals(ex.projections)));
     r.put("jmcError", String.valueOf(res.error));
     r.put("limitReached", String.valueOf(res.limitReached));
-    // Soundness against the tester's oracle: every projection is the graph of a run.
+    // Soundness against the brute-force oracle: every projection is the graph of a run.
     Oracle<S> o = new Oracle<>(sys, 50, 2_000_000).run();
     Set<RunGraph> runGraphs = new HashSet<>();
     Set<RunGraph> completeGraphs = new HashSet<>();

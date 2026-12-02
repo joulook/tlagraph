@@ -1,4 +1,6 @@
 ---- MODULE Box ----
+\* The specification is given as Init /\ [][Next]_vars.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y
 vars == <<x, y>>

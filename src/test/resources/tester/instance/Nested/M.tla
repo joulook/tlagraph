@@ -1,4 +1,6 @@
 ---- MODULE M ----
+\* Helper module: declares x, y, w, f and S; its actions swap, frame, use EXCEPT, change S and use an existential.
+\* Used by Nested through M3.
 EXTENDS Naturals
 VARIABLES x, y, w, f, S
 Sw == x' = y /\ y' = x /\ UNCHANGED <<w, f, S>>

@@ -19,6 +19,11 @@ import tlagraph.explore.FootprintCheck;
  */
 public class FamilySystemsTest {
 
+  /**
+   * Checks one random system.
+   *
+   * @return a description of the first failure, or null if there is none or the system is too big for the oracle
+   */
   static String check(FamilySystem s) {
     Oracle<FamilySystem.St> o;
     try {
@@ -53,6 +58,7 @@ public class FamilySystemsTest {
     return null;
   }
 
+  /** Random systems with seeds from 31000 on; up to five failures are collected before the test fails. */
   @Test
   public void randomFamilySystems() {
     int n = Integer.getInteger("tester.familySystems", 3000);

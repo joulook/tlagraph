@@ -1,4 +1,6 @@
 ---- MODULE M3 ----
+\* Helper module: instantiates M with x and y crossed and defines actions through that instance.
+\* Not used by LetInst; present so that the modules of this family are the same in every directory.
 EXTENDS Naturals
 VARIABLES x, y, w, f, S
 K == INSTANCE M WITH x <- y, y <- x, w <- w, f <- f, S <- S

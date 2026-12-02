@@ -1,4 +1,6 @@
 ---- MODULE InstanceExpr ----
+\* An instance of Inner with v replaced by the expression y + z.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y, z
 Init == x = 0 /\ y = 0 /\ z = 0

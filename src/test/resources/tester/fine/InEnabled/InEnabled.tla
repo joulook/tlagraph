@@ -1,4 +1,6 @@
 ---- MODULE InEnabled ----
+\* A reads a point of f inside ENABLED; B and C write single points.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES f, x, y
 Init == f = [i \in 1..2 |-> 0] /\ x = 0 /\ y = 0

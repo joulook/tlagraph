@@ -1,4 +1,6 @@
 ---- MODULE F17 ----
+\* P computes z from ENABLED (UNCHANGED x /\ x' + w = 0): a frame together with a plain read of w.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

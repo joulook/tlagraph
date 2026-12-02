@@ -1,4 +1,6 @@
 ---- MODULE SetSelf ----
+\* A set extended by elements computed from itself, emptied by S \ S and extended twice.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES S, x
 Init == S = {1} /\ x = 0

@@ -1,4 +1,6 @@
 ---- MODULE E16 ----
+\* P computes z from ENABLED (UNCHANGED f /\ f'[2] = 0): one point of a framed function.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

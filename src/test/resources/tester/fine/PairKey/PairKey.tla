@@ -1,4 +1,6 @@
 ---- MODULE PairKey ----
+\* A function on pairs read and written with f[a, b] and ![a, b].
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES f, x
 Init == f = [p \in {1,2} \X {1,2} |-> 0] /\ x = 0

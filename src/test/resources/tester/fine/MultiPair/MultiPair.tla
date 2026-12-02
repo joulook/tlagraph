@@ -1,4 +1,6 @@
 ---- MODULE MultiPair ----
+\* One EXCEPT with several pairs, a repeated key and a value that uses @.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES f, x
 Init == f = [i \in 1..3 |-> 0] /\ x = 0

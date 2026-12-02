@@ -1,4 +1,6 @@
 ---- MODULE F04 ----
+\* P computes z from ENABLED (UNCHANGED x /\ [y' = 9]_x): a square-bracket action inside ENABLED.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

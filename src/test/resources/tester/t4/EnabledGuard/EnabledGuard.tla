@@ -1,4 +1,6 @@
 ---- MODULE EnabledGuard ----
+\* A is guarded by ENABLED B, and B depends on y, which C changes.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y, z
 Init == x = 0 /\ y = 0 /\ z = 0

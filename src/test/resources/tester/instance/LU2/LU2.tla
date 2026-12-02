@@ -1,4 +1,6 @@
 ---- MODULE LU2 ----
+\* Instantiates MU2 with a <- b: the declaration a is also the name of a variable of this module.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES a, b, c, d1, d2
 I == INSTANCE MU2 WITH a <- b, c <- c

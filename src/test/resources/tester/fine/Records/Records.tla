@@ -1,4 +1,6 @@
 ---- MODULE Records ----
+\* A record variable read by field and by string key, and updated by !.a and !.b with @.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES r, x
 Init == r = [a |-> 0, b |-> 0] /\ x = 0

@@ -1,4 +1,6 @@
 ---- MODULE Nested ----
+\* Instantiates M3, which itself instantiates M with crossed names, with a second renaming.
+\* Tests the state count and the invariant verdict against TLC in every cell mode, and the footprints.
 EXTENDS Naturals
 VARIABLES x, y, w, f, g, S, T, k0, k1, k2, k3
 N == INSTANCE M3 WITH x <- w, y <- x, w <- y, f <- g, S <- T

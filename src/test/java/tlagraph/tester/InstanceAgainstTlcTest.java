@@ -20,11 +20,16 @@ import org.junit.Test;
  */
 public class InstanceAgainstTlcTest {
 
+  /** The path of the specification {@code /tester/instance/<n>/<n>.tla}. */
   static String spec(String n) {
     return new File(InstanceAgainstTlcTest.class.getResource("/tester/instance/" + n + "/" + n + ".tla").getPath())
         .getPath();
   }
 
+  /**
+   * Every specification of the family in the three cell modes: the state count and the invariant verdict must be
+   * TLC's, and, for specifications of at most 2000 states, the footprints must hold.
+   */
   @Test
   public void instancesAgainstTlc() throws Exception {
     Object[][] cases = {

@@ -1,4 +1,6 @@
 ---- MODULE SetOfRecs ----
+\* A set of records with membership tests, removal and SUBSET of the whole set.
+\* Tests the state count against TLC with finer cells, the footprints and the independence of swapped steps.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES S, x
 Init == S = {[a |-> 1]} /\ x = 0

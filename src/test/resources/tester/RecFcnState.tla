@@ -1,4 +1,6 @@
 ---- MODULE RecFcnState ----
+\* A writes a value computed by a recursive function definition that reads y.
+\* Tests that reads made inside a recursive function definition are recorded.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y
 Init == x = 0 /\ y = 0

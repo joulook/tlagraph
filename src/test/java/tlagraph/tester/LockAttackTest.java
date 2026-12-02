@@ -20,10 +20,18 @@ import org.junit.Test;
  */
 public class LockAttackTest {
 
+  /** Runs {@link LockAttackMain} with the given arguments in a new process and returns its result block. */
   static Map<String, String> run(String... args) throws Exception {
     return runMain("tlagraph.tester.LockAttackMain", "result:", args);
   }
 
+  /**
+   * Runs a main class in a new JVM with the test class path, appends the report directory
+   * {@code target/jmc-report} (after {@code --report} for {@code tlagraph.lock.LockMain}), and parses the
+   * {@code key=value} lines printed after the line {@code marker}.
+   *
+   * @return the parsed values, plus {@code exit} (the exit code) and {@code output} (everything printed)
+   */
   static Map<String, String> runMain(String main, String marker, String... args) throws Exception {
     List<String> cmd = new ArrayList<>();
     cmd.add(new File(System.getProperty("java.home"), "bin/java").getPath());
@@ -61,6 +69,11 @@ public class LockAttackTest {
     return out;
   }
 
+  /**
+   * Runs {@link LockAttackMain} and asserts its result: a skipped system passes, a system with several initial
+   * states must be refused, and otherwise the engine must report no error and no limit, and its threads,
+   * executions and projections must be the expected ones.
+   */
   static void check(String... args) throws Exception {
     Map<String, String> r = run(args);
     String what = String.join(" ", args) + "\n" + r.get("output");
@@ -81,6 +94,7 @@ public class LockAttackTest {
     assertEquals(what, "0", r.get("completeGraphsMissing"));
   }
 
+  /** Table and tree systems for each seed with lock sets from footprints, and two systems with global locks. */
   @Test
   public void randomSystems() throws Exception {
     String[] range = System.getProperty("tester.lockSeeds", "1..12").split("\\.\\.");
@@ -101,6 +115,7 @@ public class LockAttackTest {
     assertEquals(r.get("output"), "false", r.get("complete"));
   }
 
+  /** Three specifications whose actions use an existential, an ENABLED guard and ENABLED with UNCHANGED. */
   @Test
   public void specifications() throws Exception {
     for (String s : new String[] {"t4/NestedExists/NestedExists", "t4/EnabledGuard/EnabledGuard", "EnF"}) {

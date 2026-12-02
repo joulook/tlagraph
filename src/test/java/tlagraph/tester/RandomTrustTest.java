@@ -28,6 +28,10 @@ import tlagraph.trust.TrustEngine;
  */
 public class RandomTrustTest {
 
+  /**
+   * The eight combinations of the treatments of acquisitions, each as {@code {postpone, newestHeldOnly,
+   * waitOnRevisit}}; the first enables all three.
+   */
   static final boolean[][] OPTIONS = {
     {true, true, true}, {false, false, false}, {true, false, false}, {false, true, false}, {false, false, true},
     {true, true, false}, {true, false, true}, {false, true, true},
@@ -103,6 +107,7 @@ public class RandomTrustTest {
     return null;
   }
 
+  /** A one-line description of a configuration: lock granularity, blocking mode and the three treatments. */
   static String describe(boolean global, boolean hold, boolean[] opt) {
     return (global ? "global" : "per-cell") + (hold ? " hold" : " release") + " postpone=" + opt[0]
         + " newestHeldOnly=" + opt[1] + " waitOnRevisit=" + opt[2];
@@ -140,6 +145,11 @@ public class RandomTrustTest {
     org.junit.Assert.assertNull(f);
   }
 
+  /**
+   * Every table and tree system for each seed in every configuration. Hold and block is checked only with all
+   * three treatments unless {@code -Dtester.holdAllOptions=true}; the first seed is {@code -Dtester.seed=S}
+   * (default 20261202).
+   */
   @Test
   public void randomSystems() {
     int n = Integer.getInteger("tester.trustSystems", 10);

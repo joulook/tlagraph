@@ -27,8 +27,14 @@ import tlagraph.trust.TrustEngine;
  * Prints {@code key=value} lines after a line {@code fine-lock:}.
  */
 public final class FineLockMain {
+  /** Not instantiable: the class only has a {@code main} method. */
   private FineLockMain() {}
 
+  /**
+   * Checks one specification. Variables whose shape changes are taken whole, and the expansion is built again.
+   * A specification with more than one initial state prints {@code skip=...}. Ends the process with
+   * {@link System#exit}.
+   */
   public static void main(String[] args) {
     File spec = new File(args[0]);
     File cfg = new File(args[1]);

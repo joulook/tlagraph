@@ -1,4 +1,6 @@
 ---- MODULE I01 ----
+\* P computes z from an ENABLED defined in the instantiated module Inner, with v replaced by x.
+\* Tests that the number of states equals TLC's in both cell modes and that footprints hold.
 EXTENDS Naturals, FiniteSets
 VARIABLES x, y, z, f, w
 vars == <<x, y>>

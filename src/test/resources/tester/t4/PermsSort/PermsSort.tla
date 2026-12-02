@@ -1,4 +1,6 @@
 ---- MODULE PermsSort ----
+\* A sequence built from the cardinality of a set variable.
+\* Tests that the number of states equals TLC's, the footprints hold and the reference exploration agrees.
 EXTENDS Naturals, Sequences, FiniteSets, TLC
 VARIABLES x, y
 Init == x = <<>> /\ y = {}

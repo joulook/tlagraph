@@ -1,4 +1,6 @@
 ---- MODULE WDedupe ----
+\* Two existentials over S in two disjuncts of one action can make the same write.
+\* Tests that the token of each existential has one read map, so footprints hold and swaps are runs.
 EXTENDS Naturals
 VARIABLES S, y, g, h, d
 Init == S = {1} /\ y = 0 /\ g = 0 /\ h = 0 /\ d = 0

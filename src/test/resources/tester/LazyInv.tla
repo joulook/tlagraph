@@ -1,4 +1,6 @@
 ---- MODULE LazyInv ----
+\* A writes a function constructor over y; B changes y once.
+\* Tests that the read of y inside the constructor is recorded, so that B;A and its invariant violation are found.
 EXTENDS Naturals
 VARIABLES x, y
 Init == x = [i \in {1} |-> 0] /\ y = 0

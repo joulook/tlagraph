@@ -1,4 +1,6 @@
 ---- MODULE WH19 ----
+\* An existential used as a predicate in an IF condition, which is not refined.
+\* Tests, with witnesses, the state count against TLC, the footprints and the independence of swapped steps.
 EXTENDS Naturals, FiniteSets
 VARIABLES S, T, y, z, f, a1, a2, r1, dw, dv
 
