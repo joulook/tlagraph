@@ -36,6 +36,10 @@ invariantViolations=0
 On two-phase commit with two resource managers (`src/test/resources/specs/Commit2.tla`, 56 states) TLAgraph
 explores 98 complete graphs with one cell per variable and 17 with `--cells fine`.
 
+On single-decree Paxos with two acceptors and two ballots (`src/test/resources/specs/Synod.tla`, 81 states),
+where all messages are in one set, it explores 664 complete graphs with one cell per variable, 520 with
+`--cells fine` and 62 with `--cells fine --filters`.
+
 ## Requirements
 
 - Java 17 and Maven.
@@ -63,6 +67,8 @@ java -cp target/classes:$(cat target/cp.txt) tlagraph.Main Spec.tla [Spec.cfg] -
 |---|---|
 | `--cells fine` | One cell per point of a function and per element of a set, instead of one per variable. `f[e]`, `r.fld`, `e \in S`, `[f EXCEPT ![k] = v]`, `S \cup T` and `S \ T` then touch only the points and elements they name. |
 | `--witnesses` | With `--cells fine`: `\E x \in S : ...` over a set variable depends on its witness only. The witness becomes part of the action's identity, so graph counts with and without this option are not comparable. |
+| `--filters` | With `--cells fine`: in `\E m \in S : G /\ R`, `{m \in S : G /\ R}` and `\A m \in S : G => R`, where `S` is a set variable written directly, `m` a single identifier and `G` a leading conjunction of comparisons `m.f = literal` (string, number or Boolean), the quantifier or constructor reads only the elements of `S` that it cannot show to fail `G`: an element without the field, or with a model value or a value of another kind there, counts as read. What `R` and the rest of the action read and write is recorded as usual. Not applied inside `ENABLED` or under a prime; with `--witnesses`, an existential that produces successors keeps its treatment by witness. |
+| `--filters-report` | Print the filters found in the text of the specification. |
 | `--reference` | Also enumerate all runs and compare the two sets of graphs. |
 | `--footprints N` | Check on up to N reachable states that every action depends only on what was recorded as read. |
 | `--steps`, `--runs` | Print the steps at the initial states, or one run per complete graph. |
@@ -85,8 +91,9 @@ release) and explores the resulting program with the TruSt algorithm [1], either
 - Safety only: no temporal properties, no fairness.
 - Not supported, and refused with an error: state and action constraints, symmetry sets, `VIEW`, action
   composition, and operators whose value is not a function of the state (`RandomElement`, `TLCGet`, ...).
-- `--cells fine` does not refine accesses inside instantiated modules, quantifiers over a whole set, or sequences
-  that change length; these are treated as accesses to the whole variable.
+- `--cells fine` does not refine accesses inside instantiated modules, quantifiers over a whole set (other than
+  with `--witnesses` and `--filters`), or sequences that change length; these are treated as accesses to the
+  whole variable.
 - TLC's cache for operator arguments and `LET` definitions is disabled, so each use is evaluated again; deeply
   nested definitions that are used more than once can be slow.
 - The values of a state are stored in one representation: a set as an explicit enumeration, a non-empty function
