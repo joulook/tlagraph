@@ -530,6 +530,32 @@ public class TlcSuiteTest {
   }
 
   /**
+   * Seven small systems, each written twice: with one set of messages read through filters ({@code PairX}), and
+   * with one set for every message and no filter ({@code PairXSplit}). The two forms must have the same numbers
+   * of states and of consistent and complete graphs. Covered: a test of the type that is no filter because it
+   * follows another conjunct ({@code Late}, the whole set is read in both forms), an existential that removes
+   * the element it takes ({@code Take}), one beside another disjunct ({@code Beside}), one evaluated after the
+   * assignments ({@code After}), one on two fields ({@code Both}), two nested ones ({@code Nested}), and one
+   * inside a guarded universal quantifier ({@code Within}).
+   */
+  @Test
+  public void oneSetThroughFiltersAgainstOneSetPerMessage() throws Exception {
+    String[] names = {"Late", "Take", "Beside", "After", "Both", "Nested", "Within"};
+    String[] complete = {"16", "4", "8", "1", "1", "8", "6"};
+    for (int i = 0; i < names.length; i++) {
+      String name = "Pair" + names[i];
+      Map<String, String> one = filtered(name, 12);
+      Map<String, String> split = fine(name + "Split", 12);
+      assertEquals(name + ": complete graphs", complete[i], one.get("completeGraphs"));
+      assertEquals(name + ": states", split.get("states"), one.get("states"));
+      assertEquals(name + ": complete graphs of the split form", split.get("completeGraphs"),
+          one.get("completeGraphs"));
+      assertEquals(name + ": consistent graphs of the split form", split.get("consistentGraphs"),
+          one.get("consistentGraphs"));
+    }
+  }
+
+  /**
    * Existentials that produce the successors of an action ({@code FilterActions}): a filter on one field with a
    * body that removes the element taken, a filter on two fields with a body that adds an element, a comparison
    * after a test of a variable (no filter), an existential beside another disjunct, and two nested ones. The
