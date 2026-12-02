@@ -31,6 +31,15 @@ public final class Graph {
    * time they were added.
    */
   int stamp;
+  /** How this graph was built, for the counts of dropped graphs: one of the three constants below. */
+  byte origin = OTHER;
+
+  /** A graph built in any way not named by the other constants. */
+  static final byte OTHER = 0;
+  /** A graph built by placing the write of an acquisition in the order of its lock, without a revisit. */
+  static final byte ACQUISITION = 1;
+  /** A graph built by placing the write of an acquisition in the order of its lock, after a revisit. */
+  static final byte ACQUISITION_AFTER_REVISIT = 2;
 
   /** An empty graph of {@code program}: no entries and no writes. */
   Graph(Program program) {

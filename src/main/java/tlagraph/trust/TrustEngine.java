@@ -37,6 +37,12 @@ public final class TrustEngine {
     public long gaveUp;
     /** The largest number of events of a full graph. */
     public int maxEvents;
+    /** Set by the caller before the exploration: collect the detailed counts and times below. */
+    public boolean profiling;
+    /** The detailed counts and times of the exploration, or null if {@link #profiling} was false. */
+    public Trust.Profile profile;
+    /** The counts of the evaluations of sections, or null if {@link #profiling} was false. */
+    public SectionProgram.Attempts attempts;
   }
 
   /**
@@ -97,6 +103,10 @@ public final class TrustEngine {
     if (await) {
       trust.forAwait();
     }
+    if (extra.profiling) {
+      trust.profiling();
+      program.counting();
+    }
     Trust.Stats st;
     try {
       st = trust.run();
@@ -113,6 +123,8 @@ public final class TrustEngine {
     extra.revisitsTaken = st.revisitsTaken;
     extra.rescheduled = st.rescheduled;
     extra.abandoned = st.abandoned;
+    extra.profile = trust.profile();
+    extra.attempts = program.attempts();
     return r;
   }
 
@@ -129,6 +141,35 @@ public final class TrustEngine {
     m.put("native.fullGraphsWithFailedAcquisition", String.valueOf(x.withFailedAcquisition));
     m.put("native.fullGraphsLeftOut", String.valueOf(x.gaveUp));
     m.put("native.maxEvents", String.valueOf(x.maxEvents));
+    if (x.profile != null) {
+      Trust.Profile p = x.profile;
+      m.put("profile.droppedAcquisitions", String.valueOf(p.droppedAcquisitions));
+      m.put("profile.droppedAcquisitionsAfterRevisit", String.valueOf(p.droppedAcquisitionsAfterRevisit));
+      m.put("profile.droppedOther",
+          String.valueOf(x.inconsistent - p.droppedAcquisitions - p.droppedAcquisitionsAfterRevisit));
+      m.put("profile.dataReads", p.dataReads + ", with a choice " + p.dataReadsWithChoice);
+      m.put("profile.lockReads", p.lockReads + ", with a choice " + p.lockReadsWithChoice);
+      m.put("profile.dataWrites", p.dataWrites + ", with a choice " + p.dataWritesWithChoice
+          + ", with reads to revisit " + p.dataWritesWithCandidates);
+      m.put("profile.acquisitions", p.acquisitions + ", with a choice " + p.acquisitionsWithChoice
+          + ", with reads to revisit " + p.acquisitionsWithCandidates);
+      m.put("profile.releases", p.releases + ", with a choice " + p.releasesWithChoice
+          + ", with reads to revisit " + p.releasesWithCandidates);
+      m.put("profile.revisitsRefusedByCondition", String.valueOf(p.refusedByCondition));
+      m.put("profile.revisitsRefusedByPin", String.valueOf(p.refusedByPin));
+      m.put("profile.maxPending", String.valueOf(p.maxPending));
+      m.put("profile.millisConsistent", String.valueOf(p.nanosConsistent / 1_000_000));
+      m.put("profile.millisPrefix", String.valueOf(p.nanosPrefix / 1_000_000));
+      m.put("profile.millisRevisit", String.valueOf(p.nanosRevisit / 1_000_000));
+      m.put("profile.millisCopy", String.valueOf(p.nanosCopy / 1_000_000));
+      m.put("profile.millisNext", String.valueOf(p.nanosNext / 1_000_000));
+      m.put("profile.millisListener", String.valueOf(p.nanosListener / 1_000_000));
+    }
+    if (x.attempts != null) {
+      m.put("profile.sectionEvaluations", x.attempts.byExploration + " by the exploration, " + x.attempts.distinct
+          + " distinct, " + x.attempts.byReports + " by the reports");
+      m.put("profile.millisSectionEvaluations", String.valueOf(x.attempts.nanos / 1_000_000));
+    }
     return m;
   }
 }

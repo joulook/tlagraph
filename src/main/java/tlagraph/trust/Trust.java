@@ -66,6 +66,62 @@ public final class Trust {
     public long abandoned;
   }
 
+  /**
+   * Detailed counts and times of one exploration, collected only after {@link #profiling} was called: where the
+   * work of the exploration goes. A read or a write "with a choice" is one for which more than one graph was
+   * built. Times are in nanoseconds and include the cost of reading the clock.
+   */
+  public static final class Profile {
+    /** Graphs dropped as inconsistent that were built by placing the write of an acquisition without a revisit. */
+    public long droppedAcquisitions;
+    /** Graphs dropped as inconsistent that were built by placing the write of an acquisition after a revisit. */
+    public long droppedAcquisitionsAfterRevisit;
+    /** Reads of data locations added. */
+    public long dataReads;
+    /** Reads of data locations with a choice of source. */
+    public long dataReadsWithChoice;
+    /** Reads of locks (the first half of an acquisition) added. */
+    public long lockReads;
+    /** Reads of locks with a choice of source. */
+    public long lockReadsWithChoice;
+    /** Writes of data locations added. */
+    public long dataWrites;
+    /** Writes of data locations with a choice of place. */
+    public long dataWritesWithChoice;
+    /** Writes of data locations that had a read they might revisit. */
+    public long dataWritesWithCandidates;
+    /** Writes of acquisitions added. */
+    public long acquisitions;
+    /** Writes of acquisitions with a choice of place. */
+    public long acquisitionsWithChoice;
+    /** Writes of acquisitions that had a read they might revisit. */
+    public long acquisitionsWithCandidates;
+    /** Releases added. */
+    public long releases;
+    /** Releases with a choice of place. */
+    public long releasesWithChoice;
+    /** Releases that had a read they might revisit. */
+    public long releasesWithCandidates;
+    /** Revisits refused because an event to be taken away, or the read, was not added maximally. */
+    public long refusedByCondition;
+    /** Revisits refused because an event to be taken away, or the read, is pinned. */
+    public long refusedByPin;
+    /** The greatest number of graphs scheduled and not yet visited. */
+    public long maxPending;
+    /** Time in the consistency check. */
+    public long nanosConsistent;
+    /** Time computing the events before an event. */
+    public long nanosPrefix;
+    /** Time building the graphs of revisits, with the test of the condition. */
+    public long nanosRevisit;
+    /** Time copying graphs. */
+    public long nanosCopy;
+    /** Time asking the program for the next operation of a thread. */
+    public long nanosNext;
+    /** Time in the listener of full graphs. */
+    public long nanosListener;
+  }
+
   /** The program explored. */
   private final Program program;
   /** The {@code postpone} option described in the class comment. */
@@ -86,6 +142,8 @@ public final class Trust {
   private final Listener listener;
   /** The counts of this exploration, updated as it goes. */
   private final Stats stats = new Stats();
+  /** The detailed counts and times of this exploration, or null if they are not collected. */
+  private Profile profile;
   /** The greatest number of full graphs reported; one more ends the exploration with {@link LimitReached}. */
   private final long maxFull;
   /** A guard against a program that does not end: no graph may have more events. */
@@ -139,11 +197,50 @@ public final class Trust {
   /** Schedules {@code g}, which the exploration owns from now on, to be visited. */
   private void visit(Graph g) {
     todo.push(g);
+    if (profile != null && todo.size() > profile.maxPending) {
+      profile.maxPending = todo.size();
+    }
   }
 
   /** Counters of the exploration so far. */
   public Stats stats() {
     return stats;
+  }
+
+  /** Makes this exploration collect the detailed counts and times of {@link Profile}; it changes no result. */
+  public Trust profiling() {
+    this.profile = new Profile();
+    return this;
+  }
+
+  /** The detailed counts and times so far, or null if {@link #profiling} was not called. */
+  public Profile profile() {
+    return profile;
+  }
+
+  /** The clock, if times are collected; else 0. */
+  private long clock() {
+    return profile == null ? 0 : System.nanoTime();
+  }
+
+  /** A copy of {@code g}, with the time it took counted. */
+  private Graph copy(Graph g) {
+    long t0 = clock();
+    Graph h = g.copy();
+    if (profile != null) {
+      profile.nanosCopy += System.nanoTime() - t0;
+    }
+    return h;
+  }
+
+  /** The events before {@code e} in {@code g}, with the time it took counted. */
+  private Set<Integer> prefix(Graph g, Ev e) {
+    long t0 = clock();
+    Set<Integer> p = g.prefix(e);
+    if (profile != null) {
+      profile.nanosPrefix += System.nanoTime() - t0;
+    }
+    return p;
   }
 
   /** The number of operations a thread has completed and its next operation, or null. */
@@ -155,7 +252,12 @@ public final class Trust {
         done++;
       }
     }
-    return program.next(t, done, g.readValues(t));
+    long t0 = clock();
+    Op op = program.next(t, done, g.readValues(t));
+    if (profile != null) {
+      profile.nanosNext += System.nanoTime() - t0;
+    }
+    return op;
   }
 
   /** Visits one graph: drops it if inconsistent, else extends it by the next event in every way. */
@@ -163,8 +265,18 @@ public final class Trust {
     if (g.size() > maxEvents) {
       throw new IllegalStateException("a graph with more than " + maxEvents + " events: " + g);
     }
-    if (!g.consistent()) {
+    long t0 = clock();
+    boolean consistent = g.consistent();
+    if (profile != null) {
+      profile.nanosConsistent += System.nanoTime() - t0;
+    }
+    if (!consistent) {
       stats.inconsistent++;
+      if (profile != null && g.origin == Graph.ACQUISITION) {
+        profile.droppedAcquisitions++;
+      } else if (profile != null && g.origin == Graph.ACQUISITION_AFTER_REVISIT) {
+        profile.droppedAcquisitionsAfterRevisit++;
+      }
       return;
     }
     stats.visited++;
@@ -207,7 +319,11 @@ public final class Trust {
     if (stats.full > maxFull) {
       throw new LimitReached(maxFull);
     }
+    long t1 = clock();
     listener.full(g);
+    if (profile != null) {
+      profile.nanosListener += System.nanoTime() - t1;
+    }
   }
 
   /**
@@ -218,10 +334,16 @@ public final class Trust {
     switch (op.kind) {
       case READ: {
         List<Integer> sources = new ArrayList<>(g.order(op.loc));
+        int built = 0;
         for (int i = sources.size() - 1; i >= oldestSource(g, t, op.loc); i--) {
-          Graph h = g.copy();
+          Graph h = copy(g);
           h.append(t, Ev.READ, op.loc, null, i < 0 ? Ev.INIT : sources.get(i));
           visit(h);
+          built++;
+        }
+        if (profile != null) {
+          profile.dataReads++;
+          profile.dataReadsWithChoice += built > 1 ? 1 : 0;
         }
         return;
       }
@@ -256,12 +378,12 @@ public final class Trust {
    * next event of thread {@code t} can read from: a write that comes before a write that is already before the
    * thread's last event would close a cycle. (GenMC and JMC prune the candidates of a read in the same way.)
    */
-  private static int oldestSource(Graph g, int t, String loc) {
+  private int oldestSource(Graph g, int t, String loc) {
     Ev last = g.last(t);
     if (last == null) {
       return -1;
     }
-    Set<Integer> before = g.prefix(last);
+    Set<Integer> before = prefix(g, last);
     before.add(last.id());
     List<Integer> writes = g.order(loc);
     for (int i = writes.size() - 1; i >= 0; i--) {
@@ -314,18 +436,24 @@ public final class Trust {
   private void acquire(Graph g, int t, String lock) {
     List<Integer> sources = new ArrayList<>(g.order(lock));
     int newest = g.coMax(lock);
+    int built = 0;
     for (int i = sources.size() - 1; i >= oldestSource(g, t, lock); i--) {
       int w = i < 0 ? Ev.INIT : sources.get(i);
       boolean held = Graph.HELD.equals(g.valueOf(w, lock));
       if (held && newestHeldOnly && w != newest) {
         continue;
       }
-      Graph h = g.copy();
+      Graph h = copy(g);
       h.append(t, Ev.LOCK_READ, lock, null, w);
       if (held) {
         h.append(t, Ev.BLOCK, null, null, Ev.NONE);
       }
       visit(h);
+      built++;
+    }
+    if (profile != null) {
+      profile.lockReads++;
+      profile.lockReadsWithChoice += built > 1 ? 1 : 0;
     }
   }
 
@@ -342,7 +470,7 @@ public final class Trust {
         base.removeLast(u);
       }
     }
-    Set<Integer> prefix = base.prefix(a);
+    Set<Integer> prefix = prefix(base, a);
     int places = base.order(loc).size();
     // A place before a write that is before this one would close a cycle: such places are not tried.
     int firstPlace = 0;
@@ -362,17 +490,41 @@ public final class Trust {
         }
       }
     }
+    int built = 0;
     for (int pos = places; pos >= firstPlace; pos--) {
       if (kind == Ev.LOCK_WRITE && !rightAfterItsSource(base, a, pos)) {
         continue;
       }
-      Graph h = base.copy();
+      Graph h = copy(base);
       h.co.computeIfAbsent(loc, k -> new ArrayList<>()).add(pos, a.id());
+      h.origin = kind == Ev.LOCK_WRITE ? Graph.ACQUISITION : Graph.OTHER;
       visit(h);
+      built++;
+    }
+    if (profile != null) {
+      int choice = built > 1 ? 1 : 0;
+      int revisiting = candidates.isEmpty() ? 0 : 1;
+      if (kind == Ev.WRITE) {
+        profile.dataWrites++;
+        profile.dataWritesWithChoice += choice;
+        profile.dataWritesWithCandidates += revisiting;
+      } else if (kind == Ev.LOCK_WRITE) {
+        profile.acquisitions++;
+        profile.acquisitionsWithChoice += choice;
+        profile.acquisitionsWithCandidates += revisiting;
+      } else {
+        profile.releases++;
+        profile.releasesWithChoice += choice;
+        profile.releasesWithCandidates += revisiting;
+      }
     }
     for (Ev r : candidates) {
       stats.revisitsConsidered++;
+      long t0 = clock();
       Graph h = revisit(base, a, r, prefix);
+      if (profile != null) {
+        profile.nanosRevisit += System.nanoTime() - t0;
+      }
       if (h == null) {
         continue;
       }
@@ -386,8 +538,9 @@ public final class Trust {
         if (kind == Ev.LOCK_WRITE && !rightAfterItsSource(h, a, pos)) {
           continue;
         }
-        Graph k = h.copy();
+        Graph k = copy(h);
         k.co.computeIfAbsent(loc, x -> new ArrayList<>()).add(pos, a.id());
+        k.origin = kind == Ev.LOCK_WRITE ? Graph.ACQUISITION_AFTER_REVISIT : Graph.OTHER;
         visit(k);
       }
     }
@@ -419,10 +572,12 @@ public final class Trust {
       }
     }
     if (!maximallyAdded(base, r, prefix)) {
+      refused(r);
       return null;
     }
     for (Ev e : deleted) {
       if (!maximallyAdded(base, e, prefix)) {
+        refused(e);
         return null;
       }
     }
@@ -478,6 +633,18 @@ public final class Trust {
       }
     }
     return h;
+  }
+
+  /** Counts a revisit refused because of the event {@code e}: by its pin, or by the paper's condition. */
+  private void refused(Ev e) {
+    if (profile == null) {
+      return;
+    }
+    if ((e.isRead() || e.isWrite()) && e.pinned) {
+      profile.refusedByPin++;
+    } else {
+      profile.refusedByCondition++;
+    }
   }
 
   /**

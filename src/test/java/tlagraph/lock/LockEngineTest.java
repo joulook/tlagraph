@@ -244,16 +244,42 @@ public class LockEngineTest {
   }
 
   /**
-   * The program forms "hold and block" and "await" exist on the engine of this repository only: without
-   * {@code --native} they are refused with exit status 64, before anything is explored.
+   * The program forms "hold and block" and "await", and the detailed counts of {@code --stats}, exist on the
+   * engine of this repository only: without {@code --native} they are refused with exit status 64, before
+   * anything is explored.
    */
   @Test
   public void programFormsNeedTheNativeEngine() throws Exception {
-    for (String form : new String[] {"--hold", "--await"}) {
+    for (String form : new String[] {"--hold", "--await", "--stats"}) {
       Map<String, String> r = spec("Fork", form);
       assertEquals(form + "\n" + r.get("output"), "64", r.get("exit"));
       assertEquals(form, null, r.get("executions"));
     }
+  }
+
+  /**
+   * {@code --stats} adds the lines {@code profile.*} and changes nothing else: on mutual exclusion with hold and
+   * block, the executions, the projections and the counts of graphs visited, dropped and revisited are those of
+   * the run without it. Every graph dropped as inconsistent was built by placing the write of an acquisition,
+   * and no read or write of a data cell had more than one source or place.
+   */
+  @Test
+  public void statsChangeNoResult() throws Exception {
+    Map<String, String> plain = run("--suite", "S13", "--native", "--hold");
+    Map<String, String> stats = run("--suite", "S13", "--native", "--hold", "--stats");
+    assertEquals(stats.get("output"), "0", stats.get("exit"));
+    for (String key : new String[] {"executions", "projections", "allProgramGraphs", "native.graphsVisited",
+        "native.inconsistentDropped", "native.revisitsConsidered", "native.revisitsTaken", "native.fullGraphs"}) {
+      assertEquals(key, plain.get(key), stats.get(key));
+    }
+    assertEquals("56", stats.get("executions"));
+    assertEquals(null, plain.get("profile.maxPending"));
+    assertEquals("0", stats.get("profile.droppedOther"));
+    assertEquals(Long.parseLong(stats.get("native.inconsistentDropped")),
+        Long.parseLong(stats.get("profile.droppedAcquisitions"))
+            + Long.parseLong(stats.get("profile.droppedAcquisitionsAfterRevisit")));
+    assertEquals("108, with a choice 0", stats.get("profile.dataReads"));
+    assertEquals("24, with a choice 0, with reads to revisit 0", stats.get("profile.dataWrites"));
   }
 
   /** An action instance with a choice inside has two successors at a state: refused. */

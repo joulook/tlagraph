@@ -31,6 +31,56 @@ public final class SectionProgram implements Program {
   private final boolean hold;
   /** True in the experimental "await" form, set by {@link #awaiting}. */
   private boolean await;
+  /** The counts of the evaluations of sections, or null if they are not collected (see {@link #counting}). */
+  private Attempts attempts;
+
+  /** Counts of the evaluations of sections by one program, collected only after {@link #counting} was called. */
+  public static final class Attempts {
+    /** Evaluations asked for by the exploration, to find the next operation of a thread. */
+    public long byExploration;
+    /** Among them, those with a pair of thread and values read that no earlier one had. */
+    public long distinct;
+    /** Evaluations made to report a full graph: its signature, its projection, and the test of its end. */
+    public long byReports;
+    /** Time in all these evaluations, in nanoseconds, including the cost of reading the clock. */
+    public long nanos;
+    /** The pairs of thread and values read that the exploration has asked for. */
+    private final java.util.HashSet<List<Object>> seen = new java.util.HashSet<>();
+  }
+
+  /** Makes this program count the evaluations of its sections; it changes no result. */
+  public SectionProgram counting() {
+    this.attempts = new Attempts();
+    return this;
+  }
+
+  /** The counts of the evaluations of sections so far, or null if {@link #counting} was not called. */
+  public Attempts attempts() {
+    return attempts;
+  }
+
+  /**
+   * The attempt of the model for thread {@code t} at the values {@code view}, counted if counts are collected.
+   *
+   * @param exploring true if the exploration asks, false if a full graph is being reported
+   */
+  private SectionModel.Attempt attempt(int t, SortedMap<String, Object> view, boolean exploring) {
+    if (attempts == null) {
+      return model.attempt(t, view);
+    }
+    long t0 = System.nanoTime();
+    SectionModel.Attempt a = model.attempt(t, view);
+    attempts.nanos += System.nanoTime() - t0;
+    if (!exploring) {
+      attempts.byReports++;
+    } else {
+      attempts.byExploration++;
+      if (attempts.seen.add(List.of(t, new TreeMap<>(view)))) {
+        attempts.distinct++;
+      }
+    }
+    return a;
+  }
 
   /**
    * Experimental: the "await" form. A section that has no step leaves no events: what it did is taken out of
@@ -118,7 +168,7 @@ public final class SectionProgram implements Program {
         view.put(ls.get(j), reads.get(r + j));
       }
       r += k;
-      SectionModel.Attempt a = model.attempt(t, view);
+      SectionModel.Attempt a = attempt(t, view, true);
       if (a == null && await) {
         ops.add(Op.abandon(new java.util.TreeSet<>(ls)));
         return done < ops.size() ? ops.get(done) : null;
@@ -151,7 +201,7 @@ public final class SectionProgram implements Program {
       for (String c : model.lockSet(t)) {
         view.put(c, g.newestValue(c));
       }
-      if (model.attempt(t, view) != null) {
+      if (attempt(t, view, false) != null) {
         return true;
       }
     }
@@ -187,7 +237,7 @@ public final class SectionProgram implements Program {
         for (int j = 0; j < ls.size(); j++) {
           view.put(ls.get(j), reads.get(r + j));
         }
-        SectionModel.Attempt a = model.attempt(t, view);
+        SectionModel.Attempt a = attempt(t, view, false);
         sig.section(t, view, a == null ? null : a.writes);
       }
     }
@@ -210,7 +260,7 @@ public final class SectionProgram implements Program {
         for (int j = 0; j < ls.size(); j++) {
           view.put(ls.get(j), reads.get(r + j));
         }
-        SectionModel.Attempt a = model.attempt(t, view);
+        SectionModel.Attempt a = attempt(t, view, false);
         if (a == null) {
           break;
         }
