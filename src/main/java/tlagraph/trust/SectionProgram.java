@@ -1,0 +1,230 @@
+package tlagraph.trust;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import tlagraph.core.Step;
+import tlagraph.lock.SectionModel;
+import tlagraph.lock.Signature;
+
+/**
+ * The program of locked sections of a {@link SectionModel}, for the exploration of this package.
+ *
+ * <pre>
+ *   thread i:  loop
+ *                lock the cells of lockSet(i), in the order of their names
+ *                read the cells of lockSet(i)
+ *                a := attempt(i, values read)
+ *                if a is no step:   release before block:  unlock all;  stop
+ *                                   hold and block:        stop (holding the locks)
+ *                write the write map of a
+ *                unlock all
+ * </pre>
+ */
+public final class SectionProgram implements Program {
+  private final SectionModel model;
+  private final boolean hold;
+  private boolean await;
+
+  /**
+   * Experimental: the "await" form. A section that has no step leaves no events: what it did is taken out of
+   * the graph, and the thread waits until a cell of its lock set is written, then tries again. If the section
+   * had placed itself before another section by a revisit, or was cut in the middle by another's revisit, the
+   * locks it held at that point stay held (the thread waits there); a section cut by another's revisit may
+   * still be taken away by a later revisit, one that placed itself may not. An execution is a result only if
+   * no section has a step at its last values. The results are meant to be the maximal runs of the model up to
+   * the order of sections with disjoint lock sets. Every result is one (that is checked at the end of each
+   * execution); but no proof covers this form. Measured: on the suite it reports exactly these graphs (on the
+   * two-phase commit models some of them more than once); on random systems about one in five reports some
+   * graph more than once, and two systems are known on which a graph is missing (the decision-tree systems of
+   * seeds 20263085 and 20263087 of the tests' generator).
+   */
+  public SectionProgram awaiting() {
+    this.await = true;
+    return this;
+  }
+
+  /**
+   * @param hold true for "hold and block": a thread that has no step stops while it holds its locks; false for
+   *     "release before block"
+   */
+  public SectionProgram(SectionModel model, boolean hold) {
+    this.model = model;
+    this.hold = hold;
+    for (String cell : model.initial().keySet()) {
+      if (cell.startsWith(LOCK_PREFIX)) {
+        throw new IllegalArgumentException("a cell named like the lock of a cell: " + cell);
+      }
+    }
+  }
+
+  /** Lock locations are named with this prefix; no cell of the model may have a name that starts with it. */
+  private static final String LOCK_PREFIX = "lock ";
+
+  /** The location of the lock of a cell. */
+  public static String lockOf(String cell) {
+    return LOCK_PREFIX + cell;
+  }
+
+  @Override
+  public SortedMap<String, Object> initial() {
+    return model.initial();
+  }
+
+  @Override
+  public int threads() {
+    return model.threads();
+  }
+
+  @Override
+  public Op next(int t, int done, List<Object> reads) {
+    List<String> ls = model.lockSet(t);
+    int k = ls.size();
+    List<Op> ops = new ArrayList<>();
+    int r = 0;
+    while (true) {
+      if (await) {
+        ops.add(Op.begin());
+      }
+      for (String c : ls) {
+        ops.add(Op.lock(lockOf(c)));
+      }
+      for (String c : ls) {
+        ops.add(Op.read(c));
+      }
+      if (done < ops.size()) {
+        return ops.get(done);
+      }
+      if (reads.size() < r + k) {
+        throw new IllegalStateException("thread " + t + " did " + done + " operations with " + reads.size()
+            + " values read");
+      }
+      TreeMap<String, Object> view = new TreeMap<>();
+      for (int j = 0; j < k; j++) {
+        view.put(ls.get(j), reads.get(r + j));
+      }
+      r += k;
+      SectionModel.Attempt a = model.attempt(t, view);
+      if (a == null && await) {
+        ops.add(Op.abandon(new java.util.TreeSet<>(ls)));
+        return done < ops.size() ? ops.get(done) : null;
+      }
+      if (a == null) {
+        if (!hold) {
+          for (int j = k - 1; j >= 0; j--) {
+            ops.add(Op.unlock(lockOf(ls.get(j))));
+          }
+        }
+        ops.add(Op.block());
+        return done < ops.size() ? ops.get(done) : null;
+      }
+      for (Map.Entry<String, Object> w : a.writes.entrySet()) {
+        ops.add(Op.write(w.getKey(), w.getValue()));
+      }
+      for (int j = k - 1; j >= 0; j--) {
+        ops.add(Op.unlock(lockOf(ls.get(j))));
+      }
+      if (done < ops.size()) {
+        return ops.get(done);
+      }
+    }
+  }
+
+  /** True if, at the newest values of the cells in {@code g}, some thread's section has a step. */
+  public boolean someSectionHasAStepAtTheEnd(Graph g) {
+    for (int t = 0; t < model.threads(); t++) {
+      TreeMap<String, Object> view = new TreeMap<>();
+      for (String c : model.lockSet(t)) {
+        view.put(c, g.newestValue(c));
+      }
+      if (model.attempt(t, view) != null) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * The graph of an execution in the form shared with the other lock engine: for every lock the threads that
+   * acquired it, in order; for every thread, what each of its sections read and wrote.
+   */
+  public Signature signature(Graph g) {
+    Signature sig = new Signature(model);
+    for (String cell : model.initial().keySet()) {
+      // In the await form a thread may be left holding locks of a section that never got a step: like a
+      // section refused at the end, it is no part of the result.
+      for (int t : g.acquirers(lockOf(cell), await)) {
+        sig.acquired(cell, t);
+      }
+    }
+    for (int t = 0; t < model.threads(); t++) {
+      List<String> ls = model.lockSet(t);
+      List<Object> reads = g.readValues(t);
+      if (ls.isEmpty()) {
+        // A thread without locks reads nothing: it has no step (a step would change a cell of its lock set)
+        // and its one section is the one after which it stopped.
+        if (g.stopped(t)) {
+          sig.section(t, new TreeMap<>(), null);
+        }
+        continue;
+      }
+      for (int r = 0; r + ls.size() <= reads.size(); r += ls.size()) {
+        TreeMap<String, Object> view = new TreeMap<>();
+        for (int j = 0; j < ls.size(); j++) {
+          view.put(ls.get(j), reads.get(r + j));
+        }
+        SectionModel.Attempt a = model.attempt(t, view);
+        sig.section(t, view, a == null ? null : a.writes);
+      }
+    }
+    return sig;
+  }
+
+  /**
+   * The successful sections of an execution, in an order in which they can have happened: a run of the token
+   * system. A section is placed where its first write is.
+   */
+  public List<Step<Object>> projection(Graph g) {
+    // For every thread, its successful attempts in order.
+    Map<Integer, List<SectionModel.Attempt>> attempts = new HashMap<>();
+    for (int t = 0; t < model.threads(); t++) {
+      List<String> ls = model.lockSet(t);
+      List<Object> reads = g.readValues(t);
+      List<SectionModel.Attempt> mine = new ArrayList<>();
+      for (int r = 0; r + ls.size() <= reads.size() && !ls.isEmpty(); r += ls.size()) {
+        TreeMap<String, Object> view = new TreeMap<>();
+        for (int j = 0; j < ls.size(); j++) {
+          view.put(ls.get(j), reads.get(r + j));
+        }
+        SectionModel.Attempt a = model.attempt(t, view);
+        if (a == null) {
+          break;
+        }
+        mine.add(a);
+      }
+      attempts.put(t, mine);
+    }
+    // A section is complete in the graph when all its writes are there; it is placed at its first write.
+    List<Step<Object>> out = new ArrayList<>();
+    int[] section = new int[model.threads()];
+    int[] written = new int[model.threads()];
+    for (Ev e : g.linearization()) {
+      if (e.kind != Ev.WRITE) {
+        continue;
+      }
+      int t = e.thread;
+      SectionModel.Attempt a = attempts.get(t).get(section[t]);
+      if (written[t] == 0) {
+        out.add(new Step<>(a.token, a.reads, a.writes, a.writes));
+      }
+      if (++written[t] == a.writes.size()) {
+        written[t] = 0;
+        section[t]++;
+      }
+    }
+    return out;
+  }
+}

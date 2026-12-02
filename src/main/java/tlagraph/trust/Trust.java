@@ -1,0 +1,506 @@
+package tlagraph.trust;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * The TruSt exploration (Kokologiannakis, Marmanis, Gladstein, Vafeiadis, POPL 2022, Algorithm 1) for programs
+ * of {@link Program}, under sequential consistency.
+ *
+ * <p>A graph is extended by one event of a thread at a time. A read tries every write of its location as its
+ * source. A write is tried at every place in the order of the writes of its location, and it may revisit a read
+ * of its location that is not before it: the events added after that read and not before the write are taken
+ * away, and the read reads from the write; this is done only if every event taken away, and the read, was
+ * "added maximally" (the paper's condition, which makes every graph reached once). Inconsistent graphs are
+ * dropped. A graph in which no thread can go on is reported.
+ *
+ * <p>A lock acquisition is a read and a write of the lock, adjacent in the thread; the read must read "free".
+ * With all options off, this is Algorithm 1 on the program in which a lock is a compare-and-swap that stops the
+ * thread when it fails. Three options (on by default) make the lock one that waits:
+ * <ul>
+ *   <li>{@code postpone}: an acquisition is not attempted while the newest write of the lock is "held"; the
+ *       thread waits, without an event. It tries again when a write to the lock is added. When no thread can
+ *       run, one waiting acquisition is attempted for real, so that the orders in which it wins are still
+ *       found.</li>
+ *   <li>{@code newestHeldOnly}: an acquisition reads "held" only from the newest write of the lock, not from
+ *       older ones (the thread stops in the same way whichever it reads).</li>
+ *   <li>{@code waitOnRevisit}: a read of a lock that a revisit makes read "held" is taken away and the thread
+ *       waits; the revisiting write is marked ("pinned") so that no later revisit takes it away.</li>
+ * </ul>
+ * Postponement and the removal of a failed read follow GenMC's approach. The pin is this implementation's
+ * replacement for GenMC's bookkeeping (GenMC marks the prefix of a revisiting write as not revisitable). What
+ * can be said for it: in the paper the revisited read would stay in the graph, older than the write and
+ * reading from it, and the paper's condition then refuses every later revisit that would take the write away;
+ * the pin refuses the same revisits. Where it departs from the paper: the thread's later acquisition is a new
+ * read with a new place in the order of additions, so it does not protect the release it reads from as the
+ * paper's old read would; whether that can lose or repeat a graph is not settled by an argument.
+ *
+ * <p>These treatments are tested against enumerations that use no exploration (every graph of the program,
+ * each once). A proof that the resulting exploration is complete and reports no graph twice is outstanding:
+ * the theorems of the paper are about Algorithm 1 with a fixed order of preference among events, not about
+ * this exploration.
+ */
+public final class Trust {
+  /** Receives the graphs in which no thread can go on. */
+  public interface Listener {
+    void full(Graph g);
+  }
+
+  /** Counts of one exploration. */
+  public static final class Stats {
+    /** Graphs in which no thread can go on. */
+    public long full;
+    /** Calls on a consistent graph. */
+    public long visited;
+    /** Graphs dropped as inconsistent. */
+    public long inconsistent;
+    /** Revisits considered, and those that passed the condition. */
+    public long revisitsConsidered;
+    public long revisitsTaken;
+    /** Acquisitions attempted because nothing else could run. */
+    public long rescheduled;
+    /** Sections given up because they had no step ("await" form). */
+    public long abandoned;
+  }
+
+  private final Program program;
+  private final boolean postpone;
+  private final boolean newestHeldOnly;
+  private final boolean waitOnRevisit;
+  /** Experimental "await" form: a lock write that revisits is marked, whatever becomes of the read. */
+  private boolean pinRevisitingLockWrites;
+
+  /** Turns on what the experimental "await" form of a program of sections needs. */
+  public Trust forAwait() {
+    this.pinRevisitingLockWrites = true;
+    return this;
+  }
+  private final Listener listener;
+  private final Stats stats = new Stats();
+  private final long maxFull;
+  /** A guard against a program that does not end: no graph may have more events. */
+  private int maxEvents = 10_000;
+
+  public Trust(Program program, boolean postpone, boolean newestHeldOnly, boolean waitOnRevisit, long maxFull,
+      Listener listener) {
+    this.program = program;
+    this.postpone = postpone;
+    this.newestHeldOnly = newestHeldOnly;
+    this.waitOnRevisit = waitOnRevisit;
+    this.maxFull = maxFull;
+    this.listener = listener;
+  }
+
+  /** Thrown when more full graphs than the limit were reached. */
+  public static final class LimitReached extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
+    LimitReached(long limit) {
+      super("more than " + limit + " full graphs");
+    }
+  }
+
+  /**
+   * Explores. The graphs still to be visited are kept on a stack of this object, not on the Java stack: the
+   * depth of the exploration is the number of events of a graph, which can be large.
+   */
+  public Stats run() {
+    todo.clear();
+    todo.push(new Graph(program));
+    while (!todo.isEmpty()) {
+      visit0(todo.pop());
+    }
+    return stats;
+  }
+
+  private final java.util.ArrayDeque<Graph> todo = new java.util.ArrayDeque<>();
+
+  /** Schedules {@code g}, which the exploration owns from now on, to be visited. */
+  private void visit(Graph g) {
+    todo.push(g);
+  }
+
+  public Stats stats() {
+    return stats;
+  }
+
+  /** The number of operations a thread has completed and its next operation, or null. */
+  private Op nextOp(Graph g, int t) {
+    int done = 0;
+    for (Ev e : g.threads.get(t)) {
+      if (e.kind == Ev.READ || e.kind == Ev.WRITE || e.kind == Ev.LOCK_WRITE || e.kind == Ev.UNLOCK
+          || e.kind == Ev.BEGIN) {
+        done++;
+      }
+    }
+    return program.next(t, done, g.readValues(t));
+  }
+
+  /** Visits one graph: drops it if inconsistent, else extends it by the next event in every way. */
+  private void visit0(Graph g) {
+    if (g.size() > maxEvents) {
+      throw new IllegalStateException("a graph with more than " + maxEvents + " events: " + g);
+    }
+    if (!g.consistent()) {
+      stats.inconsistent++;
+      return;
+    }
+    stats.visited++;
+    int n = program.threads();
+    // The write of a lock acquisition comes right after its read.
+    for (int t = 0; t < n; t++) {
+      Ev last = g.last(t);
+      if (last != null && last.kind == Ev.LOCK_READ && Graph.FREE.equals(g.valueRead(last))) {
+        write(g, t, Ev.LOCK_WRITE, last.loc, Graph.HELD);
+        return;
+      }
+    }
+    for (int t = 0; t < n; t++) {
+      Ev last = g.last(t);
+      if (last != null && (last.kind == Ev.BLOCK || last.kind == Ev.PARK || last.kind == Ev.AWAIT)) {
+        continue;
+      }
+      Op op = nextOp(g, t);
+      if (op == null) {
+        continue;
+      }
+      if (op.kind == Op.Kind.LOCK && postpone && Graph.HELD.equals(g.valueOf(g.coMax(op.loc), op.loc))) {
+        g.append(t, Ev.PARK, op.loc, null, Ev.NONE);
+        continue;
+      }
+      step(g, t, op);
+      return;
+    }
+    // Nothing can run. A waiting acquisition is attempted for real.
+    for (int t = 0; t < n; t++) {
+      Ev last = g.last(t);
+      if (last != null && last.kind == Ev.PARK) {
+        stats.rescheduled++;
+        g.removeLast(t);
+        acquire(g, t, last.loc);
+        return;
+      }
+    }
+    stats.full++;
+    if (stats.full > maxFull) {
+      throw new LimitReached(maxFull);
+    }
+    listener.full(g);
+  }
+
+  private void step(Graph g, int t, Op op) {
+    switch (op.kind) {
+      case READ: {
+        List<Integer> sources = new ArrayList<>(g.order(op.loc));
+        for (int i = sources.size() - 1; i >= oldestSource(g, t, op.loc); i--) {
+          Graph h = g.copy();
+          h.append(t, Ev.READ, op.loc, null, i < 0 ? Ev.INIT : sources.get(i));
+          visit(h);
+        }
+        return;
+      }
+      case LOCK:
+        acquire(g, t, op.loc);
+        return;
+      case WRITE:
+        write(g, t, Ev.WRITE, op.loc, op.value);
+        return;
+      case UNLOCK:
+        write(g, t, Ev.UNLOCK, op.loc, Graph.FREE);
+        return;
+      case BLOCK:
+        g.append(t, Ev.BLOCK, null, null, Ev.NONE);
+        visit(g);
+        return;
+      case BEGIN:
+        g.append(t, Ev.BEGIN, null, null, Ev.NONE);
+        visit(g);
+        return;
+      case ABANDON:
+        abandon(g, t, op);
+        visit(g);
+        return;
+      default:
+        throw new IllegalStateException();
+    }
+  }
+
+  /**
+   * The oldest write of {@code loc}, as a position in its coherence order (-1 for the initial value), that the
+   * next event of thread {@code t} can read from: a write that comes before a write that is already before the
+   * thread's last event would close a cycle. (GenMC and JMC prune the candidates of a read in the same way.)
+   */
+  private static int oldestSource(Graph g, int t, String loc) {
+    Ev last = g.last(t);
+    if (last == null) {
+      return -1;
+    }
+    Set<Integer> before = g.prefix(last);
+    before.add(last.id());
+    List<Integer> writes = g.order(loc);
+    for (int i = writes.size() - 1; i >= 0; i--) {
+      if (before.contains(writes.get(i))) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  /**
+   * Takes the events of the section thread {@code t} is in out of the graph and makes the thread wait. The
+   * section has only acquired locks and read: its lock writes are the newest of their locks and nothing reads
+   * from them.
+   */
+  private void abandon(Graph g, int t, Op op) {
+    ArrayList<Ev> th = g.threads.get(t);
+    stats.abandoned++;
+    while (true) {
+      Ev e = th.get(th.size() - 1);
+      if (e.kind == Ev.LOCK_WRITE && (e.pinned || e.anchor)) {
+        // The section placed itself before another by a revisit with this lock write. What it did after is
+        // taken out; the lock stays held, and the thread waits there for a write that gives it a step.
+        break;
+      }
+      th.remove(th.size() - 1);
+      if (e.kind == Ev.LOCK_WRITE) {
+        ArrayList<Integer> o = g.co.get(e.loc);
+        if (o.get(o.size() - 1) != e.id()) {
+          throw new IllegalStateException("an abandoned section holds a lock that was written again: " + e);
+        }
+        o.remove(o.size() - 1);
+        for (int u = 0; u < program.threads(); u++) {
+          Ev last = g.last(u);
+          if (u != t && last != null && last.kind == Ev.PARK && last.loc.equals(e.loc)) {
+            g.removeLast(u);
+          }
+        }
+      } else if (e.kind == Ev.WRITE || e.kind == Ev.UNLOCK) {
+        throw new IllegalStateException("an abandoned section has written: " + e);
+      }
+      if (e.kind == Ev.BEGIN) {
+        break;
+      }
+    }
+    // The time the thread first started to wait is kept across wake-ups that led nowhere.
+    Ev before = th.isEmpty() ? null : th.get(th.size() - 1);
+    if (before != null && before.kind == Ev.WOKEN) {
+      th.remove(th.size() - 1);
+    }
+    g.append(t, Ev.AWAIT, null, op.value, Ev.NONE);
+  }
+
+  /** The read of a lock acquisition, from every source allowed. */
+  private void acquire(Graph g, int t, String lock) {
+    List<Integer> sources = new ArrayList<>(g.order(lock));
+    int newest = g.coMax(lock);
+    for (int i = sources.size() - 1; i >= oldestSource(g, t, lock); i--) {
+      int w = i < 0 ? Ev.INIT : sources.get(i);
+      boolean held = Graph.HELD.equals(g.valueOf(w, lock));
+      if (held && newestHeldOnly && w != newest) {
+        continue;
+      }
+      Graph h = g.copy();
+      h.append(t, Ev.LOCK_READ, lock, null, w);
+      if (held) {
+        h.append(t, Ev.BLOCK, null, null, Ev.NONE);
+      }
+      visit(h);
+    }
+  }
+
+  /** Adds a write of thread {@code t}: every place in the coherence order, and every revisit it may make. */
+  private void write(Graph base, int t, byte kind, String loc, Object value) {
+    Ev a = base.append(t, kind, loc, value, Ev.NONE);
+    // A thread waiting for this lock tries again; so does a thread waiting for a write of this location.
+    for (int u = 0; u < program.threads(); u++) {
+      Ev last = base.last(u);
+      if (last != null && last.kind == Ev.PARK && last.loc.equals(loc)) {
+        base.removeLast(u);
+      } else if (last != null && last.kind == Ev.AWAIT && kind == Ev.WRITE
+          && ((java.util.Set<?>) last.value).contains(loc)) {
+        base.removeLast(u);
+      }
+    }
+    Set<Integer> prefix = base.prefix(a);
+    int places = base.order(loc).size();
+    // A place before a write that is before this one would close a cycle: such places are not tried.
+    int firstPlace = 0;
+    List<Integer> writes = base.order(loc);
+    for (int i = writes.size() - 1; i >= 0; i--) {
+      if (prefix.contains(writes.get(i))) {
+        firstPlace = i + 1;
+        break;
+      }
+    }
+    // The reads this write may revisit, found before the graph is changed by the calls below.
+    List<Ev> candidates = new ArrayList<>();
+    for (ArrayList<Ev> th : base.threads) {
+      for (Ev r : th) {
+        if (r.isRead() && r.loc.equals(loc) && !prefix.contains(r.id()) && r.id() != a.id()) {
+          candidates.add(r);
+        }
+      }
+    }
+    for (int pos = places; pos >= firstPlace; pos--) {
+      if (kind == Ev.LOCK_WRITE && !rightAfterItsSource(base, a, pos)) {
+        continue;
+      }
+      Graph h = base.copy();
+      h.co.computeIfAbsent(loc, k -> new ArrayList<>()).add(pos, a.id());
+      visit(h);
+    }
+    for (Ev r : candidates) {
+      stats.revisitsConsidered++;
+      Graph h = revisit(base, a, r, prefix);
+      if (h == null) {
+        continue;
+      }
+      stats.revisitsTaken++;
+      if (pinRevisitingLockWrites && a.kind == Ev.LOCK_WRITE) {
+        ArrayList<Ev> th = h.threads.get(a.thread);
+        th.set(a.index, th.get(a.index).pin());
+      }
+      int n = h.order(loc).size();
+      for (int pos = n; pos >= 0; pos--) {
+        if (kind == Ev.LOCK_WRITE && !rightAfterItsSource(h, a, pos)) {
+          continue;
+        }
+        Graph k = h.copy();
+        k.co.computeIfAbsent(loc, x -> new ArrayList<>()).add(pos, a.id());
+        visit(k);
+      }
+    }
+  }
+
+  /**
+   * True if place {@code pos} of the coherence order of its lock puts the lock write {@code a} right after the
+   * write its read read from: the only place at which the acquisition is atomic (any other is dropped as
+   * inconsistent at the next visit).
+   */
+  private static boolean rightAfterItsSource(Graph g, Ev a, int pos) {
+    Ev read = g.threads.get(a.thread).get(a.index - 1);
+    List<Integer> order = g.order(a.loc);
+    int before = pos == 0 ? Ev.INIT : order.get(pos - 1);
+    return before == read.rf;
+  }
+
+  /**
+   * The graph in which the write {@code a} (not yet placed in the coherence order) revisits the read {@code r},
+   * or null if the revisit is not allowed.
+   */
+  private Graph revisit(Graph base, Ev a, Ev r, Set<Integer> prefix) {
+    List<Ev> deleted = new ArrayList<>();
+    for (ArrayList<Ev> th : base.threads) {
+      for (Ev e : th) {
+        if (e.stamp > r.stamp && !prefix.contains(e.id()) && e.id() != a.id()) {
+          deleted.add(e);
+        }
+      }
+    }
+    if (!maximallyAdded(base, r, prefix)) {
+      return null;
+    }
+    for (Ev e : deleted) {
+      if (!maximallyAdded(base, e, prefix)) {
+        return null;
+      }
+    }
+    Graph h = new Graph(program);
+    h.stamp = base.stamp;
+    java.util.HashSet<Integer> gone = new java.util.HashSet<>();
+    for (Ev e : deleted) {
+      gone.add(e.id());
+    }
+    for (int t = 0; t < base.threads.size(); t++) {
+      for (Ev e : base.threads.get(t)) {
+        if (gone.contains(e.id())) {
+          break; // what is taken away is the end of the thread
+        }
+        h.threads.get(t).add(e.id() == r.id() ? e.withRf(a.id()) : e);
+      }
+    }
+    for (java.util.Map.Entry<String, ArrayList<Integer>> e : base.co.entrySet()) {
+      ArrayList<Integer> o = new ArrayList<>();
+      for (int id : e.getValue()) {
+        if (!gone.contains(id)) {
+          o.add(id);
+        }
+      }
+      h.co.put(e.getKey(), o);
+    }
+    for (int t = 0; t < h.threads.size(); t++) {
+      ArrayList<Ev> th = h.threads.get(t);
+      for (int i = 0; i < th.size(); i++) {
+        if (th.get(i).index != i) {
+          throw new IllegalStateException("a revisit left a gap in thread " + t);
+        }
+      }
+    }
+    if (r.kind == Ev.LOCK_READ && Graph.HELD.equals(a.value)) {
+      // The acquisition now reads "held".
+      if (waitOnRevisit) {
+        h.removeLast(r.thread);
+        if (pinRevisitingLockWrites) {
+          // Experimental "await" form: the section of the revisited thread is cut in the middle. The locks it
+          // already took stay taken whatever happens: its last lock write is marked like a revisiting one.
+          Ev before = h.last(r.thread);
+          if (before != null && before.kind == Ev.LOCK_WRITE) {
+            ArrayList<Ev> cut = h.threads.get(r.thread);
+            cut.set(before.index, before.anchored());
+          }
+        }
+        h.append(r.thread, Ev.PARK, r.loc, null, Ev.NONE);
+        ArrayList<Ev> th = h.threads.get(a.thread);
+        th.set(a.index, th.get(a.index).pin());
+      } else {
+        h.append(r.thread, Ev.BLOCK, null, null, Ev.NONE);
+      }
+    }
+    return h;
+  }
+
+  /**
+   * The paper's condition for an event {@code e} with respect to the revisiting write, whose strict prefix is
+   * {@code prefix}. "Previous" is the set of the events added no later than {@code e}, with those of the
+   * prefix. A write must not be read by a read of Previous, and must be the newest write of its location in
+   * Previous. A read must read from a write of Previous that is the newest write of its location in Previous.
+   * Other events pass.
+   */
+  private static boolean maximallyAdded(Graph g, Ev e, Set<Integer> prefix) {
+    if (!e.isRead() && !e.isWrite()) {
+      return true;
+    }
+    if (e.pinned) {
+      return false;
+    }
+    if (e.isWrite()) {
+      for (ArrayList<Ev> th : g.threads) {
+        for (Ev x : th) {
+          if (x.isRead() && x.rf == e.id() && (x.stamp <= e.stamp || prefix.contains(x.id()))) {
+            return false;
+          }
+        }
+      }
+    }
+    int w = e.isRead() ? e.rf : e.id();
+    if (w != Ev.INIT) {
+      Ev we = g.get(w);
+      if (!(we.stamp <= e.stamp || prefix.contains(w))) {
+        return false;
+      }
+    }
+    List<Integer> order = g.order(e.loc);
+    int pos = w == Ev.INIT ? -1 : order.indexOf(w);
+    if (w != Ev.INIT && pos < 0) {
+      throw new IllegalStateException("a write that is not in its coherence order: " + g.get(w));
+    }
+    for (int j = pos + 1; j < order.size(); j++) {
+      Ev later = g.get(order.get(j));
+      if (later.stamp <= e.stamp || prefix.contains(later.id())) {
+        return false;
+      }
+    }
+    return true;
+  }
+}
