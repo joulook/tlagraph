@@ -1,0 +1,111 @@
+package tlagraph.core;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.Objects;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+/**
+ * A step of a token at a state: the action (token, read map, write map) and the state after it.
+ *
+ * <p>The read map gives, for every cell the evaluation used, the value it had; the write map gives, for every
+ * cell of the logical write, the value written. A step changes the state: a token whose writes all equal the
+ * current values is refused and has no step. Cells are named by strings; values must have value equality.
+ *
+ * <p><b>Families.</b> A system whose valuations leave out cells (see {@code TokenSystem.absent}) may read a
+ * whole family of cells at once: a key of the read map that ends with {@code *} stands for every cell whose
+ * name starts with the part before the {@code *} and that the read map does not list; all of them are read
+ * with the absent value. Such a read depends on any write to a cell of the family. No cell has a name that
+ * ends with {@code *}, and a write map has no such key.
+ *
+ * @param <S> the type of states
+ */
+public final class Step<S> {
+  private final Token token;
+  private final SortedMap<String, Object> reads;
+  private final SortedMap<String, Object> writes;
+  private final S next;
+
+  public Step(Token token, Map<String, ?> reads, Map<String, ?> writes, S next) {
+    this.token = Objects.requireNonNull(token);
+    this.reads = Collections.unmodifiableSortedMap(new TreeMap<>(reads));
+    this.writes = Collections.unmodifiableSortedMap(new TreeMap<>(writes));
+    this.next = Objects.requireNonNull(next);
+    if (this.writes.isEmpty()) {
+      throw new IllegalArgumentException("a step writes at least one cell: " + token);
+    }
+  }
+
+  public Token token() {
+    return token;
+  }
+
+  public SortedMap<String, Object> reads() {
+    return reads;
+  }
+
+  public SortedMap<String, Object> writes() {
+    return writes;
+  }
+
+  /** The state after the step. */
+  public S next() {
+    return next;
+  }
+
+  /**
+   * Independence of two actions: different tokens, and neither writes a cell that the other reads or writes.
+   * Two reads of one cell do not conflict.
+   */
+  public boolean independentOf(Step<?> other) {
+    if (token.equals(other.token)) {
+      return false;
+    }
+    for (String c : writes.keySet()) {
+      if (other.reads.containsKey(c) || other.writes.containsKey(c)) {
+        return false;
+      }
+    }
+    for (String c : other.writes.keySet()) {
+      if (reads.containsKey(c) || writes.containsKey(c)) {
+        return false;
+      }
+    }
+    return !writesIntoAFamilyReadBy(this, other) && !writesIntoAFamilyReadBy(other, this);
+  }
+
+  /** The suffix of a key of a read map that stands for a family of cells. */
+  public static final String FAMILY = "*";
+
+  /** True if {@code key} stands for a family of cells. */
+  public static boolean isFamily(String key) {
+    return key.endsWith(FAMILY);
+  }
+
+  /** The common start of the names of the cells of the family that {@code key} stands for. */
+  public static String familyPrefix(String key) {
+    return key.substring(0, key.length() - FAMILY.length());
+  }
+
+  private static boolean writesIntoAFamilyReadBy(Step<?> writer, Step<?> reader) {
+    for (String r : reader.reads.keySet()) {
+      if (isFamily(r)) {
+        String prefix = familyPrefix(r);
+        // The names that start with the prefix are next to each other in the sorted map.
+        for (String w : writer.writes.tailMap(prefix).keySet()) {
+          if (!w.startsWith(prefix)) {
+            break;
+          }
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  @Override
+  public String toString() {
+    return token + " " + reads + " -> " + writes;
+  }
+}
