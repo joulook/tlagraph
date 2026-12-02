@@ -59,6 +59,18 @@ import util.SimpleFilenameToStream;
  * safeguard. Assumptions are checked; a false one is an error.
  */
 public final class TlcSystem implements TokenSystem<TlcSystem.State> {
+  static {
+    // TLC keeps the value of an operator argument or a LET definition after its first use and, at every later
+    // use, compares the whole current state with the state the value was computed on. Every lookup of that
+    // comparison would be recorded as a read: an action that uses an argument twice would read every variable.
+    // With the cache off, every use evaluates the expression again, and what it reads is what is recorded.
+    // The price: definitions nested in each other and used more than once are evaluated again and again, which
+    // can take time exponential in the depth of the nesting.
+    // The switch is read once, when TLC's class for these values is loaded: it must be set before, and it
+    // holds for every use of TLC in this Java machine.
+    System.setProperty("tlc2.value.impl.LazyValue.off", "true");
+  }
+
 
   /** A state: TLC's state with its canonical text. */
   public static final class State {
@@ -118,6 +130,10 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     }
     if (Boolean.getBoolean(Tool.CDOT_KEY)) {
       throw new Unsupported("TLC's action composition (" + Tool.CDOT_KEY + ")");
+    }
+    if (!tlc2.value.impl.LazyValue.LAZYEVAL_OFF) {
+      throw new IllegalStateException("TLC's cache of lazily evaluated values is on: its class was loaded before "
+          + "this one; start the Java machine with -Dtlc2.value.impl.LazyValue.off=true");
     }
     this.tool = new RecordingTool(dir, specName, cfgName, new SimpleFilenameToStream(dir));
     if (tool.hasStateOrActionConstraints()) {

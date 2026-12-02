@@ -87,6 +87,8 @@ release) and explores the resulting program with the TruSt algorithm [1], either
   composition, and operators whose value is not a function of the state (`RandomElement`, `TLCGet`, ...).
 - `--cells fine` does not refine accesses inside instantiated modules, quantifiers over a whole set, or sequences
   that change length; these are treated as accesses to the whole variable.
+- TLC's cache for operator arguments and `LET` definitions is disabled, so each use is evaluated again; deeply
+  nested definitions that are used more than once can be slow.
 - Soundness of the recorded dependencies rests on testing against TLC's state counts and on the
   `--footprints` check, not on a proof.
 

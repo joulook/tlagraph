@@ -63,13 +63,28 @@ public class InstanceAgainstTlcTest {
   }
 
   /**
+   * The adapter works only with TLC's cache of lazily evaluated values off. If TLC's class for these values was
+   * loaded before the adapter could say so, the cache is on for good in that Java machine, and the adapter
+   * refuses to give a system; with the switch given on the command line it accepts.
+   */
+  @Test
+  public void refusesWhenTheCacheIsAlreadyOn() throws Exception {
+    String spec = spec("TwoUses");
+    Map<String, String> on = FineCellsTest.process("preload:", "tlagraph.tester.PreloadMain", spec,
+        spec.replace(".tla", ".cfg"));
+    assertEquals(on.get("output"), "false", on.get("cacheOffBefore"));
+    assertEquals(on.get("output"), "refused", on.get("outcome"));
+    Map<String, String> off = FineCellsTest.process("preload:", "-Dtlc2.value.impl.LazyValue.off=true",
+        "tlagraph.tester.PreloadMain", spec, spec.replace(".tla", ".cfg"));
+    assertEquals(off.get("output"), "true", off.get("cacheOffBefore"));
+    assertEquals(off.get("output"), "accepted", off.get("outcome"));
+  }
+
+  /**
    * An operator argument used twice ({@code Two(a) == a + a}) depends on the variables of the argument only: the
    * action reads {@code x} and {@code y}, not {@code q}, so it is independent of the action that writes
    * {@code q}, and there is one complete graph, not two. TLC: 4 states.
    */
-  @org.junit.Ignore("not met yet: the second use of an operator argument makes TLC compare the whole state "
-      + "with the one the value was computed on, and every lookup of that comparison is recorded as a read "
-      + "(sound, but the action then depends on every variable)")
   @Test
   public void operatorArgumentUsedTwiceReadsOnlyItsVariables() throws Exception {
     Map<String, String> r = FineCellsTest.process("tlagraph:", "tlagraph.Main", spec("TwoUses"), "--bound", "5",
