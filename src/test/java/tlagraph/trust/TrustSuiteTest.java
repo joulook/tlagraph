@@ -31,11 +31,28 @@ import tlagraph.rules.Suite;
  */
 public class TrustSuiteTest {
 
+  /** The result of one exploration together with its additional counters. */
   private static final class Outcome {
+    /** The executions, graphs of the program and projections reported by the exploration. */
     LockEngine.Result result;
+    /** The additional counters of the exploration, among them the full graphs reached and those left out. */
     TrustEngine.Extra extra = new TrustEngine.Extra();
   }
 
+  /**
+   * Explores the program of locked sections of a model of the suite and checks the two properties listed in the
+   * class comment: no limit reached, the graphs reported exactly those of {@link SerialSchedules}, each once,
+   * every projection a consistent graph and every complete graph a projection.
+   *
+   * @param m the model
+   * @param global true for one lock for all cells, false for one lock per cell
+   * @param hold true for "hold and block", false for "release before block"
+   * @param postpone the first treatment: an acquisition is postponed while the lock is held
+   * @param newestHeldOnly the second treatment: a failed acquisition reads only the newest write of the lock
+   * @param waitOnRevisit the third treatment: an acquisition that a revisit makes fail is removed and the thread
+   *     waits
+   * @return the result and counters of the exploration
+   */
   private static Outcome explore(Suite.Model m, boolean global, boolean hold, boolean postpone,
       boolean newestHeldOnly, boolean waitOnRevisit) {
     RuleSections<IntState> sections = new RuleSections<>(m.system, global, 100_000);
@@ -58,10 +75,15 @@ public class TrustSuiteTest {
     return o;
   }
 
+  /** True for every model of the suite except the two-phase commit models {@code S14} and {@code TP3}. */
   private static boolean small(Suite.Model m) {
     return !m.name.equals("S14") && !m.name.equals("TP3");
   }
 
+  /**
+   * "Release before block" with per-cell locks and the three treatments, on every small model: the checks of
+   * {@link #explore}, and in addition no full graph is left out, so every full graph reached is an execution.
+   */
   @Test
   public void releaseBeforeBlock() {
     for (Suite.Model m : Suite.models()) {
@@ -73,6 +95,10 @@ public class TrustSuiteTest {
     }
   }
 
+  /**
+   * "Hold and block" with per-cell locks and the three treatments, on every small model: the checks of
+   * {@link #explore}.
+   */
   @Test
   public void holdAndBlock() {
     for (Suite.Model m : Suite.models()) {
@@ -82,6 +108,10 @@ public class TrustSuiteTest {
     }
   }
 
+  /**
+   * Both forms with one global lock and the three treatments, on every small model except {@code S8r(2)},
+   * {@code S2} and {@code S3}: the checks of {@link #explore}.
+   */
   @Test
   public void oneGlobalLock() {
     for (Suite.Model m : Suite.models()) {
@@ -180,6 +210,7 @@ public class TrustSuiteTest {
   @Test
   public void threadWithoutLocks() {
     tlagraph.lock.SectionModel model = new tlagraph.lock.SectionModel() {
+      /** One cell {@code x} with value 0. */
       @Override
       public java.util.SortedMap<String, Object> initial() {
         java.util.TreeMap<String, Object> m = new java.util.TreeMap<>();
@@ -187,16 +218,19 @@ public class TrustSuiteTest {
         return m;
       }
 
+      /** One thread. */
       @Override
       public int threads() {
         return 1;
       }
 
+      /** No locks: the lock set is empty. */
       @Override
       public java.util.List<String> lockSet(int i) {
         return java.util.List.of();
       }
 
+      /** No step: the first section fails and the thread stops. */
       @Override
       public Attempt attempt(int i, java.util.SortedMap<String, Object> view) {
         return null;
@@ -212,6 +246,7 @@ public class TrustSuiteTest {
   @Test(expected = IllegalArgumentException.class)
   public void cellNamedLikeALock() {
     tlagraph.lock.SectionModel model = new tlagraph.lock.SectionModel() {
+      /** A cell {@code x} and a cell named {@code lock x}, the name of the lock of {@code x}. */
       @Override
       public java.util.SortedMap<String, Object> initial() {
         java.util.TreeMap<String, Object> m = new java.util.TreeMap<>();
@@ -220,16 +255,19 @@ public class TrustSuiteTest {
         return m;
       }
 
+      /** No threads: only the names of the cells matter. */
       @Override
       public int threads() {
         return 0;
       }
 
+      /** Never called, as there are no threads; an empty lock set. */
       @Override
       public java.util.List<String> lockSet(int i) {
         return java.util.List.of();
       }
 
+      /** Never called, as there are no threads; no step. */
       @Override
       public Attempt attempt(int i, java.util.SortedMap<String, Object> view) {
         return null;

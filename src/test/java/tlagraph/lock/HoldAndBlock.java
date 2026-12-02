@@ -29,21 +29,32 @@ import org.mpi_sws.jmc.runtime.JmcRuntimeUtils;
 public final class HoldAndBlock {
   private HoldAndBlock() {}
 
+  /**
+   * A shared integer cell whose accesses are reported to JMC by hand, in the form JMC's bytecode instrumentation
+   * would give them, so that the program runs without being instrumented.
+   */
   private static final class Cell {
+    /** The value of the cell. */
     int v;
 
+    /** Reads the value and reports the read to JMC as a read event of the field {@code v} of this cell. */
     int get() {
       int o = v;
       JmcRuntimeUtils.readEvent("tlagraph/lock/HoldAndBlock$Cell", "v", "I", this);
       return o;
     }
 
+    /** Writes {@code x} and reports the write to JMC as a write event of the field {@code v} of this cell. */
     void set(int x) {
       v = x;
       JmcRuntimeUtils.writeEvent(x, "tlagraph/lock/HoldAndBlock$Cell", "v", "I", this);
     }
   }
 
+  /**
+   * The program checked: initialises the cell to 0, starts the two threads described in the class comment, each
+   * looping for ever on "lock; read; assume the value is 0; write its number; unlock", and joins them.
+   */
   private static void program() {
     Cell x = new Cell();
     x.set(0);
@@ -73,6 +84,13 @@ public final class HoldAndBlock {
     }
   }
 
+  /**
+   * Checks {@link #program} with JMC's TruSt strategy for at most 1000 executions and prints the numbers of
+   * executions and of blocked executions; with the JMC version described in the class comment it does not return.
+   *
+   * @param args ignored
+   * @throws Exception if the model checker fails
+   */
   public static void main(String[] args) throws Exception {
     JmcCheckerConfiguration config = new JmcCheckerConfiguration.Builder()
         .numIterations(1000).strategyType("trust").reportPath("target/jmc-report").build();

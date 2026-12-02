@@ -23,11 +23,22 @@ import org.junit.Test;
  */
 public class LockEngineTest {
 
+  /**
+   * Runs the command line of the lock engine in a JVM started without extra options.
+   *
+   * @param args the arguments of {@code tlagraph.lock.LockMain}; {@code --report} is added
+   * @return the {@code key=value} lines printed after {@code tlagraph-lock:}, plus {@code exit} (the exit status)
+   *     and {@code output} (everything printed)
+   * @throws Exception if the process cannot be started or is interrupted
+   */
   static Map<String, String> run(String... args) throws Exception {
     return runJvm(new String[0], args);
   }
 
-  /** Runs the command line of the lock engine in a JVM started with the given options. */
+  /**
+   * Runs the command line of the lock engine in a JVM started with the given options, with the class path of the
+   * tests, and collects what it prints as described for {@link #run}.
+   */
   static Map<String, String> runJvm(String[] jvmOptions, String... args) throws Exception {
     List<String> cmd = new ArrayList<>();
     cmd.add(new File(System.getProperty("java.home"), "bin/java").getPath());
@@ -65,6 +76,18 @@ public class LockEngineTest {
     return out;
   }
 
+  /**
+   * Runs the lock engine with JMC on a model of the suite and checks the result: exit status 0, no JMC error,
+   * every projection a consistent graph ({@code sound}), every complete graph a projection ({@code complete}), the
+   * given numbers of executions and of distinct projections, every execution recorded, no graph of the program run
+   * twice, and the executions exactly the graphs of the program, whose number, enumerated apart from JMC, must also
+   * equal {@code executions}.
+   *
+   * @param model the name of the model in {@link tlagraph.rules.Suite}
+   * @param global true for one lock for all cells, false for one lock per cell
+   * @param executions the expected number of executions: the number of graphs of the program of sections
+   * @param projections the expected number of distinct projections of the executions to successful sections
+   */
   private static void check(String model, boolean global, int executions, int projections) throws Exception {
     Map<String, String> r = global ? run("--suite", model, "--global") : run("--suite", model);
     String what = model + (global ? " (global lock)" : "");
@@ -93,6 +116,12 @@ public class LockEngineTest {
     check("S6", false, 6, 1);
   }
 
+  /**
+   * Model {@code fork}: A uses both cells, B and C one each. Both projections are the two complete graphs; one
+   * lock per cell gives 12 executions and one global lock, which also orders B and C, gives 30. The numbers of
+   * executions are those of the program of sections, which {@link #check} also compares with the enumeration
+   * made apart from JMC.
+   */
   @Test
   public void fork() throws Exception {
     check("fork", false, 12, 2);
@@ -125,11 +154,23 @@ public class LockEngineTest {
     assertEquals("true", r.get("allProgramGraphs"));
   }
 
+  /**
+   * Model {@code S13}, mutual exclusion with a lock variable (two processes, each entering and leaving once): 392
+   * executions of the program of sections, equal to the enumeration made apart from JMC, projected to 8 distinct
+   * consistent graphs that include both complete graphs.
+   */
   @Test
   public void mutualExclusion() throws Exception {
     check("S13", false, 392, 8);
   }
 
+  /**
+   * Runs the lock engine on a specification of the test resources with bound 8.
+   *
+   * @param name the name of the specification, without {@code .tla}, in {@code src/test/resources/specs}
+   * @param options further arguments of the command line
+   * @return what {@link #run} returns
+   */
   private static Map<String, String> spec(String name, String... options) throws Exception {
     File spec = new File(LockEngineTest.class.getResource("/specs/" + name + ".tla").getPath());
     String[] args = new String[options.length + 3];
@@ -140,6 +181,15 @@ public class LockEngineTest {
     return run(args);
   }
 
+  /**
+   * Checks the result of the lock engine on a specification: exit status 0, the given numbers of threads, of
+   * cells summed over the lock sets of all threads, of executions and of distinct projections, and every
+   * comparison true: projections consistent, complete graphs covered, no program graph twice, and exactly the
+   * graphs of the program run.
+   *
+   * @param r the result of {@link #spec}
+   * @param what the name used in failure messages
+   */
   private static void checkSpec(Map<String, String> r, String what, int threads, int lockSetCells, int executions,
       int projections) {
     assertEquals(what + "\n" + r.get("output"), "0", r.get("exit"));

@@ -20,23 +20,35 @@ public class SuiteTest {
 
   /** The graphs of the runs of one exploration. */
   private static final class Collect implements AppendExplorer.Visitor<IntState> {
+    /** The system explored; it gives the valuation of the cells of an initial state. */
     final tlagraph.rules.RuleSystem sys;
 
+    /**
+     * Creates an empty collector.
+     *
+     * @param sys the system whose runs are collected
+     */
     Collect(tlagraph.rules.RuleSystem sys) {
       this.sys = sys;
     }
 
+    /** The distinct graphs of all runs visited, the empty run included: the consistent graphs. */
     final Set<RunGraph> nodes = new HashSet<>();
+    /** The distinct graphs of the maximal runs visited: the complete graphs. */
     final Set<RunGraph> complete = new HashSet<>();
+    /** The number of calls of {@link #onNode}; a graph visited twice counts twice here, once in {@link #nodes}. */
     long nodeCalls;
+    /** The number of calls of {@link #onComplete}, counted like {@link #nodeCalls}. */
     long completeCalls;
 
+    /** Counts the call and adds the graph of the run to {@link #nodes}. */
     @Override
     public void onNode(IntState s0, List<Step<IntState>> run, IntState state) {
       nodeCalls++;
       nodes.add(RunGraph.of(sys.cells(s0), run));
     }
 
+    /** Counts the call and adds the graph of the maximal run to {@link #complete}. */
     @Override
     public void onComplete(IntState s0, List<Step<IntState>> run, IntState state) {
       completeCalls++;
@@ -44,6 +56,13 @@ public class SuiteTest {
     }
   }
 
+  /**
+   * Explores every model of the suite up to its bound and checks the counters of the exploration: the numbers of
+   * complete and of consistent graphs equal the expected numbers recorded with the model in {@link Suite}, the
+   * longest run has exactly the length of the bound, no graph is visited twice (the counters equal the numbers of
+   * distinct graphs collected), and every append tried is either accepted or rejected (the accepted appends are the
+   * consistent graphs less the empty run).
+   */
   @Test
   public void countsOfTheSuite() {
     for (Suite.Model m : Suite.models()) {
@@ -58,6 +77,11 @@ public class SuiteTest {
     }
   }
 
+  /**
+   * Checks that the bound recorded with each model of the suite is tight: exploring with a bound one smaller throws
+   * {@link AppendExplorer.BoundExceeded} instead of silently cutting the runs short. Models with bound 0 are
+   * skipped.
+   */
   @Test
   public void aSmallerBoundIsRejected() {
     for (Suite.Model m : Suite.models()) {
@@ -73,6 +97,10 @@ public class SuiteTest {
     }
   }
 
+  /**
+   * Checks, for every model of the suite except {@code TP3}, that the exploration visits exactly the same sets of
+   * complete and of consistent graphs as the reference enumeration, which enumerates every run and takes its graph.
+   */
   @Test
   public void sameGraphsAsTheReference() {
     for (Suite.Model m : Suite.models()) {
@@ -87,7 +115,11 @@ public class SuiteTest {
     }
   }
 
-  /** Two-phase commit with three resource managers against the reference enumeration (some seconds). */
+  /**
+   * Two-phase commit with three resource managers ({@code TP3}) against the reference enumeration (some seconds):
+   * the same sets of graphs, with 65 complete and 415 consistent graphs, the numbers recorded for the model in
+   * {@link Suite}.
+   */
   @Test
   public void referenceOfTwoPhaseThree() {
     for (Suite.Model m : Suite.models()) {
@@ -129,6 +161,10 @@ public class SuiteTest {
     assertEquals(RunGraph.of(init, java.util.List.of(reader, other)), RunGraph.of(init, java.util.List.of(other, reader)));
   }
 
+  /**
+   * Runs the footprint check on every model of the suite (at most 100000 reachable states each): every step must
+   * depend only on the cells it is recorded to read, and no violation may be reported.
+   */
   @Test
   public void footprintsOfTheSuite() {
     for (Suite.Model m : Suite.models()) {
@@ -137,6 +173,11 @@ public class SuiteTest {
     }
   }
 
+  /**
+   * The reference enumeration on two-phase commit with two resource managers (model {@code S14}): 56 reachable
+   * states, the number TLC finds for the same specification; 276 runs of which 112 are maximal; and 17 complete
+   * and 69 consistent graphs, the numbers recorded for the model in {@link Suite}.
+   */
   @Test
   public void referenceOfTwoPhase() {
     Suite.Model s14 = null;

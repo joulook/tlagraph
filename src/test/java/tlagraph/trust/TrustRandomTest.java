@@ -29,8 +29,11 @@ import tlagraph.tester.TreeSystem;
  * systems are small enough and the run takes about half an hour); {@code -Dtrust.seed=S} the first seed.
  */
 public class TrustRandomTest {
+  /** The bound on the length of runs: a random system with a longer run is skipped. */
   private static final int BOUND = 6;
+  /** The greatest number of runs of a random system that is checked; larger systems are skipped. */
   private static final int MAX_RUNS = 300;
+  /** The greatest number of graphs of the program the exploration may report before a comparison is capped. */
   private static final long MAX_GRAPHS = 20_000;
 
   /** Returned by {@link #check} when a limit was reached and nothing was compared. */
@@ -85,6 +88,14 @@ public class TrustRandomTest {
     return null;
   }
 
+  /**
+   * Generates the random systems of one kind, with consecutive seeds, skips those with more than one initial state
+   * or too many or too long runs, and runs {@link #check} on each remaining one in the three forms with per-cell
+   * locks and with one global lock. A failure of the release or hold form fails the test; failures of the await
+   * form are only counted and printed. Fails also if fewer than a tenth of the systems were small enough.
+   *
+   * @param trees true for systems whose tokens are decision trees, false for systems given by tables
+   */
   private static void run(boolean trees) {
     int n = Integer.getInteger("trust.systems", 60);
     long seed0 = Long.getLong("trust.seed", 20261202L);
@@ -135,11 +146,13 @@ public class TrustRandomTest {
     }
   }
 
+  /** The checks of {@link #run} on random token systems given by tables. */
   @Test
   public void randomTableSystems() {
     run(false);
   }
 
+  /** The checks of {@link #run} on random token systems whose tokens are decision trees. */
   @Test
   public void randomTreeSystems() {
     run(true);

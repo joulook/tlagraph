@@ -24,23 +24,38 @@ import org.junit.Test;
  */
 public class BruteForceTrustTest {
 
-  /** A program given by fixed operation lists per thread, with data-dependent choices by a function. */
+  /**
+   * The code of the threads of a program as one function: the next operation of a thread, which may depend on
+   * the values the thread has read.
+   */
   interface Fn {
+    /** The next operation of thread {@code t}, as {@link Program#next} defines it; null when the thread ends. */
     Op next(int t, int done, List<Object> reads);
   }
 
+  /**
+   * Builds a program from its initial values, its number of threads and the function that gives the operations.
+   *
+   * @param init the initial value of every data location
+   * @param threads the number of threads
+   * @param fn the next operation of each thread
+   * @return the program
+   */
   static Program program(SortedMap<String, Object> init, int threads, Fn fn) {
     return new Program() {
+      /** Returns the initial values given to {@link BruteForceTrustTest#program}. */
       @Override
       public SortedMap<String, Object> initial() {
         return init;
       }
 
+      /** Returns the number of threads given to {@link BruteForceTrustTest#program}. */
       @Override
       public int threads() {
         return threads;
       }
 
+      /** Delegates to the function given to {@link BruteForceTrustTest#program}. */
       @Override
       public Op next(int t, int done, List<Object> reads) {
         return fn.next(t, done, reads);
@@ -58,11 +73,23 @@ public class BruteForceTrustTest {
 
   /** An event of the enumeration: kind, location, value written, source of a read ("t.i" or "init"). */
   private static final class BEv {
+    /**
+     * The kind: {@code R} a read, {@code W} a write, {@code LR} and {@code LW} the read and the write of a lock
+     * acquisition, {@code U} the write of a release, {@code BLOCK} the end of a thread that stopped; the
+     * canonical form of a graph of the exploration may also contain {@code PARK}.
+     */
     final String kind;
+    /** The location accessed, or null for {@code BLOCK}. */
     final String loc;
+    /** The value written, or null for an event that does not write. */
     final Object value;
+    /**
+     * The write a read reads from, as {@code t.i} (event {@code i} of thread {@code t}) or {@code init} for the
+     * initial value; null for an event that does not read.
+     */
     final String rf;
 
+    /** Creates an event with the given kind, location, value written and source of the read. */
     BEv(String kind, String loc, Object value, String rf) {
       this.kind = kind;
       this.loc = loc;
@@ -70,14 +97,33 @@ public class BruteForceTrustTest {
       this.rf = rf;
     }
 
+    /**
+     * Returns the event as {@code kind(loc=value<-rf)}, with the parts that are null left out; this text is part of
+     * the canonical form of a graph, so equal events print equally.
+     */
     @Override
     public String toString() {
       return kind + "(" + loc + (value != null ? "=" + value : "") + (rf != null ? "<-" + rf : "") + ")";
     }
   }
 
+  /**
+   * Whether the enumeration models waiting locks: a thread whose acquisition would read "held" does not run, and
+   * when no thread can run every thread that waits ends with an acquisition that reads the newest write of the
+   * lock. When false, an acquisition that reads "held" stops the thread at once. Set only for the duration of
+   * {@link #randomProgramsWithWaitingLocks}.
+   */
   static boolean wait;
 
+  /**
+   * Enumerates all interleavings of the operations of a program under sequential consistency and returns the
+   * canonical forms (see {@link #key(List, Map)}) of the graphs of the interleavings that cannot be continued.
+   *
+   * @param p the program
+   * @param maxStates the greatest number of distinct partial graphs to visit
+   * @return the set of canonical forms of the complete graphs
+   * @throws IllegalStateException if more than {@code maxStates} partial graphs are visited
+   */
   static Set<String> bruteForce(Program p, int maxStates) {
     Set<String> graphs = new HashSet<>();
     List<List<BEv>> threads = new ArrayList<>();
@@ -88,10 +134,27 @@ public class BruteForceTrustTest {
     return graphs;
   }
 
+  /**
+   * The canonical form of a graph: the events of every thread in program order, each read with its source, and
+   * for every location the order of its writes (coherence order), with the locations sorted.
+   */
   private static String key(List<List<BEv>> threads, Map<String, List<String>> co) {
     return threads + " co=" + new TreeMap<>(co);
   }
 
+  /**
+   * Visits one partial graph of the enumeration: continues it with the next operation of every thread that can
+   * run, each read reading the newest write of its location, and records its canonical form in {@code graphs}
+   * when no thread can run. Partial graphs already in {@code seen} are not visited again.
+   *
+   * @param threads the events of every thread so far
+   * @param co the order of the writes of every location so far
+   * @param last the newest write of every location written so far, as {@code t.i}
+   * @param graphs receives the canonical forms of the complete graphs
+   * @param seen the canonical forms of the partial graphs visited
+   * @param maxStates the greatest size of {@code seen}
+   * @throws IllegalStateException if {@code seen} grows beyond {@code maxStates}
+   */
   private static void brute(Program p, List<List<BEv>> threads, TreeMap<String, List<String>> co,
       Map<String, String> last, Set<String> graphs, Set<String> seen, int maxStates) {
     String k = key(threads, co);
@@ -191,6 +254,10 @@ public class BruteForceTrustTest {
     }
   }
 
+  /**
+   * Appends a write event of thread {@code t} to its events {@code mine}, appends it to the coherence order of
+   * its location and makes it the newest write there.
+   */
   private static void write(int t, List<BEv> mine, TreeMap<String, List<String>> co, Map<String, String> last,
       String kind, String loc, Object value) {
     String id = t + "." + mine.size();
@@ -199,6 +266,10 @@ public class BruteForceTrustTest {
     last.put(loc, id);
   }
 
+  /**
+   * The value a read with source {@code rf} returns: the value of the write {@code t.i}, or for {@code init} the
+   * initial value of the location, which is {@link Graph#FREE} for a lock.
+   */
   private static Object valueOf(Program p, List<List<BEv>> threads, String rf, String loc) {
     if (rf.equals("init")) {
       Object v = p.initial().get(loc);
@@ -208,6 +279,7 @@ public class BruteForceTrustTest {
     return threads.get(Integer.parseInt(ti[0])).get(Integer.parseInt(ti[1])).value;
   }
 
+  /** A copy of the events of all threads, with new lists and the same (immutable) events. */
   private static List<List<BEv>> copy(List<List<BEv>> threads) {
     List<List<BEv>> out = new ArrayList<>();
     for (List<BEv> th : threads) {
@@ -216,6 +288,7 @@ public class BruteForceTrustTest {
     return out;
   }
 
+  /** A copy of the coherence orders, with new lists. */
   private static TreeMap<String, List<String>> copyCo(TreeMap<String, List<String>> co) {
     TreeMap<String, List<String>> out = new TreeMap<>();
     for (Map.Entry<String, List<String>> e : co.entrySet()) {
@@ -276,6 +349,9 @@ public class BruteForceTrustTest {
     return null;
   }
 
+  /**
+   * Builds a map of initial values from alternating names and values, for example {@code init("x", 0, "y", 0)}.
+   */
   static SortedMap<String, Object> init(Object... kv) {
     TreeMap<String, Object> m = new TreeMap<>();
     for (int i = 0; i < kv.length; i += 2) {
@@ -286,14 +362,17 @@ public class BruteForceTrustTest {
 
   // ------------------------------------------------------------------------------------------ litmus tests
 
+  /** A read of location {@code l}. */
   static Op r(String l) {
     return Op.read(l);
   }
 
+  /** A write of {@code v} to location {@code l}. */
   static Op w(String l, int v) {
     return Op.write(l, v);
   }
 
+  /** The operation lists of the threads of a straight-line program, one argument per thread. */
   @SafeVarargs
   static List<List<Op>> th(List<Op>... ts) {
     List<List<Op>> out = new ArrayList<>();
@@ -460,8 +539,17 @@ public class BruteForceTrustTest {
     return p;
   }
 
+  /**
+   * The code of every program made by {@link #randomProgram}, by identity, for {@link #describe}: per thread a
+   * list of operations {@code {kind, location or lock, constant}}.
+   */
   private static final Map<Program, List<List<int[]>>> descriptions = new java.util.IdentityHashMap<>();
 
+  /**
+   * A readable form of a program made by {@link #randomProgram}, for failure messages: per thread the operations
+   * {@code R}, {@code W}, {@code LOCK}, {@code UNLOCK} and {@code Wdep} (a write of the last value read plus a
+   * constant, modulo 3) with their locations and constants.
+   */
   static String describe(Program p) {
     List<List<int[]>> code = descriptions.get(p);
     StringBuilder sb = new StringBuilder();
@@ -515,6 +603,10 @@ public class BruteForceTrustTest {
     }
   }
 
+  /**
+   * A check of the enumeration itself on two writers of {@code x} and one reader: 6 graphs, derived by hand from
+   * the two orders of the writes times the three writes the read can read from (the initial value, 1 or 2).
+   */
   @Test
   public void oneProgramSanity() {
     // Two writers and a reader: the reader reads init, 1 or 2; the two writes in two orders.

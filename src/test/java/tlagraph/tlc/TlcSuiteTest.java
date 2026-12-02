@@ -60,6 +60,18 @@ public class TlcSuiteTest {
     return out;
   }
 
+  /**
+   * Runs a specification with the reference enumeration and the footprint check and compares the result with the
+   * expected numbers. Also required: exit status 0, the longest run exactly as long as the bound, agreement with
+   * the reference enumeration and no footprint violation.
+   *
+   * @param name the name of the specification in the test resources
+   * @param bound the bound on the length of runs, which must be reached
+   * @param sem the expected number of complete graphs
+   * @param valid the expected number of consistent graphs
+   * @param states the expected number of states, as TLC finds
+   * @param maximalRuns the expected number of maximal runs (interleavings) of the reference enumeration
+   */
   private static void check(String name, int bound, long sem, long valid, long states, long maximalRuns)
       throws Exception {
     Map<String, String> r = run(name, "--bound", String.valueOf(bound), "--reference", "--footprints", "10000");
@@ -73,41 +85,76 @@ public class TlcSuiteTest {
     assertEquals(name + ": footprints\n" + r.get("output"), "0", r.get("footprint.violations"));
   }
 
+  /**
+   * {@code S1.tla}, two actions that disable each other: 3 states, 2 maximal runs (P or Q), 2 complete and 3
+   * consistent graphs, the numbers of the model {@code S1} of {@link tlagraph.rules.Suite}.
+   */
   @Test
   public void s1() throws Exception {
     check("S1", 1, 2, 3, 3, 2);
   }
 
+  /**
+   * {@code S4.tla}, two writes of different values to one variable: 5 states, 2 maximal runs, and 2 complete and 5
+   * consistent graphs (the two orders differ), the numbers of the model {@code S4} of the suite.
+   */
   @Test
   public void s4() throws Exception {
     check("S4", 2, 2, 5, 5, 2);
   }
 
+  /**
+   * {@code S5.tla}, an increment of {@code x} and a copy of {@code x}: 5 states, 2 maximal runs, and 2 complete
+   * and 5 consistent graphs (the copy reads what the increment writes), the numbers of the model {@code S5} of the
+   * suite.
+   */
   @Test
   public void s5() throws Exception {
     check("S5", 2, 2, 5, 5, 2);
   }
 
+  /**
+   * {@code S6.tla}, two actions that only read a common variable: 4 states, 2 maximal runs, and 1 complete and 4
+   * consistent graphs (the actions are independent), the numbers of the model {@code S6} of the suite.
+   */
   @Test
   public void s6() throws Exception {
     check("S6", 2, 1, 4, 4, 2);
   }
 
+  /**
+   * {@code S9.tla}, an action enabled by the other: 3 states, 1 maximal run (Q then P), and 1 complete and 3
+   * consistent graphs, the numbers of the model {@code S9} of the suite.
+   */
   @Test
   public void s9() throws Exception {
     check("S9", 2, 1, 3, 3, 1);
   }
 
+  /**
+   * {@code S13.tla}, mutual exclusion with a lock variable: 8 states, 2 maximal runs (either process first), and
+   * 2 complete and 9 consistent graphs, the numbers of the model {@code S13} of the suite (the two complete
+   * graphs end in the same state, hence 9 graphs for 8 states).
+   */
   @Test
   public void s13() throws Exception {
     check("S13", 4, 2, 9, 8, 2);
   }
 
+  /**
+   * {@code Fork.tla}, one action on two variables against two independent actions on one each: 5 states, 3
+   * maximal runs (A; B then C; C then B), and 2 complete and 5 consistent graphs, the numbers of the model
+   * {@code fork} of the suite.
+   */
   @Test
   public void fork() throws Exception {
     check("Fork", 2, 2, 5, 5, 3);
   }
 
+  /**
+   * {@code S8w3.tla}, three independent writers: 8 states, 3! = 6 maximal runs, and 1 complete and 8 consistent
+   * graphs, the numbers of the model {@code S8w(3)} of the suite.
+   */
   @Test
   public void s8w3() throws Exception {
     check("S8w3", 3, 1, 8, 8, 6);
@@ -177,6 +224,12 @@ public class TlcSuiteTest {
     assertEquals("4", r.get("completeGraphs"));
   }
 
+  /**
+   * {@code TwoInit.tla}, two initial states, from one of which P is never enabled. Derived by hand: 4 states from
+   * {@code x = 0} and 2 from {@code x = 5}, 6 in all; the consistent graphs are the empty graph, P, Q and P with Q
+   * from the first, the empty graph and Q from the second, 6 in all, of which 2 are complete; the maximal runs
+   * are P;Q, Q;P and Q, 3 in all.
+   */
   @Test
   public void twoInitialStates() throws Exception {
     Map<String, String> r = sound("TwoInit", 2, "0");
@@ -195,6 +248,10 @@ public class TlcSuiteTest {
     assertEquals("Ok at [x = 1, y = 0] after 000:P {x=1}", r.get("violation.0"));
   }
 
+  /**
+   * {@code Dead.tla}, one action that fires once with deadlock checking on: the run ends in a state without
+   * successors, reported as one deadlock with TLC's exit status 11.
+   */
   @Test
   public void deadlock() throws Exception {
     Map<String, String> r = sound("Dead", 1, "11");
@@ -624,6 +681,7 @@ public class TlcSuiteTest {
     }
   }
 
+  /** A negative bound, a missing bound value and an unknown option are rejected with exit status 64. */
   @Test
   public void badArguments() throws Exception {
     assertEquals("64", run("Inv", "--bound", "-1").get("exit"));
@@ -631,6 +689,14 @@ public class TlcSuiteTest {
     assertEquals("64", run("Inv", "--nonsense").get("exit"));
   }
 
+  /**
+   * Specifications that use something unsupported are refused before any exploration, with exit status 3 and the
+   * message given in {@code error}: a state constraint, a temporal property, operators whose value is not a
+   * function of the variables ({@code TLCGet}, {@code ToString}, {@code RandomElement} reached through a named
+   * instance, a configuration override, a {@code LAMBDA}, or a user module named like a standard module, and an
+   * operator overridden by a Java class). A false assumption gives exit status 10 and an initial state that does
+   * not give a value to every variable exit status 1.
+   */
   @Test
   public void refusals() throws Exception {
     String[][] cases = {
@@ -653,6 +719,10 @@ public class TlcSuiteTest {
     }
   }
 
+  /**
+   * {@code S13.tla} has runs of length 4: with bound 3 the exploration stops with exit status 2 (a run longer
+   * than the bound and nothing found before it).
+   */
   @Test
   public void aSmallerBoundIsRefused() throws Exception {
     Map<String, String> r = run("S13", "--bound", "3");

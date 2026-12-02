@@ -7,6 +7,7 @@ import tlc2.value.impl.Value;
  * method of their name. This one is not a function of its argument. The scan must refuse the specification.
  */
 public final class RefJavaOverride {
+  /** The number of calls of {@link #Flip} so far; its parity decides the result, so equal arguments differ. */
   private static int calls;
 
   private RefJavaOverride() {}
