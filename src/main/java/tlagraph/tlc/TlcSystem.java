@@ -121,8 +121,8 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
   /** False if the configuration says {@code CHECK_DEADLOCK FALSE}. */
   private final boolean checkDeadlock;
   /**
-   * The variables, by location, looked up as reads during the last evaluation of an action instance (see
-   * {@link #lastReads()}).
+   * The variables, by location, looked up as reads during the last evaluation of an action instance, over all
+   * its choices of witnesses (see {@link #lastReads()}).
    */
   private BitSet lastReads = new BitSet();
   /**
@@ -233,8 +233,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     }
     Set<String> refused = SpecScan.refusedOperators(
         tool.getSpecProcessor().getSpecObj().getExternalModuleTable().getModuleNodes(),
-        tool.getSpecProcessor().getRootModule(), tool.getModelConfig().getOverrides(),
-        tool.getModelConfig().getModOverrides(), tool.getId());
+        tool.getModelConfig().getOverrides(), tool.getModelConfig().getModOverrides(), tool.getId());
     if (!refused.isEmpty()) {
       throw new Unsupported("operators that are not functions of the variables: " + refused);
     }
@@ -690,7 +689,8 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
 
   /**
    * The variables looked up during the last evaluation of an action instance, whatever it produced (also
-   * nothing, or only a successor that changes nothing).
+   * nothing, or only a successor that changes nothing). With witnesses the instance is evaluated once for every
+   * choice of witnesses, and the variables of all these evaluations are given.
    */
   public SortedSet<String> lastReads() {
     java.util.TreeSet<String> out = new java.util.TreeSet<>();
@@ -772,6 +772,7 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
     // variables, or with variables as cells, there is one evaluation.
     java.util.ArrayDeque<List<Recorder.Witness>> todo = new java.util.ArrayDeque<>();
     todo.add(java.util.Collections.emptyList());
+    BitSet looked = new BitSet();
     while (!todo.isEmpty()) {
       rec.follow = todo.poll();
       rec.begin(s.rec);
@@ -788,7 +789,8 @@ public final class TlcSystem implements TokenSystem<TlcSystem.State> {
           todo.add(more);
         }
       } finally {
-        lastReads = (BitSet) rec.reads.clone();
+        looked.or(rec.reads);
+        lastReads = looked;
         rec.end();
         rec.follow = java.util.Collections.emptyList();
       }

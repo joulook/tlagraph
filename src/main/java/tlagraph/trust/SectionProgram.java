@@ -42,8 +42,8 @@ public final class SectionProgram implements Program {
    * the order of sections with disjoint lock sets. Every result is one (that is checked at the end of each
    * execution); but no proof covers this form. Measured: on the suite it reports exactly these graphs (on the
    * two-phase commit models some of them more than once); on random systems about one in five reports some
-   * graph more than once, and two systems are known on which a graph is missing (the decision-tree systems of
-   * seeds 20263085 and 20263087 of the tests' generator).
+   * graph more than once, and systems are known on which a graph is missing (two of the random systems of the
+   * tests whose tokens are decision trees).
    */
   public SectionProgram awaiting() {
     this.await = true;

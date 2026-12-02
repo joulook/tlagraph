@@ -294,7 +294,7 @@ public final class Graph {
     int n = 0;
     for (ArrayList<Ev> th : threads) {
       for (Ev e : th) {
-        if (e.kind != Ev.PARK && e.kind != Ev.AWAIT && e.kind != Ev.WOKEN && e.kind != Ev.BEGIN) {
+        if (e.kind != Ev.PARK && e.kind != Ev.AWAIT && e.kind != Ev.BEGIN) {
           n++;
         }
       }
@@ -371,20 +371,6 @@ public final class Graph {
   public boolean someThreadStopped() {
     for (int t = 0; t < threads.size(); t++) {
       if (stopped(t)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /**
-   * True if some thread waits (experimental "await" form) while it is inside a section, holding a lock: its
-   * waiting mark comes after a lock write and not after the end of a section.
-   */
-  public boolean someThreadWaitsInsideASection() {
-    for (ArrayList<Ev> th : threads) {
-      int n = th.size();
-      if (n >= 2 && th.get(n - 1).kind == Ev.AWAIT && th.get(n - 2).kind == Ev.LOCK_WRITE) { // (kept for tools)
         return true;
       }
     }

@@ -85,13 +85,12 @@ final class SpecScan {
    * The refused operators the specification mentions, as {@code Module!Name}, sorted.
    *
    * @param modules the modules of the specification
-   * @param root its root module
    * @param overrides the substitutions of the configuration ({@code lhs <- rhs}), with those of its modules
    * @param modOverrides the substitutions of the configuration for definitions of particular modules
    *     ({@code lhs <- [Module] rhs}), by module
    * @param toolId the number of TLC's tool, under which TLC stores how it evaluates a definition
    */
-  static Set<String> refusedOperators(ModuleNode[] modules, ModuleNode root, Hashtable<String, String> overrides,
+  static Set<String> refusedOperators(ModuleNode[] modules, Hashtable<String, String> overrides,
       Hashtable<?, ?> modOverrides, int toolId) {
     SpecScan scan = new SpecScan(toolId);
     for (ModuleNode m : modules) {
@@ -123,17 +122,12 @@ final class SpecScan {
       }
     }
     for (String rhs : substituted) {
-      boolean resolved = false;
+      // A substituted name that is no definition of any module is a model value or a number: nothing to judge.
       for (ModuleNode m : modules) {
         OpDefNode d = m.getOpDef(rhs);
         if (d != null) {
-          resolved = true;
           scan.check(d);
         }
-      }
-      if (!resolved && root.getOpDef(rhs) == null) {
-        // A substituted name that is no definition of any module: a model value or a number. Nothing to judge.
-        continue;
       }
     }
     return scan.found;

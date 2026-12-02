@@ -306,11 +306,18 @@ public final class RecState extends TLCState {
     }
   }
 
-  /** TLC's fingerprint of the values of all variables, in location order. Every variable must have a value. */
+  /**
+   * TLC's fingerprint of the values of all variables, in location order.
+   *
+   * @throws IllegalStateException if a variable has no value
+   */
   @Override
   public long fingerPrint() {
     long fp = FP64.New();
     for (IValue v : values) {
+      if (v == null) {
+        throw new IllegalStateException("a state with a variable that has no value has no fingerprint");
+      }
       fp = v.fingerPrint(fp);
     }
     return fp;

@@ -27,8 +27,6 @@ final class Ev {
    * locations in {@link #value} (a set of names) is written.
    */
   static final byte AWAIT = 8;
-  /** What is left of an {@link #AWAIT} once the thread was woken: it keeps the time the waiting started. */
-  static final byte WOKEN = 9;
 
   /** The source of a read that reads the initial value. */
   static final int INIT = -1;
@@ -48,7 +46,7 @@ final class Ev {
   final byte kind;
   /**
    * The location accessed: a data location, or the location of a lock for lock entries and {@link #PARK}; null for
-   * {@link #BLOCK}, {@link #BEGIN}, {@link #AWAIT} and {@link #WOKEN}.
+   * {@link #BLOCK}, {@link #BEGIN} and {@link #AWAIT}.
    */
   final String loc;
   /**
@@ -145,9 +143,10 @@ final class Ev {
    */
   @Override
   public String toString() {
-    String[] names = {"R", "W", "LR", "LW", "U", "BLOCK", "PARK", "BEGIN", "AWAIT", "WOKEN"};
+    String[] names = {"R", "W", "LR", "LW", "U", "BLOCK", "PARK", "BEGIN", "AWAIT"};
     return "t" + thread + "." + index + ":" + names[kind] + (loc == null ? "" : "(" + loc + ")")
-        + (isWrite() ? "=" + value : "") + (isRead() ? "<-" + (rf == INIT ? "init" : threadOf(rf) + "." + indexOf(rf)) : "")
+        + (isWrite() ? "=" + value : "")
+        + (isRead() ? "<-" + (rf == INIT ? "init" : threadOf(rf) + "." + indexOf(rf)) : "")
         + "@" + stamp;
   }
 }

@@ -307,11 +307,6 @@ public final class Trust {
         break;
       }
     }
-    // The time the thread first started to wait is kept across wake-ups that led nowhere.
-    Ev before = th.isEmpty() ? null : th.get(th.size() - 1);
-    if (before != null && before.kind == Ev.WOKEN) {
-      th.remove(th.size() - 1);
-    }
     g.append(t, Ev.AWAIT, null, op.value, Ev.NONE);
   }
 
