@@ -95,12 +95,21 @@ public class FamilyPartitionTest {
 
   /**
    * Single-decree Paxos with two acceptors and two ballots, whose records hold model values: 13 classes with
-   * witnesses and 460 without.
+   * witnesses and 62 without.
    */
   @Test
   public void paxos() throws Exception {
     check("Synod", null, "13", true);
-    check("Synod", null, "460", false);
+    check("Synod", null, "62", false);
+  }
+
+  /**
+   * Existentials that produce the successors of an action, with filters on one and on two fields, without a
+   * filter, beside another disjunct and nested: 3600 maximal runs in 240 classes.
+   */
+  @Test
+  public void existentialsThatProduceSuccessors() throws Exception {
+    check("FilterActions", "3600", "240", false);
   }
 
   /**

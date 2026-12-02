@@ -80,9 +80,11 @@ public final class RecordingTool extends Tool {
   }
 
   /**
-   * Evaluates an application in an action as TLC does, outside the treatment of {@code UNCHANGED}, with three additions
-   * while an action is recorded: an existential over a set variable is followed witness by witness (if witnesses are
-   * on); {@code v' = v} is treated as {@code UNCHANGED v}; and an assignment of a form described at
+   * Evaluates an application in an action as TLC does, outside the treatment of {@code UNCHANGED}, with four
+   * additions while an action is recorded: an existential over a set variable is followed witness by witness (if
+   * witnesses are on); with filters on, a guarded universal quantifier over a set variable, and without
+   * witnesses also an existential, whose condition has a filter ({@link FieldFilter}) reads the set through that
+   * filter; {@code v' = v} is treated as {@code UNCHANGED v}; and an assignment of a form described at
    * {@link #armFineWrite} is taken as a finer write for the duration of its evaluation.
    */
   @Override
@@ -99,16 +101,21 @@ public final class RecordingTool extends Tool {
         return followWitness(rec, loc, action, pred, acts, c, s0, s1, nss, cm);
       }
     }
+    int quantifier = BuiltInOPs.getOpCode(pred.getOperator().getName());
     if (rec.filters && rec.shape != null && rec.active && s0 instanceof RecState
         && ((RecState) s0).isCurrentFor(rec)
-        && BuiltInOPs.getOpCode(pred.getOperator().getName()) == OPCODE_bf) {
-      // \A m \in S : G => R as a conjunct of an action, with S a set variable written directly and G a filter.
-      // TLC evaluates the bound first and then takes the body for every element as a further conjunct; for an
-      // element on which G is FALSE that conjunct is TRUE whatever the state. So the set is read through the
-      // filter. The successors are produced inside the call, so the read is recorded when the bound is looked up.
+        && (quantifier == OPCODE_bf || quantifier == OPCODE_be && !rec.witnesses)) {
+      // \A m \in S : G => R and \E m \in S : G /\ R as a conjunct of an action, with S a set variable written
+      // directly and G a filter. TLC evaluates the bound first. For the universal quantifier it then takes the
+      // body for every element as a further conjunct, which is TRUE whatever the state for an element on which
+      // G is FALSE. For the existential it produces the successors of the body for one element after the other,
+      // and an element on which G is FALSE has none and reads nothing. So the set is read through the filter.
+      // The successors are produced inside the call, so the read is recorded when the bound is looked up, before
+      // the first of them. With witnesses on, an existential is followed witness by witness above instead.
       int loc = boundSetVariable(pred, c, rec);
       FieldFilter filter = loc < 0 ? null : FieldFilter.certify(RecState.varName(loc),
-          FieldFilter.Construct.FORALL, (SemanticNode) pred.getArgs()[0], pred.getBdedQuantSymbolLists()[0][0]);
+          quantifier == OPCODE_bf ? FieldFilter.Construct.FORALL : FieldFilter.Construct.EXISTS,
+          (SemanticNode) pred.getArgs()[0], pred.getBdedQuantSymbolLists()[0][0]);
       if (filter != null) {
         int oldSuppress = rec.suppress;
         boolean oldConsumed = rec.consumed;

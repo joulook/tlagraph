@@ -512,6 +512,47 @@ public class TlcSuiteTest {
   }
 
   /**
+   * The same without witnesses: the existentials by which the acceptors take a message produce the successors
+   * of their actions, and read the set of messages through their filters too. 62 complete and 398 consistent
+   * graphs, the numbers of the protocol with one set per type, against 460 and 1612 when only the existentials
+   * evaluated as predicates are read through filters.
+   */
+  @Test
+  public void paxosThroughFiltersWithoutWitnesses() throws Exception {
+    Map<String, String> r = filtered("Synod", 20);
+    assertEquals("81", r.get("states"));
+    assertEquals("62", r.get("completeGraphs"));
+    assertEquals("398", r.get("consistentGraphs"));
+    assertEquals("0", r.get("invariantViolations"));
+    Map<String, String> split = fine("SynodSplit", 20);
+    assertEquals(r.get("completeGraphs"), split.get("completeGraphs"));
+    assertEquals(r.get("consistentGraphs"), split.get("consistentGraphs"));
+  }
+
+  /**
+   * Existentials that produce the successors of an action ({@code FilterActions}): a filter on one field with a
+   * body that removes the element taken, a filter on two fields with a body that adds an element, a comparison
+   * after a test of a variable (no filter), an existential beside another disjunct, and two nested ones. The
+   * 228 states that TLC finds in every mode; 816 complete graphs with finer cells, 240 with filters, and 160
+   * with witnesses, where an existential reads its witness only and filters change nothing.
+   */
+  @Test
+  public void existentialsThatProduceSuccessors() throws Exception {
+    assertEquals("228", run("FilterActions", "--bound", "14").get("states"));
+    Map<String, String> plain = fine("FilterActions", 14);
+    assertEquals("228", plain.get("states"));
+    assertEquals("816", plain.get("completeGraphs"));
+    Map<String, String> r = filtered("FilterActions", 14);
+    assertEquals("228", r.get("states"));
+    assertEquals("240", r.get("completeGraphs"));
+    assertEquals("1404", r.get("consistentGraphs"));
+    Map<String, String> w = filtered("FilterActions", 14, "--witnesses");
+    assertEquals("228", w.get("states"));
+    assertEquals("160", w.get("completeGraphs"));
+    assertEquals(witness("FilterActions", 14).get("completeGraphs"), w.get("completeGraphs"));
+  }
+
+  /**
    * Conditions that are no filter (a comparison with a variable or with an operator parameter, a disjunction)
    * and existentials that are not evaluated on the current state (inside ENABLED, primed) read the whole set:
    * the numbers of graphs are those without filters, and the states are the 338 that TLC finds.

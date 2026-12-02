@@ -87,7 +87,10 @@ public final class Recorder {
    */
   public final java.util.List<java.util.List<Witness>> found = new java.util.ArrayList<>();
 
-  /** True if an existential over a set variable that is evaluated as a predicate reads the set through a filter. */
+  /**
+   * True if existentials, set constructors and guarded universal quantifiers over a set variable read the set
+   * through the filter of their condition, where they have one.
+   */
   public boolean filters;
   /** The filtered reads so far: for a set variable, by location, the filters it was read through. */
   public final java.util.Map<Integer, java.util.Set<FieldFilter>> filtered = new java.util.HashMap<>();
