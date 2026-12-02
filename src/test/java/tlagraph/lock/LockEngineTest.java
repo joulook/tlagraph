@@ -1,0 +1,214 @@
+package tlagraph.lock;
+
+import static org.junit.Assert.assertEquals;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.junit.Test;
+
+/**
+ * The lock engine on models of the suite: the program of locked sections explored by JMC's TruSt, every
+ * execution projected to its successful sections. Checked: every projection is a consistent graph; every
+ * complete graph is a projection; the executions JMC runs are exactly the graphs of the program of locked
+ * sections, each once, where the graphs of the program are enumerated without JMC; and the number of
+ * executions (a property of the encoding).
+ *
+ * <p>JMC keeps a global runtime, so every model runs in a process of its own.
+ */
+public class LockEngineTest {
+
+  static Map<String, String> run(String... args) throws Exception {
+    return runJvm(new String[0], args);
+  }
+
+  /** Runs the command line of the lock engine in a JVM started with the given options. */
+  static Map<String, String> runJvm(String[] jvmOptions, String... args) throws Exception {
+    List<String> cmd = new ArrayList<>();
+    cmd.add(new File(System.getProperty("java.home"), "bin/java").getPath());
+    for (String o : jvmOptions) {
+      cmd.add(o);
+    }
+    cmd.add("-cp");
+    cmd.add(System.getProperty("java.class.path"));
+    cmd.add("tlagraph.lock.LockMain");
+    for (String a : args) {
+      cmd.add(a);
+    }
+    cmd.add("--report");
+    cmd.add(new File("target/jmc-report").getAbsolutePath());
+    Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+    Map<String, String> out = new HashMap<>();
+    StringBuilder all = new StringBuilder();
+    boolean result = false;
+    try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+      String line;
+      while ((line = r.readLine()) != null) {
+        all.append(line).append('\n');
+        if (line.equals("tlagraph-lock:")) {
+          result = true;
+        } else if (result) {
+          int i = line.indexOf('=');
+          if (i > 0) {
+            out.put(line.substring(0, i), line.substring(i + 1));
+          }
+        }
+      }
+    }
+    out.put("exit", String.valueOf(p.waitFor()));
+    out.put("output", all.toString());
+    return out;
+  }
+
+  private static void check(String model, boolean global, int executions, int projections) throws Exception {
+    Map<String, String> r = global ? run("--suite", model, "--global") : run("--suite", model);
+    String what = model + (global ? " (global lock)" : "");
+    assertEquals(what + "\n" + r.get("output"), "0", r.get("exit"));
+    assertEquals(what + ": sound", "true", r.get("sound"));
+    assertEquals(what + ": complete", "true", r.get("complete"));
+    assertEquals(what + ": executions", String.valueOf(executions), r.get("executions"));
+    assertEquals(what + ": projections", String.valueOf(projections), r.get("projections"));
+    assertEquals(what + ": JMC error", "null", r.get("jmcError"));
+    assertEquals(what + ": executions recorded", String.valueOf(executions), r.get("recorded"));
+    assertEquals(what + ": no graph of the program twice", "true", r.get("eachProgramGraphOnce"));
+    assertEquals(what + ": graphs of the program, enumerated apart", String.valueOf(executions),
+        r.get("programGraphsExpected"));
+    assertEquals(what + ": exactly the graphs of the program", "true", r.get("allProgramGraphs"));
+  }
+
+  /** Two tokens that disable each other: P then two failures in either order, or Q then two failures. */
+  @Test
+  public void s1() throws Exception {
+    check("S1", false, 4, 2);
+  }
+
+  /** Two readers of one cell are ordered by its lock: 6 executions for one graph. */
+  @Test
+  public void s6() throws Exception {
+    check("S6", false, 6, 1);
+  }
+
+  @Test
+  public void fork() throws Exception {
+    check("fork", false, 12, 2);
+    check("fork", true, 30, 2);
+  }
+
+  /** Three writers of three cells: with a lock per cell nothing is shared, one execution. */
+  @Test
+  public void independentWriters() throws Exception {
+    check("S8w(3)", false, 1, 1);
+    check("S8w(3)", true, 90, 1);
+  }
+
+  /**
+   * JMC names a location by a hash that involves the identity hash of an object. In a JVM whose identity hashes
+   * are all equal, distinct cells and locks would become one location: three independent writers would be
+   * ordered by one lock (90 executions), and a section taking two locks would wait for itself. The program
+   * numbers its cells and locks itself, so the results are those of the ordinary JVM.
+   */
+  @Test
+  public void equalIdentityHashes() throws Exception {
+    String[] jvm = {"-XX:+UnlockExperimentalVMOptions", "-XX:hashCode=2"};
+    Map<String, String> r = runJvm(jvm, "--suite", "S8w(3)");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("1", r.get("executions"));
+    assertEquals("true", r.get("allProgramGraphs"));
+    r = runJvm(jvm, "--suite", "S6");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("6", r.get("executions"));
+    assertEquals("true", r.get("allProgramGraphs"));
+  }
+
+  @Test
+  public void mutualExclusion() throws Exception {
+    check("S13", false, 392, 8);
+  }
+
+  private static Map<String, String> spec(String name, String... options) throws Exception {
+    File spec = new File(LockEngineTest.class.getResource("/specs/" + name + ".tla").getPath());
+    String[] args = new String[options.length + 3];
+    args[0] = spec.getPath();
+    args[1] = "--bound";
+    args[2] = "8";
+    System.arraycopy(options, 0, args, 3, options.length);
+    return run(args);
+  }
+
+  private static void checkSpec(Map<String, String> r, String what, int threads, int lockSetCells, int executions,
+      int projections) {
+    assertEquals(what + "\n" + r.get("output"), "0", r.get("exit"));
+    assertEquals(what + ": threads", String.valueOf(threads), r.get("threads"));
+    assertEquals(what + ": cells in lock sets", String.valueOf(lockSetCells), r.get("lockSetCells"));
+    assertEquals(what + ": executions", String.valueOf(executions), r.get("executions"));
+    assertEquals(what + ": projections", String.valueOf(projections), r.get("projections"));
+    assertEquals(what, "true", r.get("sound"));
+    assertEquals(what, "true", r.get("complete"));
+    assertEquals(what, "true", r.get("eachProgramGraphOnce"));
+    assertEquals(what, "true", r.get("allProgramGraphs"));
+  }
+
+  /**
+   * TLA+ specifications, with the lock sets taken from the text of the actions and one thread per action
+   * instance: no state of the specification is visited to build the program.
+   */
+  @Test
+  public void specificationsWithLockSetsFromTheText() throws Exception {
+    checkSpec(spec("Fork"), "Fork", 3, 4, 12, 2);
+    checkSpec(spec("S5"), "S5", 2, 5, 6, 2);
+    checkSpec(spec("S6"), "S6", 2, 4, 6, 1);
+    checkSpec(spec("S8w3"), "S8w3", 3, 3, 1, 1);
+    checkSpec(spec("Lazy"), "Lazy", 2, 4, 6, 2);
+  }
+
+  /**
+   * The same specification with one thread per token and the lock sets from the reachable states: the action Q
+   * writes two different maps at different states, so it is two tokens and two threads, and the program has
+   * more graphs.
+   */
+  @Test
+  public void specificationWithLockSetsFromTheStates() throws Exception {
+    checkSpec(spec("S5", "--lock-sets-from-states"), "S5 (tokens)", 3, 8, 29, 3);
+  }
+
+  /** An action instance with a choice inside has two successors at a state: refused. */
+  @Test
+  public void choiceInsideAnActionIsRefused() throws Exception {
+    Map<String, String> r = spec("Foot");
+    assertEquals(r.get("output"), "3", r.get("exit"));
+  }
+
+  /**
+   * The lock engine with cells finer than variables: the cells and the lock sets come from the reachable states,
+   * and a use of a whole set locks the presence of every element some reachable state has. Hold and block on
+   * the engine of this repository. Checked for both specifications: every projection is a consistent graph,
+   * every complete graph is a projection, and no program graph is reported twice. For the first also: the
+   * program graphs are exactly those of the separate enumeration. For two-phase commit that enumeration is
+   * beyond its limit, so that all program graphs are found is not checked there.
+   */
+  @Test
+  public void finerCells() throws Exception {
+    Map<String, String> r = spec("FineInside", "--fine-cells", "--native", "--hold");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("from the reachable states, cells finer than variables", r.get("lockSets"));
+    assertEquals("66", r.get("executions"));
+    assertEquals("66", r.get("programGraphsExpected"));
+    assertEquals("true", r.get("allProgramGraphs"));
+    assertEquals("true", r.get("eachProgramGraphOnce"));
+    assertEquals("true", r.get("sound"));
+    assertEquals("true", r.get("complete"));
+    Map<String, String> tp = spec("Commit2", "--fine-cells", "--native", "--hold");
+    assertEquals(tp.get("output"), "0", tp.get("exit"));
+    assertEquals("true", tp.get("sound"));
+    assertEquals("true", tp.get("complete"));
+    assertEquals("true", tp.get("eachProgramGraphOnce"));
+    assertEquals("12", tp.get("threads"));
+    assertEquals("15780", tp.get("executions"));
+    assertEquals("unknown", tp.get("allProgramGraphs"));
+  }
+}

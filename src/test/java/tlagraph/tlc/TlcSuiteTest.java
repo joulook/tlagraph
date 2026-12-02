@@ -1,0 +1,661 @@
+package tlagraph.tlc;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import org.junit.Test;
+
+/**
+ * Models of the suite written in TLA+ and read through TLC, against the numbers of
+ * {@code Mazurkiewicz/Tla/Suite.lean} (graphs); the expected numbers of states are those TLC finds, and the
+ * expected numbers of maximal runs come from an enumeration of the runs made apart from this code.
+ *
+ * <p>TLC keeps global tables, so every specification is explored in a process of its own, through the command
+ * line {@code tlagraph.Main}.
+ */
+public class TlcSuiteTest {
+
+  /** Runs {@code tlagraph.Main} on a specification of the test resources and returns what it printed. */
+  static Map<String, String> run(String name, String... options) throws Exception {
+    URL u = TlcSuiteTest.class.getResource("/specs/" + name + ".tla");
+    assertNotNull(name, u);
+    File spec = new File(u.getPath());
+    java.util.List<String> cmd = new java.util.ArrayList<>();
+    cmd.add(new File(System.getProperty("java.home"), "bin/java").getPath());
+    cmd.add("-cp");
+    cmd.add(System.getProperty("java.class.path"));
+    cmd.add("tlagraph.Main");
+    cmd.add(spec.getPath());
+    for (String o : options) {
+      cmd.add(o);
+    }
+    Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+    Map<String, String> out = new HashMap<>();
+    StringBuilder all = new StringBuilder();
+    boolean result = false;
+    try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+      String line;
+      while ((line = r.readLine()) != null) {
+        all.append(line).append('\n');
+        if (line.equals("tlagraph:")) {
+          result = true;
+        } else if (result) {
+          int i = line.indexOf('=');
+          if (i > 0) {
+            out.put(line.substring(0, i), line.substring(i + 1));
+          }
+        }
+      }
+    }
+    out.put("exit", String.valueOf(p.waitFor()));
+    out.put("output", all.toString());
+    return out;
+  }
+
+  private static void check(String name, int bound, long sem, long valid, long states, long maximalRuns)
+      throws Exception {
+    Map<String, String> r = run(name, "--bound", String.valueOf(bound), "--reference", "--footprints", "10000");
+    assertEquals(name + ": exit\n" + r.get("output"), "0", r.get("exit"));
+    assertEquals(name + ": graphs of the semantics", String.valueOf(sem), r.get("completeGraphs"));
+    assertEquals(name + ": consistent graphs", String.valueOf(valid), r.get("consistentGraphs"));
+    assertEquals(name + ": states", String.valueOf(states), r.get("states"));
+    assertEquals(name + ": bound", String.valueOf(bound), r.get("maxLength"));
+    assertEquals(name + ": maximal runs", String.valueOf(maximalRuns), r.get("reference.maximalRuns"));
+    assertEquals(name + ": agrees with the reference", "true", r.get("reference.agrees"));
+    assertEquals(name + ": footprints\n" + r.get("output"), "0", r.get("footprint.violations"));
+  }
+
+  @Test
+  public void s1() throws Exception {
+    check("S1", 1, 2, 3, 3, 2);
+  }
+
+  @Test
+  public void s4() throws Exception {
+    check("S4", 2, 2, 5, 5, 2);
+  }
+
+  @Test
+  public void s5() throws Exception {
+    check("S5", 2, 2, 5, 5, 2);
+  }
+
+  @Test
+  public void s6() throws Exception {
+    check("S6", 2, 1, 4, 4, 2);
+  }
+
+  @Test
+  public void s9() throws Exception {
+    check("S9", 2, 1, 3, 3, 1);
+  }
+
+  @Test
+  public void s13() throws Exception {
+    check("S13", 4, 2, 9, 8, 2);
+  }
+
+  @Test
+  public void fork() throws Exception {
+    check("Fork", 2, 2, 5, 5, 3);
+  }
+
+  @Test
+  public void s8w3() throws Exception {
+    check("S8w3", 3, 1, 8, 8, 6);
+  }
+
+  /** The footprints TLC's evaluation gives to the constructs of {@code Foot.tla}, at its initial state. */
+  @Test
+  public void footprints() throws Exception {
+    Map<String, String> r = run("Foot", "--bound", "5", "--steps", "--reference", "--footprints", "10000");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    String[] expected = {
+      "step: 000:Incr {a=1, pc=1} | R{a=0, pc=0} | W{a=1, pc=1}",
+      "step: 001:Blind {b=7} | R{} | W{b=7}",
+      "step: 002:Primed {c=10, pc=2} | R{a=0, pc=0} | W{c=10, pc=2}",
+      "step: 003:Chain {b=3, c=4, pc=3} | R{pc=0} | W{b=3, c=4, pc=3}",
+      "step: 004:Pick {d=1, pc=4} | R{pc=0} | W{d=1, pc=4}",
+      "step: 004:Pick {d=2, pc=4} | R{pc=0} | W{d=2, pc=4}",
+      "step: 005:Upd {f=<<5, 0>>, pc=5} | R{f=<<0, 0>>, pc=0} | W{f=<<5, 0>>, pc=5}",
+      "step: 006:Cond {c=20, pc=6} | R{a=0, pc=0} | W{c=20, pc=6}",
+      "step: 007:Self {pc=7} | R{pc=0} | W{pc=7}",
+      "step: 008:En {pc=8} | R{d=0, pc=0} | W{pc=8}",
+    };
+    java.util.List<String> steps = new java.util.ArrayList<>();
+    for (String line : r.get("output").split("\n")) {
+      if (line.startsWith("step: ")) {
+        steps.add(line);
+      }
+    }
+    assertEquals(java.util.Arrays.asList(expected), steps);
+    assertEquals("true", r.get("reference.agrees"));
+    assertEquals("0", r.get("footprint.violations"));
+  }
+
+  /** Runs a specification with the reference and the footprint check and requires that both pass. */
+  private static Map<String, String> sound(String name, int bound, String exit) throws Exception {
+    Map<String, String> r = run(name, "--bound", String.valueOf(bound), "--steps", "--reference", "--footprints",
+        "10000");
+    assertEquals(name + ": exit\n" + r.get("output"), exit, r.get("exit"));
+    assertEquals(name + ": agrees with the reference", "true", r.get("reference.agrees"));
+    assertEquals(name + ": footprints\n" + r.get("output"), "0", r.get("footprint.violations"));
+    return r;
+  }
+
+  /**
+   * A function built from a state variable: TLC evaluates its body on a copy of the state. The read of
+   * {@code y} must be in the footprint of B; without it the run B;A is pruned and the violation is missed.
+   */
+  @Test
+  public void lazyFunction() throws Exception {
+    Map<String, String> r = sound("Lazy", 2, "12");
+    assertTrue(r.get("output"),
+        r.get("output").contains("step: 001:B {b=1, x=<<0, 0>>} | R{b=0, y=0} | W{b=1, x=<<0, 0>>}"));
+    assertEquals("5", r.get("states"));
+    assertEquals("2", r.get("completeGraphs"));
+    assertEquals("1", r.get("invariantViolations"));
+    assertEquals("Inv at [b = 1, x = <<0, 0>>, y = 1] after 001:B {b=1, x=<<0, 0>>} ; 000:A {y=1}",
+        r.get("violation.0"));
+  }
+
+  /** A set built by a predicate over a state variable, and a function applied without being enumerated. */
+  @Test
+  public void lazySetAndApplication() throws Exception {
+    Map<String, String> r = sound("LazySet", 3, "0");
+    assertTrue(r.get("output"), r.get("output").contains("step: 001:B {b=1, s={1, 2}} | R{b=0, y=0} |"));
+    assertTrue(r.get("output"), r.get("output").contains("step: 002:C {c=1, z=2} | R{c=0, y=0} |"));
+    assertEquals("13", r.get("states"));
+    assertEquals("4", r.get("completeGraphs"));
+  }
+
+  @Test
+  public void twoInitialStates() throws Exception {
+    Map<String, String> r = sound("TwoInit", 2, "0");
+    assertEquals("6", r.get("states"));
+    assertEquals("6", r.get("consistentGraphs"));
+    assertEquals("2", r.get("completeGraphs"));
+    assertEquals("3", r.get("reference.maximalRuns"));
+  }
+
+  /** The invariant fails only at a state inside the one graph of P and Q, not at its end. */
+  @Test
+  public void invariantInsideAGraph() throws Exception {
+    Map<String, String> r = sound("Inv", 2, "12");
+    assertEquals("1", r.get("completeGraphs"));
+    assertEquals("1", r.get("invariantViolations"));
+    assertEquals("Ok at [x = 1, y = 0] after 000:P {x=1}", r.get("violation.0"));
+  }
+
+  @Test
+  public void deadlock() throws Exception {
+    Map<String, String> r = sound("Dead", 1, "11");
+    assertEquals("1", r.get("deadlocks"));
+  }
+
+  /** A terminal state with a stuttering step is not a deadlock in TLC's sense. */
+  @Test
+  public void stutteringIsNotDeadlock() throws Exception {
+    Map<String, String> r = sound("Stutter", 1, "0");
+    assertEquals("0", r.get("deadlocks"));
+    assertEquals("2", r.get("states"));
+  }
+
+  /** Two expressions of one value are one value: no step, one state. */
+  @Test
+  public void valueIdentity() throws Exception {
+    Map<String, String> r = sound("SetIdentity", 0, "0");
+    assertEquals("1", r.get("states"));
+    assertEquals("0", r.get("maxLength"));
+    r = sound("ValueIdentity", 1, "0");
+    assertEquals("2", r.get("states"));
+    assertTrue(r.get("output"), r.get("output").contains("| R{done=0} | W{a=<<7, 8>>, b=(\"k\" :> 1), c={1, 2, 3}, done=1}"));
+  }
+
+  /** The operators of the module TLC that are functions of their arguments are accepted. */
+  @Test
+  public void pureOperatorsOfTlc() throws Exception {
+    Map<String, String> r = sound("UsesTlc", 1, "0");
+    assertEquals("2", r.get("states"));
+    r = sound("LetInstance", 1, "0");
+    assertEquals("2", r.get("states"));
+  }
+
+  /** A violation found before the bound is exceeded is reported. */
+  @Test
+  public void violationBeforeTheBound() throws Exception {
+    Map<String, String> r = run("Inv", "--bound", "1");
+    assertEquals(r.get("output"), "12", r.get("exit"));
+    assertEquals("true", r.get("boundExceeded"));
+    assertEquals("Ok at [x = 1, y = 0] after 000:P {x=1}", r.get("violation.0"));
+  }
+
+  /** A deadlock found before the bound is exceeded is reported. */
+  @Test
+  public void deadlockBeforeTheBound() throws Exception {
+    Map<String, String> r = run("DeadBeforeBound", "--bound", "1");
+    assertEquals(r.get("output"), "11", r.get("exit"));
+    assertEquals("true", r.get("boundExceeded"));
+    assertEquals("0", run("DeadBeforeBound", "--bound", "2", "--footprints", "100").get("footprint.violations"));
+    assertEquals("11", run("DeadBeforeBound", "--bound", "2").get("exit"));
+  }
+
+  /** A model value named TRUE is not the boolean TRUE. */
+  @Test
+  public void modelValueIsNotABoolean() throws Exception {
+    Map<String, String> r = sound("ModelCollision", 1, "12");
+    assertEquals("2", r.get("states"));
+    assertEquals("1", r.get("maxLength"));
+  }
+
+  /** One action that fires twice: two tokens, named by what they write. */
+  @Test
+  public void repeatedAction() throws Exception {
+    Map<String, String> r = sound("Repeat", 3, "0");
+    assertEquals("5", r.get("states"));
+    assertEquals("5", r.get("consistentGraphs"));
+    assertEquals("2", r.get("completeGraphs"));
+    assertEquals("3", r.get("maxLength"));
+  }
+
+  /** A run of 20000 steps: the search must not depend on the depth of the Java stack. */
+  @Test
+  public void longRun() throws Exception {
+    Map<String, String> r = run("Deep", "--bound", "20000");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("20001", r.get("states"));
+    assertEquals("20000", r.get("maxLength"));
+  }
+
+  /** A constant replaced by a definition in the configuration: TLC evaluates it while the tool is built. */
+  @Test
+  public void constantSubstitution() throws Exception {
+    Map<String, String> r = sound("ConstSubst", 2, "0");
+    assertEquals("3", r.get("states"));
+  }
+
+  /** As {@link #fine}, with existentials over set variables followed witness by witness. */
+  private static Map<String, String> witness(String name, int bound) throws Exception {
+    Map<String, String> r = run(name, "--bound", String.valueOf(bound), "--cells", "fine", "--witnesses",
+        "--reference", "--footprints", "10000");
+    assertEquals(name + ": agrees with the reference", "true", r.get("reference.agrees"));
+    assertEquals(name + ": footprints\n" + r.get("output"), "0", r.get("footprint.violations"));
+    return r;
+  }
+
+  /** Runs a specification with cells finer than variables, the reference and the footprint check. */
+  private static Map<String, String> fine(String name, int bound) throws Exception {
+    Map<String, String> r = run(name, "--bound", String.valueOf(bound), "--cells", "fine", "--reference",
+        "--footprints", "10000");
+    assertEquals(name + ": exit\n" + r.get("output"), "0", r.get("exit"));
+    assertEquals(name + ": agrees with the reference", "true", r.get("reference.agrees"));
+    assertEquals(name + ": footprints\n" + r.get("output"), "0", r.get("footprint.violations"));
+    return r;
+  }
+
+  /**
+   * Two-phase commit with two resource managers. With variables as cells every message sent orders the
+   * senders; with a cell for every resource manager's state and for the presence of every message, the
+   * specification has the 17 complete graphs and 69 consistent graphs of the model written by hand with those
+   * cells (the model S14 of the suite). The states are the same 56 either way.
+   */
+  @Test
+  public void twoPhaseCommitWithFinerCells() throws Exception {
+    Map<String, String> coarse = sound("Commit2", 7, "0");
+    assertEquals("56", coarse.get("states"));
+    assertEquals("98", coarse.get("completeGraphs"));
+    assertEquals("250", coarse.get("consistentGraphs"));
+    Map<String, String> r = fine("Commit2", 7);
+    assertEquals("56", r.get("states"));
+    assertEquals("17", r.get("completeGraphs"));
+    assertEquals("69", r.get("consistentGraphs"));
+    assertEquals("finer than variables", r.get("cells"));
+  }
+
+  /** Points of a function: f[i] reads one point, EXCEPT writes the points it names. */
+  @Test
+  public void pointsOfAFunction() throws Exception {
+    assertEquals("66", sound("FinePoints", 8, "0").get("completeGraphs"));
+    Map<String, String> r = fine("FinePoints", 8);
+    assertEquals("22", r.get("states"));
+    assertEquals("13", r.get("completeGraphs"));
+    Map<String, String> steps = run("FinePoints", "--bound", "8", "--cells", "fine", "--steps");
+    assertTrue(steps.get("output"),
+        steps.get("output").contains("step: 000:Step[i->1, i->1] {f[1]=1} | R{f[1]=0} | W{f[1]=1}"));
+  }
+
+  /** Elements of a set: tests, insertions and removals of single elements; uses of the whole set. */
+  @Test
+  public void elementsOfASet() throws Exception {
+    assertEquals("60", sound("FineElements", 9, "0").get("completeGraphs"));
+    Map<String, String> r = fine("FineElements", 9);
+    assertEquals("26", r.get("states"));
+    assertEquals("32", r.get("completeGraphs"));
+  }
+
+  /** A function whose domain changes cannot have a cell for every point: the variable is taken whole. */
+  @Test
+  public void functionWhoseDomainGrows() throws Exception {
+    Map<String, String> r = run("FineGrows", "--bound", "3", "--cells", "fine", "--reference", "--footprints",
+        "100");
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("finer than variables; taken whole: [f]", r.get("cells"));
+    assertEquals("true", r.get("reference.agrees"));
+    assertEquals("0", r.get("footprint.violations"));
+    assertEquals("4", r.get("states"));
+  }
+
+  /**
+   * A function used through a LET: TLC keeps the value of the LET, so only the variable written directly is
+   * taken point by point; the comparison of the whole function is a read of every point.
+   */
+  @Test
+  public void functionThroughALet() throws Exception {
+    Map<String, String> r = fine("FineAlias", 3);
+    assertEquals("4", r.get("states"));
+    assertEquals("2", r.get("completeGraphs"));
+    Map<String, String> steps = run("FineAlias", "--bound", "3", "--cells", "fine", "--steps");
+    assertTrue(steps.get("output"), steps.get("output").contains("| R{a=0, f[1]=0, f[2]=0} |"));
+  }
+
+  /** The variable inside its own index (two points read) and inside the element tested (the whole set read). */
+  @Test
+  public void variableInsideItsOwnIndex() throws Exception {
+    assertEquals("6", sound("FineInside", 6, "0").get("completeGraphs"));
+    Map<String, String> r = fine("FineInside", 6);
+    assertEquals("24", r.get("states"));
+    assertEquals("4", r.get("completeGraphs"));
+    Map<String, String> steps = run("FineInside", "--bound", "6", "--cells", "fine", "--steps");
+    assertTrue(steps.get("output"), steps.get("output").contains("| R{a=0, f[1]=2, f[2]=0} |"));
+    assertTrue(steps.get("output"), steps.get("output").contains("| R{S has *=no, S has 1=yes, c=0} |"));
+  }
+
+  /**
+   * Peterson's algorithm in the shape PlusCal gives (program counters and flags as functions of the process):
+   * the same 26 states, 12 complete graphs with variables as cells and 4 with a cell for every process's counter
+   * and flag. Flags are FALSE and TRUE: values of points that must not be taken for the absence of an element.
+   */
+  @Test
+  public void petersonWithFinerCells() throws Exception {
+    Map<String, String> coarse = sound("Peterson", 8, "0");
+    assertEquals("26", coarse.get("states"));
+    assertEquals("12", coarse.get("completeGraphs"));
+    Map<String, String> r = fine("Peterson", 8);
+    assertEquals("26", r.get("states"));
+    assertEquals("4", r.get("completeGraphs"));
+    assertEquals("0", r.get("invariantViolations"));
+  }
+
+  /**
+   * x' = x, with the variable written directly on both sides, is a frame like UNCHANGED x: the action that
+   * says it neither reads nor writes x, and is independent of the action that changes x (one complete graph).
+   * The second specification has the forms where x' already has a value (a comparison) or is used afterwards
+   * (a read of x): 15 states, as TLC finds.
+   */
+  @Test
+  public void assignmentOfAVariableToItselfIsAFrame() throws Exception {
+    Map<String, String> r = sound("SelfAssign", 3, "0");
+    assertEquals("4", r.get("states"));
+    assertEquals("1", r.get("completeGraphs"));
+    Map<String, String> steps = run("SelfAssign", "--bound", "3", "--steps");
+    assertTrue(steps.get("output"), steps.get("output").contains("step: 000:A {y=1} | R{y=0} | W{y=1}"));
+    for (String cells : new String[] {"variables", "fine"}) {
+      Map<String, String> two = run("SelfAssign2", "--bound", "8", "--cells", cells, "--reference", "--footprints",
+          "1000");
+      assertEquals(two.get("output"), "0", two.get("exit"));
+      assertEquals("15", two.get("states"));
+      assertEquals("true", two.get("reference.agrees"));
+      assertEquals("0", two.get("footprint.violations"));
+    }
+  }
+
+  /**
+   * UNCHANGED x inside ENABLED is a read of x: TLC keeps the successor it builds for an ENABLED in a state of
+   * its own, so a later use of x' there depends on x. In each specification the other action changes what the
+   * ENABLED says; the state reached that way violates the invariant, and it must be found without the
+   * reference or the footprint check being asked for, with variables as cells and with finer cells.
+   */
+  @Test
+  public void unchangedInsideEnabledIsARead() throws Exception {
+    for (String name : new String[] {"EnabledFrameMiss", "FineEnabledKey", "FineEnabledRhs"}) {
+      for (String cells : new String[] {"variables", "fine"}) {
+        Map<String, String> plain = run(name, "--bound", "4", "--cells", cells);
+        assertEquals(name + " " + cells + "\n" + plain.get("output"), "12", plain.get("exit"));
+        assertEquals(name + " " + cells, "5", plain.get("states"));
+        assertEquals(name + " " + cells, "1", plain.get("invariantViolations"));
+        assertEquals(name + " " + cells, "2", plain.get("completeGraphs"));
+        Map<String, String> checked = run(name, "--bound", "4", "--cells", cells, "--reference", "--footprints",
+            "1000");
+        assertEquals(name + " " + cells, "true", checked.get("reference.agrees"));
+        assertEquals(name + " " + cells + "\n" + checked.get("output"), "0", checked.get("footprint.violations"));
+      }
+    }
+  }
+
+  /**
+   * A use of a whole set against additions of single elements, with numbers derived by hand in the
+   * specification: three additions and one count give 2^3 = 8 complete graphs with finer cells (the count
+   * depends on every addition, the additions are independent), and 4! = 24 with the set as one cell.
+   */
+  @Test
+  public void wholeSetAgainstAdditions() throws Exception {
+    Map<String, String> coarse = sound("WholeSet", 5, "0");
+    assertEquals("24", coarse.get("completeGraphs"));
+    Map<String, String> r = fine("WholeSet", 5);
+    assertEquals(coarse.get("states"), r.get("states"));
+    assertEquals("8", r.get("completeGraphs"));
+  }
+
+  /**
+   * An existential over a set variable in an action reads the presence of its witness, not the whole set, and
+   * the witness is part of the token. {@code Witness.tla}: two chains "send i, receive i" are independent: one
+   * complete graph (derived in the specification), against 4 when the existential reads the whole set and 6
+   * with variables as cells. The states are the same in the three modes. The rule is asked for with
+   * {@code --witnesses}: it changes what a token is, and a count with it is not comparable with one without.
+   */
+  @Test
+  public void existentialOverASetReadsItsWitness() throws Exception {
+    Map<String, String> coarse = sound("Witness", 5, "0");
+    assertEquals("9", coarse.get("states"));
+    assertEquals("6", coarse.get("completeGraphs"));
+    Map<String, String> whole = fine("Witness", 5);
+    assertEquals("9", whole.get("states"));
+    assertEquals("4", whole.get("completeGraphs"));
+    Map<String, String> r = witness("Witness", 5);
+    assertEquals("0", r.get("exit"));
+    assertEquals("9", r.get("states"));
+    assertEquals("1", r.get("completeGraphs"));
+    Map<String, String> steps = run("Witness3", "--bound", "5", "--cells", "fine", "--witnesses", "--steps");
+    assertTrue(steps.get("output"), steps.get("output")
+        .contains("step: 000:Act [m@Witness3:7:21 = 2 in S] {y=3} | R{S has 2=yes, x=0, y=0} | W{y=3}"));
+  }
+
+  /**
+   * Single-decree Paxos with two acceptors and two ballots (81 states, which TLC finds too). An acceptor
+   * answers a message it finds in the set of messages: with the message as witness the acceptors do not depend
+   * on the messages they do not answer. 21 complete graphs, against 520 when the existential reads the whole
+   * set (with finer cells or with variables as cells: every action then uses the set of messages whole).
+   */
+  @Test
+  public void paxosWithWitnesses() throws Exception {
+    Map<String, String> r = witness("Synod", 20);
+    assertEquals("0", r.get("exit"));
+    assertEquals("81", r.get("states"));
+    assertEquals("21", r.get("completeGraphs"));
+    assertEquals("155", r.get("consistentGraphs"));
+    assertEquals("0", r.get("invariantViolations"));
+    Map<String, String> whole = run("Synod", "--bound", "20", "--cells", "fine", "--reference", "--footprints",
+        "5000");
+    assertEquals(whole.get("output"), "0", whole.get("exit"));
+    assertEquals("81", whole.get("states"));
+    assertEquals("520", whole.get("completeGraphs"));
+    assertEquals("true", whole.get("reference.agrees"));
+    assertEquals("0", whole.get("footprint.violations"));
+  }
+
+  /**
+   * Inside an instantiated module a declared variable stands for what the instantiation gives it. Taking the
+   * declaration for the variable of that name made a swap of two variables look like two frames, and a set
+   * built from a variable look like the variable: in both specifications a state that violates the invariant
+   * was missed. Every mode must find the violation without the optional checks, and pass them.
+   */
+  @Test
+  public void variablesOfAnInstantiatedModule() throws Exception {
+    String[][] modes = {{"--cells", "variables"}, {"--cells", "fine"}, {"--cells", "fine", "--witnesses"}};
+    for (String name : new String[] {"SwapInstance", "WitnessSubstitution"}) {
+      for (String[] mode : modes) {
+        java.util.List<String> args = new java.util.ArrayList<>(java.util.Arrays.asList("--bound", "5"));
+        args.addAll(java.util.Arrays.asList(mode));
+        Map<String, String> plain = run(name, args.toArray(new String[0]));
+        String what = name + " " + java.util.Arrays.toString(mode);
+        assertEquals(what + "\n" + plain.get("output"), "12", plain.get("exit"));
+        assertEquals(what, "1", plain.get("invariantViolations"));
+        assertEquals(what, name.equals("SwapInstance") ? "2" : "5", plain.get("states"));
+        args.addAll(java.util.Arrays.asList("--reference", "--footprints", "1000"));
+        Map<String, String> checked = run(name, args.toArray(new String[0]));
+        assertEquals(what, "true", checked.get("reference.agrees"));
+        assertEquals(what + "\n" + checked.get("output"), "0", checked.get("footprint.violations"));
+      }
+    }
+  }
+
+  /**
+   * A module instantiated with its variables renamed across each other (a for b, f for g), whose actions use
+   * points, elements, EXCEPT, unions and an existential: nothing inside it may be taken for the variable of the
+   * same name. 70 states in every mode, as TLC finds, and the footprint check passes.
+   */
+  @Test
+  public void renamedInstanceIsNotRefined() throws Exception {
+    String[][] modes = {{"--cells", "variables"}, {"--cells", "fine"}, {"--cells", "fine", "--witnesses"}};
+    for (String[] mode : modes) {
+      java.util.List<String> args = new java.util.ArrayList<>(java.util.Arrays.asList("--bound", "12"));
+      args.addAll(java.util.Arrays.asList(mode));
+      args.addAll(java.util.Arrays.asList("--reference", "--footprints", "5000"));
+      Map<String, String> r = run("RenamedInstance", args.toArray(new String[0]));
+      String what = java.util.Arrays.toString(mode);
+      assertEquals(what + "\n" + r.get("output"), "70", r.get("states"));
+      assertEquals(what, "true", r.get("reference.agrees"));
+      assertEquals(what + "\n" + r.get("output"), "0", r.get("footprint.violations"));
+    }
+  }
+
+  /**
+   * Two existentials with the same identifier over the same set are different choices: their witnesses are
+   * different tokens, although they print the same element and write the same value. Taken for one token, the
+   * two had two footprints at one state, and a graph was lost.
+   */
+  @Test
+  public void twoExistentialsAreTwoChoices() throws Exception {
+    Map<String, String> r = witness("WitnessCollision", 4);
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("4", r.get("states"));
+    assertEquals("2", r.get("completeGraphs"));
+  }
+
+  /**
+   * The same protocol with one set of messages for every type of message (the same 81 states): the proposer
+   * no longer depends on the messages of the other types. 13 complete graphs with witnesses against 21 with
+   * one set, and 62 against 520 without witnesses. A rule that reads one set through a filter by the type of
+   * the message would have to give these numbers on {@code Synod.tla}.
+   */
+  @Test
+  public void paxosWithOneSetPerTypeOfMessage() throws Exception {
+    Map<String, String> r = witness("SynodSplit", 20);
+    assertEquals(r.get("output"), "0", r.get("exit"));
+    assertEquals("81", r.get("states"));
+    assertEquals("13", r.get("completeGraphs"));
+    assertEquals("114", r.get("consistentGraphs"));
+    Map<String, String> whole = fine("SynodSplit", 20);
+    assertEquals("81", whole.get("states"));
+    assertEquals("62", whole.get("completeGraphs"));
+    assertEquals("398", whole.get("consistentGraphs"));
+  }
+
+  /**
+   * Existentials over set variables in a row, nested, in two disjuncts, under an operator used twice, with a
+   * body that ignores the witness, and with an operator argument that reads a variable: the same states as with
+   * variables as cells (509 and 16, which TLC finds too), and both checks pass.
+   */
+  @Test
+  public void existentialsInSeveralPositions() throws Exception {
+    Map<String, String> coarse = sound("Witness2", 8, "0");
+    assertEquals("509", coarse.get("states"));
+    Map<String, String> r = witness("Witness2", 8);
+    assertEquals("509", r.get("states"));
+    assertEquals("240", r.get("completeGraphs"));
+    assertEquals("16", sound("Witness3", 5, "0").get("states"));
+    Map<String, String> three = witness("Witness3", 5);
+    assertEquals("16", three.get("states"));
+    assertEquals("4", three.get("completeGraphs"));
+  }
+
+  /** A record variable: a field is a point; DOMAIN of a variable with a cell for every point reads nothing. */
+  @Test
+  public void fieldsOfARecord() throws Exception {
+    assertEquals("6", sound("FineRecord", 4, "0").get("completeGraphs"));
+    Map<String, String> r = fine("FineRecord", 4);
+    assertEquals("8", r.get("states"));
+    assertEquals("1", r.get("completeGraphs"));
+    Map<String, String> steps = run("FineRecord", "--bound", "4", "--cells", "fine", "--steps");
+    assertTrue(steps.get("output"), steps.get("output").contains("step: 002:Fields {seen=1} | R{seen=0} | W{seen=1}"));
+    assertTrue(steps.get("output"), steps.get("output").contains("| R{r[\"b\"]=0} | W{r[\"b\"]=2}"));
+  }
+
+  /** Every specification of the tests gives the same states and passes both checks with finer cells. */
+  @Test
+  public void finerCellsOnTheOtherSpecifications() throws Exception {
+    String[][] cases = {
+      {"S1", "1"}, {"S4", "2"}, {"S5", "2"}, {"S6", "2"}, {"S9", "2"}, {"S13", "4"}, {"Fork", "2"}, {"S8w3", "3"},
+      {"Foot", "5"}, {"LazySet", "3"}, {"TwoInit", "2"}, {"Repeat", "3"}, {"UsesTlc", "1"}, {"ValueIdentity", "1"},
+      {"ConstSubst", "2"},
+    };
+    for (String[] c : cases) {
+      Map<String, String> coarse = run(c[0], "--bound", c[1]);
+      Map<String, String> r = fine(c[0], Integer.parseInt(c[1]));
+      assertEquals(c[0] + ": states", coarse.get("states"), r.get("states"));
+    }
+  }
+
+  @Test
+  public void badArguments() throws Exception {
+    assertEquals("64", run("Inv", "--bound", "-1").get("exit"));
+    assertEquals("64", run("Inv", "--bound").get("exit"));
+    assertEquals("64", run("Inv", "--nonsense").get("exit"));
+  }
+
+  @Test
+  public void refusals() throws Exception {
+    String[][] cases = {
+      {"RefConstraint", "3", "state or action constraints"},
+      {"RefGet", "3", "operators that are not functions of the variables: [TLC!TLCGet]"},
+      {"RefProp", "3", "temporal properties"},
+      {"BadAssume", "10", "an assumption of the specification is false or cannot be evaluated"},
+      {"RefInstance", "3", "operators that are not functions of the variables: [TLC!RandomElement]"},
+      {"RefOverride", "3", "operators that are not functions of the variables: [TLC!RandomElement]"},
+      {"BadInit", "1", "an initial state does not give a value to every variable"},
+      {"RefLambda", "3", "operators that are not functions of the variables: [TLC!RandomElement]"},
+      {"RefToString", "3", "operators that are not functions of the variables: [TLC!ToString]"},
+      {"RefJavaOverride", "3", "operators that are not functions of the variables: [RefJavaOverride!Flip]"},
+      {"shadow/Bags", "3", "operators that are not functions of the variables: [TLC!RandomElement]"},
+    };
+    for (String[] c : cases) {
+      Map<String, String> r = run(c[0], "--bound", "5");
+      assertEquals(c[0] + "\n" + r.get("output"), c[1], r.get("exit"));
+      assertEquals(c[0], c[2], r.get("error"));
+    }
+  }
+
+  @Test
+  public void aSmallerBoundIsRefused() throws Exception {
+    Map<String, String> r = run("S13", "--bound", "3");
+    assertEquals("2", r.get("exit"));
+  }
+}
