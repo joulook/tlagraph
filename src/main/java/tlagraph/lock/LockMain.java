@@ -14,7 +14,7 @@ import tlagraph.tlc.TlcSystem;
  *
  * <pre>
  *   java -cp ... tlagraph.lock.LockMain (--suite NAME | Spec.tla [Spec.cfg]) --bound N
- *       [--global] [--lock-sets-from-states] [--fine-cells [--witnesses]]
+ *       [--global] [--lock-sets-from-states] [--fine-cells [--witnesses] [--filters]]
  *       [--native [--hold | --await] [--plain] [--no-postpone] [--no-newest-only] [--no-wait-on-revisit]]
  *       [--max-executions N] [--max-states N] [--max-schedules N] [--report DIR]
  * </pre>
@@ -22,6 +22,9 @@ import tlagraph.tlc.TlcSystem;
  * <p>By default the program of sections is explored by JMC ({@link LockEngine}); with {@code --native}, by the
  * exploration of {@link tlagraph.trust.TrustEngine}, which also takes the program forms {@code --hold} and
  * {@code --await} and the options of lock acquisition described in {@link tlagraph.trust.Trust}.
+ *
+ * <p>{@code --witnesses} and {@code --filters} refine cells finer than variables and are refused, with exit
+ * status 64, without {@code --fine-cells}.
  *
  * <p>For a specification, the threads are the action instances and the lock sets come from the text of the
  * actions ({@link TlcSections}); with {@code --lock-sets-from-states}, and always for a model of the suite, the
@@ -249,6 +252,10 @@ public final class LockMain {
             cfg = new File(args[i]);
           }
       }
+    }
+    if ((witnesses || filters) && !fineCells) {
+      System.err.println("--witnesses and --filters need --fine-cells");
+      System.exit(64);
     }
     PrintStream out = System.out;
     Map<String, String> r;

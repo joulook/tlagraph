@@ -226,6 +226,19 @@ public class LockEngineTest {
     checkSpec(spec("S5", "--lock-sets-from-states"), "S5 (tokens)", 3, 8, 29, 3);
   }
 
+  /**
+   * {@code --witnesses} and {@code --filters} refine cells finer than variables: without {@code --fine-cells}
+   * the command line refuses them with exit status 64 and prints no result.
+   */
+  @Test
+  public void refinementsNeedFinerCells() throws Exception {
+    for (String option : new String[] {"--witnesses", "--filters"}) {
+      Map<String, String> r = spec("Fork", "--native", option);
+      assertEquals(option + "\n" + r.get("output"), "64", r.get("exit"));
+      assertEquals(option, null, r.get("executions"));
+    }
+  }
+
   /** An action instance with a choice inside has two successors at a state: refused. */
   @Test
   public void choiceInsideAnActionIsRefused() throws Exception {

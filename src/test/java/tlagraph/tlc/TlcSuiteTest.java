@@ -424,6 +424,20 @@ public class TlcSuiteTest {
   }
 
   /**
+   * {@code --witnesses} and {@code --filters} refine cells finer than variables: without {@code --cells fine}
+   * the command line refuses them with exit status 64 and prints no result.
+   */
+  @Test
+  public void refinementsNeedFinerCells() throws Exception {
+    for (String option : new String[] {"--witnesses", "--filters"}) {
+      Map<String, String> r = run("FilterType", "--bound", "6", option);
+      assertEquals(option + "\n" + r.get("output"), "64", r.get("exit"));
+      assertEquals(option, null, r.get("states"));
+      assertTrue(r.get("output"), r.get("output").contains("need --cells fine"));
+    }
+  }
+
+  /**
    * A set constructor and a guarded universal quantifier read a set through their filter as an existential
    * does. {@code FilterTypeSet} and {@code FilterTypeAll} are {@code FilterType} with the guard written in those
    * two ways: the same 16 states, 3 complete and 20 consistent graphs as the protocol with one set per type.

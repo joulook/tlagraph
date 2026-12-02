@@ -25,6 +25,9 @@ import tlagraph.tlc.Unsupported;
  *       [--footprints N] [--cells fine [--witnesses] [--filters]] [--filters-report]
  * </pre>
  *
+ * <p>{@code --witnesses} and {@code --filters} refine cells finer than variables and are refused, with exit
+ * status 64, without {@code --cells fine}.
+ *
  * <p>The result is printed as lines {@code key=value} after a line {@code tlagraph:}. Because TLC keeps global
  * tables, one process handles one specification.
  *
@@ -305,6 +308,10 @@ public final class Main {
     if (spec == null) {
       usage();
     }
+    if ((witnesses || filters) && !fineCells) {
+      System.err.println("--witnesses and --filters need --cells fine");
+      System.exit(64);
+    }
     if (cfg == null) {
       String n = spec.getName();
       cfg = new File(spec.getAbsoluteFile().getParentFile(),
@@ -362,7 +369,8 @@ public final class Main {
 
   /** Prints the usage line to standard error and exits with status 64. */
   private static void usage() {
-    System.err.println("usage: tlagraph.Main Spec.tla [Spec.cfg] [--bound N] [--reference] [--runs] [--steps] [--footprints N]");
+    System.err.println("usage: tlagraph.Main Spec.tla [Spec.cfg] [--bound N] [--reference] [--runs] [--steps]"
+        + " [--footprints N] [--cells fine [--witnesses] [--filters]] [--filters-report]");
     System.exit(64);
   }
 }
