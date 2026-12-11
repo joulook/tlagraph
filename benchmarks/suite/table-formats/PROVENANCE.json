@@ -1,0 +1,80 @@
+{
+ "id": "table-formats",
+ "upstream": "https://github.com/Vanlightly/table-formats-tlaplus",
+ "commit": "6ba20c1291b6868bb3145c9ba7ce33340eea9128",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 73308,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "blob": "1e1afef1ad3096cb3e7f8d61150dccf1d87ef197",
+   "sha256": "f9acbcaf7e4681420bf7a9d2226844c730d3f08e63daa76a8479fcec524e7da3"
+  },
+  {
+   "path": "delta-lake/basic_cow/delta_lake.cfg",
+   "bytes": 982,
+   "blob": "5ae3837dee636ed3eb76d341b33cab6a74e1ec62",
+   "sha256": "c1374366f92b7094498d6e51314cac7e248f02322007757c7b7b601c0572fe98"
+  },
+  {
+   "path": "delta-lake/basic_cow/delta_lake.tla",
+   "bytes": 26254,
+   "blob": "98827e6af5a242fa65fa43d719264c188d284f31",
+   "sha256": "f832c427a50c3e260fede9832d533c79d0f740f8686665ded632c5b3a9d6f5b2"
+  },
+  {
+   "path": "delta-lake/basic_cow/readme.md",
+   "bytes": 3314,
+   "blob": "19cf07cd976922bfecc1120b4189e506139ce782",
+   "sha256": "7aad1e013b9c6c727a3b6a6399ebf098ded3be30aec9136ca472dad7a461eb1a"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/hudi.cfg",
+   "bytes": 1426,
+   "blob": "2fc4701027ae057a28bc88015cc1b13a580f9d6d",
+   "sha256": "e3e730719c44e833e02460c9b916924f845a47ef44fd5c45fe57f3ae10ae6d39"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/hudi.tla",
+   "bytes": 25295,
+   "blob": "1f56dc2a244fee0cd531bcb55d38304334f3663f",
+   "sha256": "0c3216b28860f6f2e6f97cb234d3033fa1cb465c81f057f4d0b3353fac144e88"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/hudi_common.tla",
+   "bytes": 737,
+   "blob": "d21f831b2c461a54d5ae5c60cb8dc90d17605f43",
+   "sha256": "decfde08db29a5c95dc050eeb66343b5656437562171b838550790e6ead48ac2"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/hudi_file_group.tla",
+   "bytes": 3970,
+   "blob": "9c2a0e0232559572a494fb29c3ab9822880d0fb2",
+   "sha256": "7cd1731e21811db3002a542156fed72754239a3e81bdb7ac5370f5e4d0c741f3"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/hudi_timeline.tla",
+   "bytes": 4352,
+   "blob": "b6700dd2d14fb9d8ae0f54d303a5819d96e20c51",
+   "sha256": "5e7365113fff9326b4ef1d1043f377badfbd9de946b363b53e5ed5752bc80fd6"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/hudi_timestamp.tla",
+   "bytes": 706,
+   "blob": "f774984dc8427bb10d481df0f13c303d93811021",
+   "sha256": "e38edc861aad4fc39b5832089352cf853d7742339361be22a70519d3ec5d9003"
+  },
+  {
+   "path": "hudi/v5_spec/basic_cow/readme.md",
+   "bytes": 5200,
+   "blob": "147bf6171c7383b29daa611523273e208c385c94",
+   "sha256": "f06dc4859b9fdad75e96f73d6dbd30751ce61eb2576ff0d3ae5e159c4290dd6c"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "id": "neon-safekeeper",
+ "upstream": "https://github.com/neondatabase/neon",
+ "commit": "fa504217c61bbcaf5c512d75830564541f917f8f",
+ "root": "safekeeper/spec/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE, NOTICE",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 58352,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11358,
+   "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "NOTICE",
+   "bytes": 164,
+   "blob": "52fc751c41d492ab92557f1a4b17c57b4730b1a6",
+   "sha256": "54ffac19b2a5f09322b40ecbc67b6c4def14497faeae2ba03481f0ceb7a4c7b6"
+  },
+  {
+   "path": "safekeeper/spec/MCProposerAcceptorReconfig.tla",
+   "bytes": 1500,
+   "blob": "a4b25e383abd43aa8ba084520fac773a58eea1ad",
+   "sha256": "ea0c0af7e3db0b583b685f181b8d653f90a690fb1581399bc8991f9929dba654"
+  },
+  {
+   "path": "safekeeper/spec/MCProposerAcceptorStatic.tla",
+   "bytes": 1162,
+   "blob": "b4eca1965a18363ab5921920ad02b344ad7a905a",
+   "sha256": "98fa76aa066fd0c25599ae1c330ef556a336b100808be2cd86b10265ae299f6b"
+  },
+  {
+   "path": "safekeeper/spec/ProposerAcceptorReconfig.tla",
+   "bytes": 16296,
+   "blob": "78de231a39044584bd6169d00f96f9499b00575d",
+   "sha256": "88bc8f9c2b237f4d907969c8a49374426e274dfc5834854c5def8340f30ecaf2"
+  },
+  {
+   "path": "safekeeper/spec/ProposerAcceptorStatic.tla",
+   "bytes": 24419,
+   "blob": "fab085bc2e51ee6af32ea20125d5c835d1120873",
+   "sha256": "85196fc8fed649a120288184bdc143d474eee96d5fccd1068339417f695bc082"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorReconfig_p2_a2_t2_l2_c3.cfg",
+   "bytes": 425,
+   "blob": "8d347510838267a94661ab57963a4c6527750bd6",
+   "sha256": "a2eb7f19fe07f9871bcede697577cf73815ee442e9d975df2c558a8b1257dadc"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorReconfig_p2_a2_t2_l2_c5.cfg",
+   "bytes": 321,
+   "blob": "eb7e0768ffd944b155890ce2e93a8ebcf9e92647",
+   "sha256": "c64e1b04663d13b8e20d74786cfa7aadfc93ad469531db73fd02dc00b6a86999"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorReconfig_p2_a3_t2_l2_c3.cfg",
+   "bytes": 326,
+   "blob": "b5fae13880894cf2610ef1253cdfa5153e5e32d1",
+   "sha256": "0cc23e44f4f9a36b2c55828e24b34f6517c9640d06fb36d74a9ac81bce961d59"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorReconfig_p2_a4_t2_l2_c3.cfg",
+   "bytes": 317,
+   "blob": "71af9fa367ab6bdfb03f53edcdf6f64389fd763a",
+   "sha256": "cead59a99f6f0ef93cdaa7c325178caaefd0d3b2f9530bd541f8808dcaf58f3e"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a3_t2_l2.cfg",
+   "bytes": 330,
+   "blob": "c06109c601107c7a68e11d394ce91eff2ac2c317",
+   "sha256": "e7d1888d606c76cfb66198d97a0746ec0778415425ebc7f6968fa42718747458"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a3_t3_l2.cfg",
+   "bytes": 331,
+   "blob": "5d10fa960f06eed8931b92dded5e921c951e3a65",
+   "sha256": "e42391e120d8152c5f5cc6359afa5f9783505379fb6c86777d0336977ca79fd9"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a3_t3_l3.cfg",
+   "bytes": 289,
+   "blob": "8ba8ce95a410b26b9ff682756dd9e41cd5a3a19b",
+   "sha256": "b233c488f3dd0ca794363bebb011d1a38c46d676aa530851a98e822d77b89e74"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a3_t4_l4.cfg",
+   "bytes": 289,
+   "blob": "4763a34ec410ad7e806e8f732476be9854b36e96",
+   "sha256": "79c64eb551abaf6a4bdbf7e4b63f69459f202f353fe5a78a4113ac6f9e7ff5d4"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a5_t2_l2.cfg",
+   "bytes": 275,
+   "blob": "ebf4724633fd4a5856d1b621c19e05c090afc19e",
+   "sha256": "a6561c41de9bfa2d0704676c79db20c30a2d9d2eb9834e4c39a1278dd5ab350e"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a5_t3_l3.cfg",
+   "bytes": 275,
+   "blob": "bb77350c58a1e5bd6b071adaaa7069fd71acf129",
+   "sha256": "e0dbc1462d0ae6faa399c64b2dbf4370f3f52e225505a2d168b2453b844cc293"
+  },
+  {
+   "path": "safekeeper/spec/models/MCProposerAcceptorStatic_p2_a5_t4_l3.cfg",
+   "bytes": 275,
+   "blob": "9a5e142f992526ee8b978fb6bdd48dbc0a137ac9",
+   "sha256": "855385e300bf610760eef401b423304c74dbe9ebcd7eee1cc2465a272effd0ce"
+  }
+ ]
+}

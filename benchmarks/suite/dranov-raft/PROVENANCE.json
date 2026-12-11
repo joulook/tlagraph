@@ -1,0 +1,146 @@
+{
+ "id": "dranov-raft",
+ "upstream": "https://github.com/dranov/raft-tla",
+ "commit": "28adb811be18987ebcaa6a58b5ad25254c77214a",
+ "root": "",
+ "licence": "CC-BY-4.0",
+ "licenceEvidence": "LICENSE (Creative Commons Attribution 4.0 International)",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 347404,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 15321,
+   "blob": "c61bc2a1fb31f1e446ab1da20d396bcc0318e712",
+   "sha256": "803308ca857e04d04aef0503b77804ece33004d2121d6dbee86e576de9838b51"
+  },
+  {
+   "path": "apalache_membership_broken/FiniteSetsExt.tla",
+   "bytes": 5744,
+   "blob": "34ba9b4c5d0e7d1c45d486cb3dc35ec2618e1e3f",
+   "sha256": "80bca6c134aa77515e3e7c9e78f376b49db637d645390859e50e0a6691fd9dd8"
+  },
+  {
+   "path": "apalache_membership_broken/Functions.tla",
+   "bytes": 4187,
+   "blob": "8adb827c5582e2351fd3a27824b6764827851976",
+   "sha256": "dd1a38736de2e9d95fd3813b763aa8771b0a22c0c096829b0335c25c380a3b03"
+  },
+  {
+   "path": "apalache_membership_broken/SequencesExt.tla",
+   "bytes": 9058,
+   "blob": "b7482765ee4302b03165785e8926b523d4ca3d9e",
+   "sha256": "52ee816d033f25f59ad6f9ece04deccffa5cbeb31b78d57210cf04931596fd3b"
+  },
+  {
+   "path": "apalache_membership_broken/TypedBags.tla",
+   "bytes": 7184,
+   "blob": "49643a389b52fc35fc84d5d1acec17dc7002fc0f",
+   "sha256": "69f8e14ae38d50b08fa06d00e01dd9f4af10b36a05009b18c8315b77af1b037c"
+  },
+  {
+   "path": "apalache_membership_broken/raft.cfg",
+   "bytes": 2082,
+   "blob": "9e0038d39bf545f648eb16aa5987083b7c91968b",
+   "sha256": "4fc1fd986f1ac0d6c788b2112e597943b4de57ffc6d37a8b0c5615abcfec4fda"
+  },
+  {
+   "path": "apalache_membership_broken/raft.tla",
+   "bytes": 58652,
+   "blob": "142f6e5c87e1b91f4fc6e000232afc28a52b56d3",
+   "sha256": "b10f94617211c9fdebc98728af5cfdc92e25523c0e0ac21585286f89521efe36"
+  },
+  {
+   "path": "apalache_no_membership/FiniteSetsExt.tla",
+   "bytes": 5744,
+   "blob": "34ba9b4c5d0e7d1c45d486cb3dc35ec2618e1e3f",
+   "sha256": "80bca6c134aa77515e3e7c9e78f376b49db637d645390859e50e0a6691fd9dd8"
+  },
+  {
+   "path": "apalache_no_membership/Functions.tla",
+   "bytes": 4187,
+   "blob": "8adb827c5582e2351fd3a27824b6764827851976",
+   "sha256": "dd1a38736de2e9d95fd3813b763aa8771b0a22c0c096829b0335c25c380a3b03"
+  },
+  {
+   "path": "apalache_no_membership/SequencesExt.tla",
+   "bytes": 9058,
+   "blob": "b7482765ee4302b03165785e8926b523d4ca3d9e",
+   "sha256": "52ee816d033f25f59ad6f9ece04deccffa5cbeb31b78d57210cf04931596fd3b"
+  },
+  {
+   "path": "apalache_no_membership/TypedBags.tla",
+   "bytes": 7184,
+   "blob": "49643a389b52fc35fc84d5d1acec17dc7002fc0f",
+   "sha256": "69f8e14ae38d50b08fa06d00e01dd9f4af10b36a05009b18c8315b77af1b037c"
+  },
+  {
+   "path": "apalache_no_membership/raft.cfg",
+   "bytes": 902,
+   "blob": "f86088ce130011d9ed408d29582e48c6dc0c7bff",
+   "sha256": "c0d48a06d76cc7305dfb68963926aa957e8e8f56c8abfc21dea1d3703fe08dbc"
+  },
+  {
+   "path": "apalache_no_membership/raft.tla",
+   "bytes": 31433,
+   "blob": "51d78fcddcb9b8be881f981fdbbdc1c842779c0d",
+   "sha256": "775c34971025b370964981f393f37b2625c31d83c8b2e85a4fa93d3782dcba83"
+  },
+  {
+   "path": "thirdparty/raft_dricketts.tla",
+   "bytes": 50136,
+   "blob": "7cc1b59605aecbfcec7ca2023974d936ec914e52",
+   "sha256": "c686e73e1151591a6f4773bfa59617653ae6b355df41d13e22f63eb036afddf2"
+  },
+  {
+   "path": "thirdparty/raft_membership.tla",
+   "bytes": 28010,
+   "blob": "c5cd17d4b17a2ac95c9091f78fe81d46b40e01c8",
+   "sha256": "8a74b48d28d458eeb915e3f06fd50528ac11fe73494acf374979cc0e87b663fa"
+  },
+  {
+   "path": "thirdparty/raft_original.tla",
+   "bytes": 20604,
+   "blob": "ea44a11193290a59e07fcf65c9ac4b5f4e61bb72",
+   "sha256": "c42bb8b6b7826f03de430200fabb1595255643dcf55832c16316bad9a0a673f4"
+  },
+  {
+   "path": "tlc_membership/FiniteSetsExt.tla",
+   "bytes": 5744,
+   "blob": "34ba9b4c5d0e7d1c45d486cb3dc35ec2618e1e3f",
+   "sha256": "80bca6c134aa77515e3e7c9e78f376b49db637d645390859e50e0a6691fd9dd8"
+  },
+  {
+   "path": "tlc_membership/Functions.tla",
+   "bytes": 4187,
+   "blob": "8adb827c5582e2351fd3a27824b6764827851976",
+   "sha256": "dd1a38736de2e9d95fd3813b763aa8771b0a22c0c096829b0335c25c380a3b03"
+  },
+  {
+   "path": "tlc_membership/SequencesExt.tla",
+   "bytes": 9058,
+   "blob": "b7482765ee4302b03165785e8926b523d4ca3d9e",
+   "sha256": "52ee816d033f25f59ad6f9ece04deccffa5cbeb31b78d57210cf04931596fd3b"
+  },
+  {
+   "path": "tlc_membership/TypedBags.tla",
+   "bytes": 7184,
+   "blob": "49643a389b52fc35fc84d5d1acec17dc7002fc0f",
+   "sha256": "69f8e14ae38d50b08fa06d00e01dd9f4af10b36a05009b18c8315b77af1b037c"
+  },
+  {
+   "path": "tlc_membership/raft.cfg",
+   "bytes": 2085,
+   "blob": "cfe257bae26460929b3dd3e47eda6adc01ea6a86",
+   "sha256": "01f6ded08811084ce9f329ec98936f9415fbf652c480b05a0b18955296971eeb"
+  },
+  {
+   "path": "tlc_membership/raft.tla",
+   "bytes": 59660,
+   "blob": "1bd5230c4548863aba758cc9624715c0a62f809b",
+   "sha256": "586fd0283299d47d1315c9c583d2a37510447639e231b24ec078c251d4d263e2"
+  }
+ ]
+}

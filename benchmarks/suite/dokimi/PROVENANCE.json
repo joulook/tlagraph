@@ -1,0 +1,116 @@
+{
+ "id": "dokimi",
+ "upstream": "https://github.com/intel/dokimi",
+ "commit": "46749f359c16d9962ae5124d4e20aacd03d01f3d",
+ "root": "dokimi/formal/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 39793,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11348,
+   "blob": "b56f455b008471a355144287c09759db4ca7aa6e",
+   "sha256": "9f05b625ac6317e1553c32dd820e6205117ae3f57480f131f87b8d415721a355"
+  },
+  {
+   "path": "NOTICE",
+   "bytes": 247,
+   "blob": "a4c20395b0abedac9962daff0215f88cd3194390",
+   "sha256": "918a4799186bd6dca8454db57d58dc0a3b5630601bcd0dad5d0cf011c59fe7fb"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/README.md",
+   "bytes": 10319,
+   "blob": "93a369166fbfb1857b84d20f55e18e8ad5c8aba4",
+   "sha256": "c3875d867793a9a2f9db86426ae722470cce7bf57538a60643a0fea9ee28523a"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/RepoBatch.tla",
+   "bytes": 12227,
+   "blob": "0984967a85a215d7af233d856a9c25ab4ae0e3b6",
+   "sha256": "94a75620678123f94fc25362ebb660348d3805ab17b00fceeafbb684f8769726"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/code_main_dup_plan.cfg",
+   "bytes": 430,
+   "blob": "66a96876a6ea198feeadd05811b3e94e68e49a21",
+   "sha256": "21582c1d33c66cb8322952eb9e121bdcaff2130b06acabcba6634b239abce609"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/code_main_dup_plan_files.cfg",
+   "bytes": 432,
+   "blob": "53c5388a3975123497233bad7f94290b8b2a7311",
+   "sha256": "79493f9d3e48168bfb3434b3c512bf9f02b908faa8068fd8e90566b4a60aa538"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/code_main_force_crash.cfg",
+   "bytes": 416,
+   "blob": "69de6217c9069a2f284a8328c290310a72840be5",
+   "sha256": "a0218f43d478b958e5a37aea5a84a6455d5635c792d5eae8fec173df32f92968"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/fixed.cfg",
+   "bytes": 524,
+   "blob": "b94f9d92438905ae7ead51f65e2e94db0d1baf7c",
+   "sha256": "2f2d4512e9d971e3e3b1c5a31d57b0e87ed4934fb38d4d013597efc4eed9ae78"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/mut_accept_stale.cfg",
+   "bytes": 428,
+   "blob": "9ee1c03f2335d4b789e1e54bc7337b7706eec453",
+   "sha256": "965a36622cff2d7a6b99e57e81430226909b124b026eab4556b6f3afebe40fb4"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/mut_count_every_commit.cfg",
+   "bytes": 432,
+   "blob": "41d78b8966a40dbca7e7da3dabddffe4304b491a",
+   "sha256": "4cc5193d4ccdde1118fe80d7c033a49143ae6f40cc70bdf8d324bbf087a8547c"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/mut_no_cancel_guard.cfg",
+   "bytes": 426,
+   "blob": "5b4733bce2ea1fa2f4d6ca89a1f5604c52bd8d1d",
+   "sha256": "f470fb62ecd21d9f3953ecb228822210579a5835519fec80062eb5d0e6816e1a"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/mut_no_lock.cfg",
+   "bytes": 430,
+   "blob": "84b4eb20ac1118103b1e8ef2743dd3e6b68d7be8",
+   "sha256": "98b98906449d306556676e7487670c0ef7df7302adb42edc9c4d311d88530d6e"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/no_fairness.cfg",
+   "bytes": 424,
+   "blob": "fa558e53fc4b22877cb68575e8a3fc20769ddecc",
+   "sha256": "445e8fe675b5eed280ad93dec270e88df8e366875ab2769c29166a09dcfab9cc"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/witness_NoCancel.cfg",
+   "bytes": 413,
+   "blob": "2c70c8571d5a5aeba5f3ed52f3b0385c816634f0",
+   "sha256": "bf3b1310b03be9ccea9bfbb91cd6ba93580d15b04de48456049bf3552b8a5402"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/witness_NoCrashAfterArtifacts.cfg",
+   "bytes": 439,
+   "blob": "17b2b05b328097e9dc8ea3901d72772a9738c8b7",
+   "sha256": "cb5b16866bf6db7a48b0f6990c8cb114e32687c67909ed67695923be391dbfc5"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/witness_NoResumeAfterCrash.cfg",
+   "bytes": 433,
+   "blob": "33e18fc7215e0070850c683c049ac1a35956d043",
+   "sha256": "c94ec489bbfe6d8ac7afe33f41260166405872501220aaa3233f7fde7c85a50f"
+  },
+  {
+   "path": "dokimi/formal/repo_batch/cfg/witness_NoRetryHappens.cfg",
+   "bytes": 425,
+   "blob": "f8f84640b08ac254c8b8ee8e0c5555787c105acd",
+   "sha256": "7bbe9941f0cf64b7780971051d8faf925f0a8957bb397355c45de8b05ab05c85"
+  }
+ ]
+}

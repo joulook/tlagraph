@@ -1,0 +1,140 @@
+{
+ "id": "raft-vanlightly",
+ "upstream": "https://github.com/Vanlightly/raft-tlaplus",
+ "commit": "69ad9d6092f1ff32536726e4dd945e306bc1b73d",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 374370,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "blob": "fea7fec19e6939498500e44706ab9c536432e087",
+   "sha256": "b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7"
+  },
+  {
+   "path": "specifications/flexible-raft/FlexibleRaft.cfg",
+   "bytes": 1069,
+   "blob": "917a47a553fbf915a8bda8c5bbf97699e955f1f7",
+   "sha256": "5bcdb6091f325370a26c566b4d0dc5cb29fb640c742498c55afc392734069987"
+  },
+  {
+   "path": "specifications/flexible-raft/FlexibleRaft.tla",
+   "bytes": 23393,
+   "blob": "0184e226fb5ed8a456f0faf6e23b585397984c13",
+   "sha256": "f5baad3195455e39965e4e80b7e75a586b2c2c9a464125c46b5cb639e5c786b3"
+  },
+  {
+   "path": "specifications/pull-raft/KRaft.cfg",
+   "bytes": 1204,
+   "blob": "479511d8fdb35a6b54d433f5bbadb171b8132338",
+   "sha256": "77de133166e45949df1edcb76d667bd0cfe445f8469ce630778565937ff3b1f4"
+  },
+  {
+   "path": "specifications/pull-raft/KRaft.tla",
+   "bytes": 41021,
+   "blob": "cb211567a9d4a206e1e17661c7ed863d4843718a",
+   "sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae"
+  },
+  {
+   "path": "specifications/pull-raft/KRaftWithReconfig.cfg",
+   "bytes": 1921,
+   "blob": "ee7c1cf94203ad6283818693ca1a74b4ad0995dc",
+   "sha256": "9d62ac14c9827450828432d79cce7ab18ac8fc139f22cf1592ae2a951e778e06"
+  },
+  {
+   "path": "specifications/pull-raft/KRaftWithReconfig.tla",
+   "bytes": 87030,
+   "blob": "f862c00d27a69f0e51a7e45c61806ca76255c5a7",
+   "sha256": "8d1b63483418bf59899d21ebdc214cb94dc5004763629f4d3c914bfae1742bc8"
+  },
+  {
+   "path": "specifications/pull-raft/MessagePassing.tla",
+   "bytes": 3538,
+   "blob": "ed8aeed889b3c97d04cf0e4f2956418a5186d179",
+   "sha256": "c5eb4d38a28602c69fb069da7caa2285fb96f7bda4d79cc5a5d81b52b449e067"
+  },
+  {
+   "path": "specifications/pull-raft/PullRaft.cfg",
+   "bytes": 882,
+   "blob": "5ec86140eba6ead4660ffff399028ad8cfd562f2",
+   "sha256": "fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c"
+  },
+  {
+   "path": "specifications/pull-raft/PullRaft.tla",
+   "bytes": 25616,
+   "blob": "18b5358fd964d21ce19fcdb4e0efa4aaafdaa259",
+   "sha256": "f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9"
+  },
+  {
+   "path": "specifications/pull-raft/PullRaftVariant2.cfg",
+   "bytes": 882,
+   "blob": "5ec86140eba6ead4660ffff399028ad8cfd562f2",
+   "sha256": "fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c"
+  },
+  {
+   "path": "specifications/pull-raft/PullRaftVariant2.tla",
+   "bytes": 26733,
+   "blob": "c34a634e0d45cbd8917a79b034d9450c7f7d7541",
+   "sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884"
+  },
+  {
+   "path": "specifications/raft-and-fsync/RaftFsync.cfg",
+   "bytes": 1027,
+   "blob": "a29a8fde1fffa122fbfe9e828a14a869eb2f4854",
+   "sha256": "9bacf923ac153549973445dc4df8cbc3604bc37d14d11021db5cd9b2c3b8d6c4"
+  },
+  {
+   "path": "specifications/raft-and-fsync/RaftFsync.tla",
+   "bytes": 25501,
+   "blob": "37a81c095b2dba32f66ac0ced3dcf8441fc3fb0c",
+   "sha256": "46b9181bac69d0ef83dc1df07449b9473e085033bc4ba6393fc08eb6521773de"
+  },
+  {
+   "path": "specifications/standard-raft/README.md",
+   "bytes": 5525,
+   "blob": "5ea42ac23aebd41162fa4135ebc205b173bca291",
+   "sha256": "ecfa623e87621ba3649af138b2096efb5297f32e7a9866823979953fc8b4d3b1"
+  },
+  {
+   "path": "specifications/standard-raft/Raft.cfg",
+   "bytes": 840,
+   "blob": "c1e433f472da8b01ff9e19cd1258cc60e9753fda",
+   "sha256": "06c4cfc20adaf5625e833a19887add4819cb3ffc74ebdfbae00b531013fb2470"
+  },
+  {
+   "path": "specifications/standard-raft/Raft.tla",
+   "bytes": 26919,
+   "blob": "aa013202cba320ff56806a4cafb721bae90182dd",
+   "sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea"
+  },
+  {
+   "path": "specifications/standard-raft/RaftWithReconfigAddRemove.cfg",
+   "bytes": 1500,
+   "blob": "bee1cf9161b16d7731023595dd11b9d341e8e7ab",
+   "sha256": "20ed474e0d0db5d44b21962ad3cf06b0b7428dad6b7a6a5f7080ca39c20efafc"
+  },
+  {
+   "path": "specifications/standard-raft/RaftWithReconfigAddRemove.tla",
+   "bytes": 46969,
+   "blob": "60bf2c933228a7c20b007a42ca9aaf99658b91cb",
+   "sha256": "849814f6efab00e5a52486489496ee6ff93edfe8418a740556ac05715cdbc526"
+  },
+  {
+   "path": "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg",
+   "bytes": 1395,
+   "blob": "2fa1878d52d5671a13fb4e404d1d81edf9c076bd",
+   "sha256": "69b318f12ff1406e18d9057870f1bee4046a7da05a2e4ab10dc5ad7d9acdb872"
+  },
+  {
+   "path": "specifications/standard-raft/RaftWithReconfigJointConsensus.tla",
+   "bytes": 50333,
+   "blob": "e646c67cdabed14a073ca835b5661386694b766b",
+   "sha256": "b5ffa63408944165b65f2b2a84e0f155ffd56e7dd321d5c5c24a1d90a0270add"
+  }
+ ]
+}

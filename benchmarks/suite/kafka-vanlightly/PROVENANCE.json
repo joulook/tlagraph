@@ -1,0 +1,278 @@
+{
+ "id": "kafka-vanlightly",
+ "upstream": "https://github.com/Vanlightly/kafka-tlaplus",
+ "commit": "823615e8a0962d0160c11d9affb2576c56b7c054",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 666506,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "blob": "fea7fec19e6939498500e44706ab9c536432e087",
+   "sha256": "b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7"
+  },
+  {
+   "path": "groupprotocol/consumer_group_protocol_kip_848.tla",
+   "bytes": 41803,
+   "blob": "e1bcc9da7b29754d05ce0908dc93682e46491f66",
+   "sha256": "d8ef9d1d054fcb1f54f172f5a2398a8806da33700c11264877eda1bc40fe0eb8"
+  },
+  {
+   "path": "groupprotocol/consumer_group_protocol_kip_848_v2.cfg",
+   "bytes": 1100,
+   "blob": "4b2640b98db93658ee65b1b857ffd575de62c7c4",
+   "sha256": "5839f6ff3cccb65b609edf00c06b001ba8e5474ace1f5214fdfa417945b853e2"
+  },
+  {
+   "path": "groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+   "bytes": 48561,
+   "blob": "dc51c95d70869e248088eb0d1d923f921bb7ad3f",
+   "sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a"
+  },
+  {
+   "path": "groupprotocol/message_passing.tla",
+   "bytes": 1403,
+   "blob": "90b4eab760f725716ca90fc0bf199363e33a5576",
+   "sha256": "47f2aa06be34bbd01c0ae87fde90b7c44ff66c0e5fc2197601e7750c46be0d11"
+  },
+  {
+   "path": "groupprotocol/network.tla",
+   "bytes": 1551,
+   "blob": "777088d37003d19d0a6ff843f8b97af17c65efa6",
+   "sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/README.md",
+   "bytes": 6882,
+   "blob": "c8254ee87e8fd30a24d8b3d8d58d0aec878c4572",
+   "sha256": "942efc37cb5a6f32fd84ba20c5cf4fd8b5dab9981223a0a035aaf950830f7152"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/kafka_replication_kip_966.cfg",
+   "bytes": 1650,
+   "blob": "b34729ffbfee49c7dda4e346618dc904909a64c7",
+   "sha256": "f56203791dae3fe6c59cef18be80db0d78b6cbf1f65b00317fbc44b27c622ea3"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/kafka_replication_kip_966.tla",
+   "bytes": 78958,
+   "blob": "4d941b085acb77863a3a388829035e7ea5dd89fa",
+   "sha256": "4c43204d7917417e7e69582fbce7e4124cf5935e7f00af91681d6bd975ff251e"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/kip_966_functions.tla",
+   "bytes": 24340,
+   "blob": "49a69c6ce12bad959c776791c8979aa86fe6d709",
+   "sha256": "c3860d643a4bafada5c4f5d46c36eab22e52c0f1e7199dc0dd895dd38063a2d8"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/kip_966_properties.tla",
+   "bytes": 14179,
+   "blob": "37294830243e4c400c5d22cd921211d279c57efe",
+   "sha256": "0dd8f808ae39e306aedcbb6385ae1eb26ae52131a3643d5e4eecf0c672f3e1c2"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/kip_966_types.tla",
+   "bytes": 10314,
+   "blob": "e516ff161ac8c54732aab9ae0ab35de0f8164119",
+   "sha256": "e52bc13ed86fd0b97763eb4bca6b9cd6355bcf3c0ab92e262144e8375d630ccb"
+  },
+  {
+   "path": "kafka_data_replication/kraft/kip-966/network.tla",
+   "bytes": 2280,
+   "blob": "30b3ac77a096c2baefb652e5ee7e670f30cf6a8b",
+   "sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/README.md",
+   "bytes": 7199,
+   "blob": "d842037a5f21c1acb89cff7c0fa71317df088c17",
+   "sha256": "40994784d673f4f0b7118bdb990f6001f7054d404f85de26ac6cc1d31c98d5ba"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg",
+   "bytes": 1658,
+   "blob": "7668850459834e77c01f8b67875122b09b2e9eea",
+   "sha256": "c8d13b7f9ba339cd7e5a028ad90c11a9ec02b4ae66ad50be6899bc7c43c5a206"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+   "bytes": 71955,
+   "blob": "d5f4f236ec62472223f5d857a585644954890aac",
+   "sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/network.tla",
+   "bytes": 2280,
+   "blob": "30b3ac77a096c2baefb652e5ee7e670f30cf6a8b",
+   "sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/v3_5_functions.tla",
+   "bytes": 21078,
+   "blob": "eefc39bf3ddb8a76ae9e848b2ec5c5a903876e88",
+   "sha256": "3c3eb31baae2f3188c4b587b2acb779d714490ddc2e898a3ec71048fc7b276c1"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/v3_5_properties.tla",
+   "bytes": 12881,
+   "blob": "53b837ee6a5273f37a0b0b5626b8bd2222d385db",
+   "sha256": "01e8215c1bbc0336ecae06f563c6c74a258c7e64e8e4219f9e2f4fd098da50b4"
+  },
+  {
+   "path": "kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+   "bytes": 10392,
+   "blob": "42c911b7c03b347613a5ee7a3442a72b869bd95f",
+   "sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3"
+  },
+  {
+   "path": "kraft/kip_853/README.md",
+   "bytes": 12724,
+   "blob": "5a63ebe2bbcfaf37bd264ccb394a530c6f9bd215",
+   "sha256": "c39ee3363a40606391e039cfffc6d74aa9ead0e8612c751bb8d8e61a66683dcb"
+  },
+  {
+   "path": "kraft/kip_853/kraft_kip_853.cfg",
+   "bytes": 1796,
+   "blob": "1a276e9e7ec67a18a40b654d5b8b293c25f2e910",
+   "sha256": "545f088811584695a9a74c9684aa936a5799ae781ed24e5abf48afaa12a4209e"
+  },
+  {
+   "path": "kraft/kip_853/kraft_kip_853.tla",
+   "bytes": 53643,
+   "blob": "9274f3bbd9f6ce6d0ef2969d3952c6872f562609",
+   "sha256": "0ce89f7e9d8c4a1bce2e0dadc381ae0cc9574706137bf31051de0f40012b92cd"
+  },
+  {
+   "path": "kraft/kip_853/kraft_kip_853_functions.tla",
+   "bytes": 19380,
+   "blob": "e502bee8d75c60b6d30e2813974fd4f367565966",
+   "sha256": "7be3725b509b5bd1186c03fe4963ca541d8ef56daa2df8520ef95844ea602652"
+  },
+  {
+   "path": "kraft/kip_853/kraft_kip_853_properties.tla",
+   "bytes": 5672,
+   "blob": "c343f3336df32d4f33415d8e5b1ce3f728bae788",
+   "sha256": "620d4bd7e1b598706425a9e07c749443b628b5f3f115cc67e202ccce44af100b"
+  },
+  {
+   "path": "kraft/kip_853/kraft_kip_853_types.tla",
+   "bytes": 7231,
+   "blob": "8d405c030ba1042187f4bbf576fa8466de814dbf",
+   "sha256": "90f75016356ea7a2f8d644a9cb18a38a00cbd18ee6be93fe663e04dd3309b304"
+  },
+  {
+   "path": "kraft/kip_853/model_liveness.cfg",
+   "bytes": 1793,
+   "blob": "8c608fbe623088d970a21f7cf88de08f6965408b",
+   "sha256": "5250bdb1a8f4d56128ee0cbca544f0a862e8ea99c513a0c0df56899be5e44754"
+  },
+  {
+   "path": "kraft/kip_853/network.tla",
+   "bytes": 7958,
+   "blob": "f211cbe23bee0149a67b5264bd62101684bf6679",
+   "sha256": "caa9b127b489f44136a32a08bda1dc4243fe8a393b60de97d4b56063ef2b2d9e"
+  },
+  {
+   "path": "kraft/kip_996/README.md",
+   "bytes": 4975,
+   "blob": "c79ad352bc916f5cf86f95e995464c3eef2d01d3",
+   "sha256": "324e99ff5e4644586e8254a2628186b53975218a66665c13b0d667db322b231f"
+  },
+  {
+   "path": "kraft/kip_996/kraft_kip_996.cfg",
+   "bytes": 1792,
+   "blob": "7be4e94a148752ecf476fdc56d731c3c85c83b08",
+   "sha256": "c4e5228df1a168989aa665db382bdd63ff1a6014200513cb661e062a286c2e5c"
+  },
+  {
+   "path": "kraft/kip_996/kraft_kip_996.tla",
+   "bytes": 58286,
+   "blob": "67ed49fd794672c521ee3476c5dead73ea396503",
+   "sha256": "87f9c5d5849195a7f4308f8181b2281a9e5d72dbe689d0a0a1b0b72838eb4a4d"
+  },
+  {
+   "path": "kraft/kip_996/kraft_kip_996_functions.tla",
+   "bytes": 22492,
+   "blob": "2a75ebfc37f5093932899f4603b3184bbdfce056",
+   "sha256": "72b254e89eaa0227a134d71233563f6dd4f8f34bfcb4983ddb51a3a0b7214585"
+  },
+  {
+   "path": "kraft/kip_996/kraft_kip_996_liveness.tla",
+   "bytes": 4818,
+   "blob": "131a14460050e3c9e73900ee0da9564ef130ecf5",
+   "sha256": "76726901173d6acffa43be0b4006ff63775370cd028f392f5d71aff501c2c4ed"
+  },
+  {
+   "path": "kraft/kip_996/kraft_kip_996_properties.tla",
+   "bytes": 6760,
+   "blob": "b0f083d30f9313e987b767848f0725fbe9001e83",
+   "sha256": "ed8000ef9dd1262655efda56449f609618703df31d00375bf7cb6c1f52f2ab9a"
+  },
+  {
+   "path": "kraft/kip_996/kraft_kip_996_types.tla",
+   "bytes": 7506,
+   "blob": "6f6882c97294b9c47c6981d0aa0cf81d55edf7c8",
+   "sha256": "fbb189bd4f06756c180a8fb743adcf6cd35585184cea70ed65b00e58551508d8"
+  },
+  {
+   "path": "kraft/kip_996/model_liveness.cfg",
+   "bytes": 1894,
+   "blob": "98337b1b116442ff2d36eba4f39f4081a58b5f28",
+   "sha256": "3de24e3b89db9468dc390f2ddd70bd6a7f47fedc0b7ba3680690b0ed4507030e"
+  },
+  {
+   "path": "kraft/kip_996/network.tla",
+   "bytes": 8277,
+   "blob": "4201b6d9bbd6236ff638dd7932ca7ac60c9a5727",
+   "sha256": "29e38f6c9cfb0a275581452c330e82f25a75f86fea1437eca52d4863c64a01d8"
+  },
+  {
+   "path": "transactions/diary/01_InitPidRequest/tlaplus/kafka_transactions.cfg",
+   "bytes": 1500,
+   "blob": "b8ad5c74a4ffef24af156edd040fed6d0a774b27",
+   "sha256": "df49d149403019a229cb9076903a1163f6ba7760863e9a2668d22ca899c77b33"
+  },
+  {
+   "path": "transactions/diary/01_InitPidRequest/tlaplus/kafka_transactions.tla",
+   "bytes": 19200,
+   "blob": "8513d83acb602c24c1087419c944c264bc69195d",
+   "sha256": "35853275071dbb07d41892698705e84f7e33bf4200f5cdfa5386bb5a012d34d1"
+  },
+  {
+   "path": "transactions/diary/01_InitPidRequest/tlaplus/network.tla",
+   "bytes": 2275,
+   "blob": "7fc1ca37f3172c9703f89cbf9028fe8cdf5fe802",
+   "sha256": "18d6ce71794042603eb558a0fa4317759bb7dce65052f107e7fb520f588db988"
+  },
+  {
+   "path": "transactions/diary/02_AddPartitionsToTxn/tlaplus/README.md",
+   "bytes": 4162,
+   "blob": "7d94902649565d4f341fe448a8428652aeb69c46",
+   "sha256": "14f00dd4325b968b4f593a4706b9f65438fbb168dc6bb99c1519c5a57efff7c0"
+  },
+  {
+   "path": "transactions/diary/02_AddPartitionsToTxn/tlaplus/kafka_transactions.cfg",
+   "bytes": 1833,
+   "blob": "e3cb1bcaafcdab25e0461a67011d0a1debd8f2c4",
+   "sha256": "a3b71f039df2e58fa28f32295086d8080c8d61273f281bf8fe70862aab0f5491"
+  },
+  {
+   "path": "transactions/diary/02_AddPartitionsToTxn/tlaplus/kafka_transactions.tla",
+   "bytes": 46753,
+   "blob": "6e2ebcb469b9327ff44f1aad96a75334ce2f2cb6",
+   "sha256": "f50fa1cdb16fb2d3799c2efe0816c09fde4accc9016db35ec4aabbf4fd8271e3"
+  },
+  {
+   "path": "transactions/diary/02_AddPartitionsToTxn/tlaplus/network.tla",
+   "bytes": 2250,
+   "blob": "d1f221fa8aca7c1d1cf2174c5dd63a672dcff8eb",
+   "sha256": "599da309c074d91db377e74c0fc1042f9b22be97f3e301c6f33ea81ce4611c5a"
+  }
+ ]
+}

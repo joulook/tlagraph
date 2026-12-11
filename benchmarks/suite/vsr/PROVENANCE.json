@@ -1,0 +1,98 @@
+{
+ "id": "vsr",
+ "upstream": "https://github.com/Vanlightly/vsr-tlaplus",
+ "commit": "7566e8af7bb4f5e323bb5601340c7d8192a1fab8",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 335691,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "blob": "fea7fec19e6939498500e44706ab9c536432e087",
+   "sha256": "b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7"
+  },
+  {
+   "path": "vsr-revisited/paper/VSR.cfg",
+   "bytes": 960,
+   "blob": "32afe3204c92c8c74dc47ad49a7e3fc8c3cf757a",
+   "sha256": "92fd4d7fbae5eb6ffbfc287fba51a0815e5007ad92b9f95b8cae1c5f70024f01"
+  },
+  {
+   "path": "vsr-revisited/paper/VSR.tla",
+   "bytes": 39405,
+   "blob": "235ced1e53dc7f60adae6923cee1f0bc1eab459d",
+   "sha256": "f37efb7b055316624c885e2805550097fa609864b1b7a782279c189f8e2dbf22"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.cfg",
+   "bytes": 841,
+   "blob": "b0f441cd00b375c34421aacb4d79969ec4100d4d",
+   "sha256": "59954975d34d3225b850d1bf5bde672f657c637a6860296d81274ec60a93ef42"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla",
+   "bytes": 30466,
+   "blob": "83c8e1143ccce12b8dad95e44190daa3b0c60c8e",
+   "sha256": "8aa50be92fb2eec69bce94be3fce38f66b9dd2838bf915fc5015d76e512cfb01"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg",
+   "bytes": 881,
+   "blob": "acb3790d66063767c2492a174ae396793444e07a",
+   "sha256": "5f2d71c29ed701a2e0cd081f211efb3e643a33e83b6e2209ff2473b5444d7f33"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla",
+   "bytes": 34223,
+   "blob": "054e0a16867346467f824429c9019f065a1b79e5",
+   "sha256": "86e148c56c1e647394a05558c61b11eb49cc5ecb5c00cd244b1adf1603c918de"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/03-state-transfer/VR_STATE_TRANSFER.cfg",
+   "bytes": 1002,
+   "blob": "16bde545a29cfa3c8133fefb9150bd68496b7a25",
+   "sha256": "8daebd611062235d7b089668f11cda2598eea5f399468bab0804f0eac1b2dda0"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/03-state-transfer/VR_STATE_TRANSFER.tla",
+   "bytes": 35778,
+   "blob": "11767b368e6dd305c70bc127fc880adf4c22aa35",
+   "sha256": "e716e3e04a9f9284d9e2df039271a37d4974c1d32d19dbe54a8da5de46331eee"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/04-application-state/VR_APP_STATE.cfg",
+   "bytes": 1021,
+   "blob": "e94178812ace9b3e14c36a03032f4a7be4362462",
+   "sha256": "dc55569f69ff30c93127fddb6ac1b6d19c86b16a35d281b3c0848d9de683b4fa"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/04-application-state/VR_APP_STATE.tla",
+   "bytes": 38820,
+   "blob": "91dfda9fe97fb874ec4bc518dfa6f40c3f00ac16",
+   "sha256": "6ef22989c86c9d5bb9c9c9829a09e9ee0e035c75e7b894c0bc6dbeba1f476bb6"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/05-replica-recovery/VR_REPLICA_RECOVERY.tla",
+   "bytes": 46403,
+   "blob": "46a73548915d0ad055fb03fb0aa615f17c972b35",
+   "sha256": "484b2a39d1435b92c56c8649d5025d143a22c3c95f29572f88282209bf32224d"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/05-replica-recovery/VR_REPLICA_RECOVERY_ASYNC_LOG.tla",
+   "bytes": 47863,
+   "blob": "8465d0ac9c497d945f9454ac003a37aa77e5d506",
+   "sha256": "67887236d98225d062fdd4957ce0ea51efc6407d6feb2ca23246a9d67b4b6590"
+  },
+  {
+   "path": "vsr-revisited/paper/analysis/06-replica-recovery-cp/VR_REPLICA_RECOVERY_CP.tla",
+   "bytes": 56956,
+   "blob": "23606a152955a3f04f5c57398bf2f0368867d3a1",
+   "sha256": "65b2de4f700c0b9a39c6164b65efd67929700f6b59ccf84d758cee5102a93360"
+  }
+ ]
+}

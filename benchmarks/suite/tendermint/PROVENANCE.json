@@ -1,0 +1,92 @@
+{
+ "id": "tendermint",
+ "upstream": "https://github.com/tendermint/tendermint",
+ "commit": "9d1be86031365f6f56668d2f5f0e7312eb8fef62",
+ "root": "spec/light-client/accountability/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 77827,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11358,
+   "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n4_f1.tla",
+   "bytes": 747,
+   "blob": "7a828b49864a9119092bf80cc3a86d24706f27af",
+   "sha256": "e4de0c647eaf5ec5271797110ac99f54c5776ed443a02611612abc5107229e5a"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n4_f2.tla",
+   "bytes": 746,
+   "blob": "893f18db6347514ce3af6e7f820178806222db69",
+   "sha256": "061edbe0df35b77e95ae4601110e1d6b29d21e823f639fd79c2ea02796817e03"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n4_f2_amnesia.tla",
+   "bytes": 1195,
+   "blob": "434fffaeb4e86e34ce505922c8bf3e70dfd08c1e",
+   "sha256": "250d420ca7ff8c5859c7cd639e3a419c541948dad7d8cbd919796327cd130145"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n4_f3.tla",
+   "bytes": 746,
+   "blob": "b794fff5ed13f89ea783029df9cb971ef855f125",
+   "sha256": "8d3e1a1c3bde53d9335b25418f729a3b8cefb7158e74a773707b9945bd464cf1"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n5_f1.tla",
+   "bytes": 752,
+   "blob": "d65673a58d71ab6216f503ec01b5673750679a72",
+   "sha256": "c2fc668e6e25244fffedbb4421cf03377fdd986c9e6a0830cb4cd6ee9f0ea508"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n5_f2.tla",
+   "bytes": 752,
+   "blob": "c19aa98cc67ee385cdab4369a290ce83253a7b3d",
+   "sha256": "1446099b5825e3de54b146c0fdf8ed7413bf2fc9387ba238381951178f0b4a2f"
+  },
+  {
+   "path": "spec/light-client/accountability/MC_n6_f1.tla",
+   "bytes": 759,
+   "blob": "2e992974f5171a168b8dac9150c02537ae6f4609",
+   "sha256": "b90488f9928d6b6d3a7cafbdaf211f09a6a9d5fcae8fc2fbce4ca63374b1ab41"
+  },
+  {
+   "path": "spec/light-client/accountability/README.md",
+   "bytes": 23319,
+   "blob": "bb872649bb93594f41ddf660f47c2578cc344697",
+   "sha256": "99ab91702227fffdcada594d8de9b5270df42e18f08adf5b3c77498dd684da8f"
+  },
+  {
+   "path": "spec/light-client/accountability/TendermintAccDebug_004_draft.tla",
+   "bytes": 4070,
+   "blob": "deaa990ea3905f4b44c7d24fe7b293b770d9634b",
+   "sha256": "a2c5b5233e9740f3d8d4f1688764598b2da9f464d90b7afbe040a272529cd822"
+  },
+  {
+   "path": "spec/light-client/accountability/TendermintAccInv_004_draft.tla",
+   "bytes": 12988,
+   "blob": "5dd15396ded51dfa6f49517740eec6c1ccf7ceb7",
+   "sha256": "338d5c6708a2331fb2dd6f24788a7514d7b3f9e829d1b770a522e8eb4a359ada"
+  },
+  {
+   "path": "spec/light-client/accountability/TendermintAccTrace_004_draft.tla",
+   "bytes": 898,
+   "blob": "436c2275a65f89ecb8f146ad098b8d6005cdb17b",
+   "sha256": "3d7ba4962af41853762a65da5f71ceac4b941a82b73844eaa61d2888a2b269e6"
+  },
+  {
+   "path": "spec/light-client/accountability/TendermintAcc_004_draft.tla",
+   "bytes": 19497,
+   "blob": "9d3a543d4efcbe1a5557a51a1dbce9b37ef63132",
+   "sha256": "36ebb3658b5f0761ef68046d40cdd5219f9f75565cb616e09e90a8bbd392ca90"
+  }
+ ]
+}

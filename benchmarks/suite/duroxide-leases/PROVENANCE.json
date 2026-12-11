@@ -1,0 +1,194 @@
+{
+ "id": "duroxide-leases",
+ "upstream": "https://github.com/microsoft/duroxide-pg",
+ "commit": "e54e7cdf62a38a0740c62e336207702777783635",
+ "root": "docs/tla/",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 38265,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1099,
+   "blob": "0b9bc49b4d7e53a43010a1aab0f5826a02e7bee6",
+   "sha256": "4a9d3c8af5d440d1d62ec16a3e54f8d165e9bfe4ab7345a37cec0c4831db7e25"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/LeaseProtocol.tla",
+   "bytes": 19300,
+   "blob": "09037a2f584661d354e849ed5bceca33470b79c9",
+   "sha256": "f51d3b3a722a06714b04d36939b030dcc13d5a89ca386427a0a57ef2ee4bd185"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/LeaseRedelivery.tla",
+   "bytes": 984,
+   "blob": "8cb778ff467e3677270be41ac68c93f7c7635c71",
+   "sha256": "77e4bdf7a2fe660a2cc87e874580e8e8c7fca7e1835f5e74179a277c53d2cf6a"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/LeaseReleaseRace.tla",
+   "bytes": 665,
+   "blob": "80a32d28adaaae80e95cf741807e3b51bb962017",
+   "sha256": "f4d5dd41ab7a5442791d1d2785b0792a401fe961f3c4f28eb8f9ceefe4cc3ed3"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/README.md",
+   "bytes": 8269,
+   "blob": "dac825acb11e1cb1a9ffea5c1d72bc0ff8c97dd4",
+   "sha256": "22f23a7ed3b6362c6d2b0f73f8f4681026e591483b8835aebf25e7554aa2e2c2"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-abandon.cfg",
+   "bytes": 452,
+   "blob": "574cade1179c14fbf2d2883f48606ef2e3d5e053",
+   "sha256": "dc5edf6a10e9a39543040322f613344b2ac6cdea8e424adcfbd6ab9775d24698"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-deadline-publication.cfg",
+   "bytes": 283,
+   "blob": "daaf877a81bef57154ab9473c5a6b4d73e24ce1f",
+   "sha256": "8d84ccd69ffd87f7df3f7a001fb8ad961696a4e0d0d3b0c93e31600531da5af9"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-redelivery.cfg",
+   "bytes": 416,
+   "blob": "345f0dd7725eead8d0164a9ecc04680bda426501",
+   "sha256": "050f04eb0035bc0e18fadf4d5bad005370d9edfa7bfdc63deffbacfa314f4ef7"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-release-race.cfg",
+   "bytes": 404,
+   "blob": "b7aeab581687259de52fbb4752b792406bfa7f29",
+   "sha256": "6d8a2c53b539f0ef1ed3ae4f7270bad62bd3b84c3880d976259e139ef4b2f61c"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-safety.cfg",
+   "bytes": 448,
+   "blob": "d5adabce420049907991081f8d1047960b8c3680",
+   "sha256": "f023559ee1749180bb4f30e606f2173fa7a2ff5e614b3a52ed5e64cf227d2244"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-strict-clock.cfg",
+   "bytes": 279,
+   "blob": "a6263f2e95becfd75e18e501096e549966e37c0e",
+   "sha256": "dd8bd6a8d16aff0d6be8b906e45a08d8c3965abd7c28d9babba74020e84d4195"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/FIXED-strict-validation.cfg",
+   "bytes": 279,
+   "blob": "71c72243ef24414670bc1337631cc7e3cc9a413a",
+   "sha256": "c4de96c8db489b43f46cd7d4da437e53ee7330c4db68da5f14c56d18e49e5d1a"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-consumption.cfg",
+   "bytes": 276,
+   "blob": "6edb9309d0b64f6f53562ae2ed81c6fdd5f109ea",
+   "sha256": "0de27e294ee77647d8e9f490723bb25dfce1296943fdb221bbdb6fb267cdd81e"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-deadline-publication.cfg",
+   "bytes": 282,
+   "blob": "b037dd0d4f4ea15a48199d836ce2ebfdbd3e9071",
+   "sha256": "c6561884755f4a733e6478b4b7b512e0021efff34bc9afaf83a25e7b5c34c65a"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-deadlock-abandon.cfg",
+   "bytes": 276,
+   "blob": "bed01caf1d6d614410d0dc6f37013a2ef4ab2bf6",
+   "sha256": "725d236304813e037ad1f295f94884f4e0d7d87040e01f0635fea1b56322b684"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-deadlock-ack.cfg",
+   "bytes": 272,
+   "blob": "851eac66a48e931b8105b0c4f7e559ec4a8a67d6",
+   "sha256": "0ec6ca492ec851821f3ba15167d101a4194edc9db4e5d0ecfae3c35fc7bd943a"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-deadlock-fetch.cfg",
+   "bytes": 267,
+   "blob": "4eca12ffbab87215717b7a07c2877d994f3c4b2e",
+   "sha256": "19f1adf9381e4691b94bdc5bfeb84716c1442eed0d5272a8814e5b899992be74"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-redelivery.cfg",
+   "bytes": 311,
+   "blob": "28c2f44a3506ba611c11b088e69707921151b960",
+   "sha256": "a21f34333af45ab96132cfe696d46b40d66c05113199b781047775229342465f"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-release-race.cfg",
+   "bytes": 286,
+   "blob": "e2135f80355d8b6987711a2894671ddaf924da5a",
+   "sha256": "78dcc3e6ea1f670ad9a0c045539f1fc122e8f46cba9580642a02a2aae18e79f5"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-revival.cfg",
+   "bytes": 278,
+   "blob": "095077a5ca7aa80243386e0c86a02c3885cf0c2f",
+   "sha256": "89635efcfde235884b7f9279e4a83ba75bcdaaeb5697d27cb8ff96fe0be9471e"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-shortening.cfg",
+   "bytes": 267,
+   "blob": "4035e267680f9c834e169bba0ffd91056cb663f0",
+   "sha256": "ca8424cfb50c686211236ae8941b50b30c28f7ada0cb1935847ca554b1f222d6"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-structure.cfg",
+   "bytes": 344,
+   "blob": "f3b064b09cb7a72d1727f78c1ccac5c27234b618",
+   "sha256": "ec66cb42136da73598f11df7f1225e9991f391b1573cbccb4ecd1e3e58f6a404"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/MAIN-zero-skew-consumption.cfg",
+   "bytes": 276,
+   "blob": "0e47a8c1c27a6e843775a9c3600574d67819ebf9",
+   "sha256": "5ecaecde1e3a3f7e6376fd6712f033c4b3d534d8efc9366edf946b70462dc332"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-abandon.cfg",
+   "bytes": 440,
+   "blob": "a95cb3c85a7dbc5328e1f9329268a93fc45896c2",
+   "sha256": "c91aac7a9b2787f23fb1591e7bc083a2debb1b81ea605aa4207df386b0c4e782"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-consumption.cfg",
+   "bytes": 276,
+   "blob": "cd5d00528adc1d3a9d092d298de2cedc09f1ac95",
+   "sha256": "b34a9d3e18b57f939462fcdbc2effd75e1c7bbfc78caf969490fd7b104532c6d"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-deadline-publication.cfg",
+   "bytes": 282,
+   "blob": "486cc47993669b7f7b10ee5ab2bde2b511688584",
+   "sha256": "7a3e2819016041f14563dc146a6d8261047c9cf67bef849dc0edee965b4199c5"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-redelivery.cfg",
+   "bytes": 311,
+   "blob": "d43129071527ef0bc5351e9e9d0f04f9769ead24",
+   "sha256": "7f2288fda21d5c16844955517b0cf1652015023872f96fd0d446d67b87abfc7d"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-release-race.cfg",
+   "bytes": 286,
+   "blob": "a866b992d8de69d40d2a79b3479d278b3be752c5",
+   "sha256": "68f8851524d1a87e75c582308dbb6e3f3018514ec4c7d26c288fb37545a422fd"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-safety.cfg",
+   "bytes": 379,
+   "blob": "19dcdadba9040bb82e636298ac62cd2eb702ab3d",
+   "sha256": "237db388e153a70dfd8dc4cd549fd31044c2cb6f35bd4212aea17993198b3f58"
+  },
+  {
+   "path": "docs/tla/orchestration-leases/configs/PR43-strict-validation.cfg",
+   "bytes": 278,
+   "blob": "d856c31b33231f7f3085dfe81157f0adcdd2d4be",
+   "sha256": "29042c39829e40443ebd8105b57680e259596545c825716218702f5f4f4b5568"
+  }
+ ]
+}

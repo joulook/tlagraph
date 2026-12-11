@@ -1,0 +1,26 @@
+{
+ "id": "epaxos",
+ "upstream": "https://github.com/efficient/epaxos",
+ "commit": "791b115669fca472d3136f6a2eda46c00b3f8251",
+ "root": "tla+/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE (Apache License 2.0, Copyright 2013 Carnegie Mellon University)",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 38222,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 600,
+   "blob": "0e66727190a9e9d24a3cfe7f06c5389cb8c3923a",
+   "sha256": "c8e80286d1db532312e8d662a0945d6392299032567253617b827cf47bdd02c8"
+  },
+  {
+   "path": "tla+/EgalitarianPaxos.tla",
+   "bytes": 37622,
+   "blob": "e655793532750a22ee6c7e688bf8612cfb1cd703",
+   "sha256": "ab2b9a46c4bd76ec4c80230778e8a83796b421170a1b015da85f36aa304df6a4"
+  }
+ ]
+}

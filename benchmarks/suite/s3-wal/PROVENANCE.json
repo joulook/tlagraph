@@ -1,0 +1,266 @@
+{
+ "id": "s3-wal",
+ "upstream": "https://github.com/Vanlightly/s3-wal-collection",
+ "commit": "35fdc537af4d226f43b4574cded1764375f264ac",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 439899,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "blob": "dbf57382a8afedcc4d2d587cfb1e3b2fdcd99734",
+   "sha256": "19a004eec80f19e3f6db6ef65806a64c85b3befaed40e2c86c12772b2ce5c97c"
+  },
+  {
+   "path": "chroma/Wal3.cfg",
+   "bytes": 1092,
+   "blob": "6331e2872d6d54b70cd6b7e96d2324d69d8a8025",
+   "sha256": "fffe9fe6588e317ba8e6c592af5c3e704c21ec249274185df49a66f8283de8e6"
+  },
+  {
+   "path": "chroma/Wal3.tla",
+   "bytes": 1608,
+   "blob": "ce437c81a6484a81f5683e5c544cff47782e2f35",
+   "sha256": "7135381b3694bff589a815e094be46f5b19640658e1a1c5722833d5b8af0594f"
+  },
+  {
+   "path": "chroma/Wal3Common.tla",
+   "bytes": 7714,
+   "blob": "e8c5b3e6c0ffc65c557ffd94e37b48641600ad4c",
+   "sha256": "3b569901d6990c884e17a806d1411cf987ac20a280038cc36d526da3841876c0"
+  },
+  {
+   "path": "chroma/Wal3Compactor.tla",
+   "bytes": 6512,
+   "blob": "9518cecaff5ba3a954d82d8fe2a586ba45213ac2",
+   "sha256": "355ef1537c9916994cd5ab3e43970aabe972cb975324463eba86e0b1427433eb"
+  },
+  {
+   "path": "chroma/Wal3GC.tla",
+   "bytes": 14532,
+   "blob": "1d5293aa65bf972a72e724f6caef5f68685198ce",
+   "sha256": "31e06fd296d6437675370c1d57741e2857938bc8faa6ac2726efb9f826be819a"
+  },
+  {
+   "path": "chroma/Wal3Properties.tla",
+   "bytes": 4103,
+   "blob": "e7057690e8b370cbceb58d0eb06d69b272583b34",
+   "sha256": "9a7f4e6e36685cb49c47f6531fb0b250be779fd350ba8bc400cd04e87ecc696c"
+  },
+  {
+   "path": "chroma/Wal3Writer.tla",
+   "bytes": 9409,
+   "blob": "d8160367ac36f9fba51006b26a8adf50d27867f5",
+   "sha256": "3051ae7862dfe55f06b910a45c54bce3facc54d07f32de723859715efae061d2"
+  },
+  {
+   "path": "conflux/Conflux.cfg",
+   "bytes": 1646,
+   "blob": "02035ed4785c0164d6a594ae06b368a3c68e3eb9",
+   "sha256": "2b283a3464715d9584d5beb9238ef0deddf2b0bd15e5355273587a3b9940b299"
+  },
+  {
+   "path": "conflux/ConfluxCheck.cfg",
+   "bytes": 1122,
+   "blob": "688c2593bfebfb22ec5d157437818186f1ee2fc9",
+   "sha256": "caeaf0db878060aa02798c7ecfa38440734aa22af6d2fbc4877a2f68bc95f6d9"
+  },
+  {
+   "path": "conflux/ConfluxCheck.tla",
+   "bytes": 805,
+   "blob": "7bbd7ffd8d80ddf19d4f0afaf35ea530bf164043",
+   "sha256": "cb0d8994dfdaf6baea8d7c8c4c6275d82c4486ed7afa0b0746a4e7c5430521df"
+  },
+  {
+   "path": "conflux/ConfluxQuick.cfg",
+   "bytes": 1539,
+   "blob": "c2bc26558172a3db4a7feae751d8eb89dbc6fd8b",
+   "sha256": "a8504051471651737212002007c8d57a348384554284e658875f7e357fb16198"
+  },
+  {
+   "path": "conflux/README.md",
+   "bytes": 2507,
+   "blob": "d87ebac0b77493743d54e8a7f7e470d29c363516",
+   "sha256": "329b3447aead440c4ef02e63812cf3ce72fa75b41a16ee14e7068a26c78f29cf"
+  },
+  {
+   "path": "conflux/spec/Conflux.tla",
+   "bytes": 3796,
+   "blob": "745621a7dbc3639942eb63152745e670a8c06108",
+   "sha256": "28ffc2f68399fa2dbb88011d4de63786b062f9743d605b20a85ae5196c02e434"
+  },
+  {
+   "path": "conflux/spec/ConfluxAppend.tla",
+   "bytes": 8351,
+   "blob": "ed4166e333c10f400adfdcb7df502c78e248208c",
+   "sha256": "d664d8ab045f7c22349603dad9ad28e04f156e8b577fbfae47f058fb9d9ac2ea"
+  },
+  {
+   "path": "conflux/spec/ConfluxApply.tla",
+   "bytes": 7954,
+   "blob": "0c7f6296e8fa25a2ea83fce67bcbc7da5d894ff7",
+   "sha256": "65a4dfd9e293e41b110df5ebb2f1995cf138c3af38631043a7090c46dcb4afc5"
+  },
+  {
+   "path": "conflux/spec/ConfluxCommon.tla",
+   "bytes": 9856,
+   "blob": "d75a3974507aa5d8725778ae84f249110942bb01",
+   "sha256": "77130122021179316a2ca0642a2fff08c631b3cb06ed33576f490e8945cd602f"
+  },
+  {
+   "path": "conflux/spec/ConfluxGC.tla",
+   "bytes": 4239,
+   "blob": "0b1f4bd501dde31e780f6f31d707debcc810ccc3",
+   "sha256": "b5b30091a11ae0e112a3094938474907b390dc764b5af701589a5bee99fa8bc8"
+  },
+  {
+   "path": "conflux/spec/ConfluxProperties.tla",
+   "bytes": 5350,
+   "blob": "abae6e45795af76e1455a729504d986d72659ba8",
+   "sha256": "32806e640d39076181b06140e185a7ce56a9005c8875e0269f29ec0d374b7c24"
+  },
+  {
+   "path": "conflux/spec/ConfluxReconf.tla",
+   "bytes": 6538,
+   "blob": "3e8eb67491ee788a82dd95bd6127e976416d9f18",
+   "sha256": "f2900323499031589178883e04cf73005191697e59369bd11aca3fa78ca06785"
+  },
+  {
+   "path": "cursor/Continuity.cfg",
+   "bytes": 1020,
+   "blob": "89c85aed4447fb410bfda5d5190f6051af8691ad",
+   "sha256": "fe323da57a1d7a0a8013edc695549afa8cda55d21802399fea1c3008168de88b"
+  },
+  {
+   "path": "cursor/Continuity.tla",
+   "bytes": 25037,
+   "blob": "c5dc93138dba6ca7371fcc911664db5f425c26ef",
+   "sha256": "6f0e18da3c19e9c5af79a68bc63963f8664265d0333bdb0dc11b3ce3bb1ca10c"
+  },
+  {
+   "path": "jay-jamieson-objwal/ObjWAL.cfg",
+   "bytes": 918,
+   "blob": "2ed7c42bf015d045771fbe548cebc719af85f411",
+   "sha256": "670a85b541625230a53cb1e4838f64dfa169e0e9a4a2cbf6851bbe3202533a44"
+  },
+  {
+   "path": "jay-jamieson-objwal/ObjWAL.tla",
+   "bytes": 24043,
+   "blob": "d7712a67a2c7cb4f233de04dda47787c399578f9",
+   "sha256": "7c893a0e378c41d24d5ca3aea7f1b1fee608a9aa48c825d5a6ea32a26760aa61"
+  },
+  {
+   "path": "opendata/Buffer.cfg",
+   "bytes": 1101,
+   "blob": "48da00c769c28bcec75df4bb4a83131585d1731a",
+   "sha256": "5a123171e7de7c2a1590040b564711c5c9fe22add55e1aa5be92c7733f55a301"
+  },
+  {
+   "path": "opendata/Buffer.tla",
+   "bytes": 19086,
+   "blob": "977783c8af56212b49642b328455961a2d7ace3e",
+   "sha256": "54c25db308ad2f6c9b60671607668301f10fa79170d085867975d6eff75f0ea1"
+  },
+  {
+   "path": "opendata/BufferAsWAL.cfg",
+   "bytes": 938,
+   "blob": "b94c17497d6a67a4b8a876c42034995995084b7e",
+   "sha256": "96653c15ac9970aab07204668e537cef2a7a94952ad467bf57284cee1abd981a"
+  },
+  {
+   "path": "opendata/BufferAsWAL.tla",
+   "bytes": 16506,
+   "blob": "f4fe679886d80eb8a9dba69bd27b2e4e1fed5c23",
+   "sha256": "c3f5ba546c2d60efc02ac6bc233fddb45a6638f6e2385b29f095917b68e30280"
+  },
+  {
+   "path": "oswald/Oswald.cfg",
+   "bytes": 705,
+   "blob": "5b2e34d58df964117c7938a2cc80ba6b916f8d54",
+   "sha256": "3a550f4021a15bac163048f6ea0c416c7956999341955859ef277b1b8391b2d5"
+  },
+  {
+   "path": "oswald/Oswald.tla",
+   "bytes": 13047,
+   "blob": "753f1ee61c2ce2741df2c6ba1a3773b4aa1c5e75",
+   "sha256": "102b7eb1400d79e3eb09f2eb353a12314e82f4cd443933625dbcb858cc3d384e"
+  },
+  {
+   "path": "s2c/S2C.cfg",
+   "bytes": 1052,
+   "blob": "c7658534239e65534c6bf4e3c350d2cc6b0520c4",
+   "sha256": "23008ebd90a9f92de069159cfc36d635d4b3fd93b54ada60dae2890818460215"
+  },
+  {
+   "path": "s2c/S2C.tla",
+   "bytes": 41328,
+   "blob": "b761416e333b088bd91a3b3b39f9ac917570cd9b",
+   "sha256": "d726d261b312749501ca3017610bc0d3568d52b68e85e4ebcf52a5034b091ea8"
+  },
+  {
+   "path": "s2c/S2CFencing.cfg",
+   "bytes": 1154,
+   "blob": "5ed4e609fd9077243209789d52ab5bf897aeda68",
+   "sha256": "7f2d2c994421ef2f051465231c3c7bcad6248377fb0d53795e5d2a2ac4d107cd"
+  },
+  {
+   "path": "s2c/S2CFencing.tla",
+   "bytes": 42025,
+   "blob": "b5b3cf377b0306f81f9ec8af8122080a1591c1fd",
+   "sha256": "ec2330dddcc97bb9f8da659ccee4e4dbaada805128eeebe33df86f9ce9a4484c"
+  },
+  {
+   "path": "slatedb/SlateDBWAL.cfg",
+   "bytes": 1826,
+   "blob": "8de4082dd596cc43620b10232e24d620926dcd1a",
+   "sha256": "03d666d0af4def6b6e9b7ded231f7dc8d5f114ddb03ec46f45254dce70233169"
+  },
+  {
+   "path": "slatedb/SlateDBWAL.tla",
+   "bytes": 45119,
+   "blob": "0b1e4c0f04f418247620b752f65f51f389e4c051",
+   "sha256": "37f80bb106ca1e5c9981d0a91f51de4fdf04bfcbb9b6fcadfb8e7b16b463821c"
+  },
+  {
+   "path": "slatedb/SlateDBWAL_CAS.cfg",
+   "bytes": 1095,
+   "blob": "b349162ba7d2d0cb3615f9fdf9c44896f05283e5",
+   "sha256": "b6aefdd8c9d4d69c7eb423b6ec41a61e901ebd313c6683a13436bbc34d1382bd"
+  },
+  {
+   "path": "slatedb/SlateDBWAL_CAS.tla",
+   "bytes": 27051,
+   "blob": "a8cd7690c6c877391d12e07c9ff07f0426a0ed0e",
+   "sha256": "6e516fae15810f027f15e1b86e329d7ecb1b5cc56f64d7391e3f8dada5c7b042"
+  },
+  {
+   "path": "slatedb/SlateDBWAL_TLAPSBENCHBUG.cfg",
+   "bytes": 1512,
+   "blob": "036aab375d99a270816fd4016e2ce97d4c12db68",
+   "sha256": "042f97009e9f8aa28ca9a1ebbba4b365b28638a9424e956bfb26fc03ee7c87a5"
+  },
+  {
+   "path": "slatedb/SlateDBWAL_TLAPSBENCHBUG.tla",
+   "bytes": 39095,
+   "blob": "845c3f451cc46b48c256ba2452d65af62529e7cc",
+   "sha256": "23c2d9505b777a2d4fdae08c0565c4e6a9ff0955ebf81117eb44ce5babcf5364"
+  },
+  {
+   "path": "walgit/Walgit.cfg",
+   "bytes": 736,
+   "blob": "acfe1917a77271f19855221be880dcdae8c57f16",
+   "sha256": "d3592528f6365bc5ee56c9416ae6d462d58879b5d07ef266170d24d4988b9a63"
+  },
+  {
+   "path": "walgit/Walgit.tla",
+   "bytes": 35760,
+   "blob": "1e14feee30f22c1eaf13c19ac18fd23c3912dbcb",
+   "sha256": "4415415691de790503623b6acda9c839ddc7677364aee248b5885f1843edc039"
+  }
+ ]
+}

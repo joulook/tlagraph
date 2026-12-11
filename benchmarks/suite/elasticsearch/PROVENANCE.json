@@ -1,0 +1,50 @@
+{
+ "id": "elasticsearch",
+ "upstream": "https://github.com/elastic/elasticsearch-formal-models",
+ "commit": "ca30663506a7e18de9d23fabbc70a369903d7c98",
+ "root": "",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 147401,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11357,
+   "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "path": "ReplicaEngine/tla/ReplicaEngine.tla",
+   "bytes": 56556,
+   "blob": "5e5fcbc00ec6fc72b47f523157a13c406a4a695c",
+   "sha256": "4b4b9f776aba222906c56d09c3e25548fd3c2d265b88cf1c84a94b85777e4fc2"
+  },
+  {
+   "path": "Storage/tla/Storage.tla",
+   "bytes": 8248,
+   "blob": "8f338a0bb62cd24cec33bd7ac755274134d23c1b",
+   "sha256": "112c884d8d6e38fdd7ab964154b2898fc010f722f51eb6ec1da8a9e7e6b2990f"
+  },
+  {
+   "path": "ZenWithTerms/tla/ZenWithTerms.tla",
+   "bytes": 16957,
+   "blob": "418afc120ced43bae66764f38e3167d787366365",
+   "sha256": "f28e22c621c0518e3e0923f50df8a0b4acebe8925d52f92b3ace4245f880f537"
+  },
+  {
+   "path": "cluster/tla/consensus.tla",
+   "bytes": 13476,
+   "blob": "cca95c899d84a57c8667c681d6a8f3f5d141e96d",
+   "sha256": "b83e72d5324b2456f89dba76c3634a70eaa1a32286189d0608e67ede6f8e65c9"
+  },
+  {
+   "path": "data/tla/replication.tla",
+   "bytes": 40807,
+   "blob": "623f26d43cde2e4b19a5b369e89df8872dc359c7",
+   "sha256": "882e183b5ea92bb7bb5c21d7784a90fb9461599b64b74662e59ebf95fd3a99f2"
+  }
+ ]
+}

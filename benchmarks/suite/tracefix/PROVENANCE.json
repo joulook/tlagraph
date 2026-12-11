@@ -1,0 +1,158 @@
+{
+ "id": "tracefix",
+ "upstream": "https://github.com/Sensing-And-Reasoning/TraceFix",
+ "commit": "36b4bd108fcd74f7efb17613aebbe3fdf55499a9",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 604396,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1104,
+   "blob": "b548856319250458175d952ad85cf3afd967405e",
+   "sha256": "fb02fc9d3cf828d0d09e37b3a7a068502d5bf4788dc4baba999b86807f045a9e"
+  },
+  {
+   "path": "examples/2pc_minimal/Protocol.cfg",
+   "bytes": 203,
+   "blob": "ba517b2ee5c8772c27a18518664ab0ac480a759d",
+   "sha256": "a85b22947913bd3858fe0a48eac492b58b7992fbd8241703d316297a6b9ac6d5"
+  },
+  {
+   "path": "examples/2pc_minimal/Protocol.tla",
+   "bytes": 3427,
+   "blob": "523141a6aa98f238a86b70a5cabeda6dc86a5182",
+   "sha256": "4f128e78f95ced46349d64575f16a062d63da8e8a1111f65be2284ed964c7fba"
+  },
+  {
+   "path": "examples/2pc_minimal/Protocol_translated.tla",
+   "bytes": 14923,
+   "blob": "2fb0f430041f14de64050121715aa8e64c31ad6e",
+   "sha256": "8e3696945303c40724ec798a7baf4733348578fb080949eead6df13c1ad357ed"
+  },
+  {
+   "path": "examples/2pc_minimal/README.md",
+   "bytes": 2047,
+   "blob": "0a0806e1d265af823c6bd9f396aebac24a1f71e4",
+   "sha256": "df6fb1e39b7ed3c1f66c43eba215edf1c60d9753f9fab7005b094d5e4da560ab"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/10E/Protocol_translated.tla",
+   "bytes": 14393,
+   "blob": "9156ca8df591cc207a2bb0c3b043178052343b5a",
+   "sha256": "873ebd0d9528ebaad1a958ebbac3be4947b8e84d0c72ba35f5e043a1c04e4cab"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/11E/Protocol_translated.tla",
+   "bytes": 15152,
+   "blob": "429dd9959739ff39f025820d263e5da49bed1d37",
+   "sha256": "fc7486aabc3d8d07e23826ceb508f777b50ee8904b664ea841cfc61023f961b6"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/11H/Protocol_translated.tla",
+   "bytes": 70586,
+   "blob": "f47cf99f315af97ee2e5cb2c99c0ece50b603698",
+   "sha256": "b12b720a801f9aad72d9a9555b0afaec88adee018babf7271777bae621b33d38"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/11M/Protocol_translated.tla",
+   "bytes": 91490,
+   "blob": "49eff365bae459f0cd3fc511b193e3abef067fde",
+   "sha256": "cceed62d5786999144a2e55b7ee6a23aa044785cb106981fb88356dd15903f01"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/3E/Protocol_translated.tla",
+   "bytes": 18731,
+   "blob": "726e977b8b93d658f27af6b574544c161e119bd1",
+   "sha256": "ff44b191102181a479d1bfde221c87058d6c2612f463d0c83ce8f6ad8413c78e"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/3M/Protocol_translated.tla",
+   "bytes": 55417,
+   "blob": "a8d72a236675a6057f21bd558e9ada1509004ec8",
+   "sha256": "88e9fba5ce842d8efccc4e5e13b88da54bc22b1a408aa36e7b20f9a2afa62397"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/4M/Protocol_translated.tla",
+   "bytes": 61655,
+   "blob": "2932d54bcf8572d223a037ed120179349d11c522",
+   "sha256": "b88ac7a962d0e1aaf40e4b0d61bf936cacb60c1a88b84de7d33fb69a98746495"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/6E/Protocol_translated.tla",
+   "bytes": 14409,
+   "blob": "af6f9a6fed78a3977e724c2e4ce536e63480499f",
+   "sha256": "fcfef5688d735511e822018ae3c2ea248ffd93124a26fcea8357cb360fb02d20"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/7H/Protocol_translated.tla",
+   "bytes": 150663,
+   "blob": "5fb56575cb6c89d2519063240c6b7f3869aec234",
+   "sha256": "d2099a89a7c483a0bc4868f120cae815f11611c6c78a8ac935c32b3320770f89"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/8E/Protocol_translated.tla",
+   "bytes": 18679,
+   "blob": "fe0a3d3d862ca5a33db5bb4323f39a19c47fd6e3",
+   "sha256": "4e5d08a101554778d430428402946cf718137b7378ce6ceb25e206cba5cc48e8"
+  },
+  {
+   "path": "tracefix/pipeline/tests/fixtures/9E/Protocol_translated.tla",
+   "bytes": 7362,
+   "blob": "6198428d2500c58901aa6c52b4d50e155c544451",
+   "sha256": "a681414bc48deb40489f5cd1ff83ecf5aca6a5ad58ab9e705bfb2599089171db"
+  },
+  {
+   "path": "tracefix/runtime/monitoring/tests/fixtures/3M/Protocol.tla",
+   "bytes": 7590,
+   "blob": "5c6c6530752e58b0cb37577bba71407ad402b9a7",
+   "sha256": "3018fcd72a1909dfd7237a89345bc61dd7b670066ab0bbee529c481e634df4ac"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_doc_report/Protocol.cfg",
+   "bytes": 219,
+   "blob": "f4c99c4a73fded881ee4a4299da274a0152a8842",
+   "sha256": "5b639960c4325d60629d0f256e9361e037b4e35afbbea5896b456ae6c898c6e3"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_doc_report/Protocol.tla",
+   "bytes": 2397,
+   "blob": "5a1450ce5d099d1343b7ae34ebeb939b8c602356",
+   "sha256": "ffca6f2e6c954ae2b54a569c2e22d2977418b2dcee7d4cfa77d523b737b13ea8"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_doc_report/Protocol_translated.tla",
+   "bytes": 11064,
+   "blob": "1932921b9c468c8eb1fb904670272899139d2f34",
+   "sha256": "388f84a645c8dc56be16c5e200ded5554748f9d3eef5f19301601aa41463e8a4"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_doc_report/README.md",
+   "bytes": 3561,
+   "blob": "8632a17a1224e77be49d26d782ebd07a625c5e5e",
+   "sha256": "f747fd866c8d189ba8ac5950be6c4e50ca58a0366f2e53da7a1847b4353b162e"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_research/spec/Protocol.cfg",
+   "bytes": 303,
+   "blob": "888eed4d8e065884b4dd8cb9443bad058427c625",
+   "sha256": "546524f3963750d67e4e7174f195a8d728d65d76cdd9b3474412d6eb46654fb6"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_research/spec/Protocol.tla",
+   "bytes": 5382,
+   "blob": "e0d04e2f2031bfb64f4ef63da3a0688135719046",
+   "sha256": "b9a814269997c81773e1cb74e309b9d7d6a101fc892a4d2ab0494a88051d5591"
+  },
+  {
+   "path": "tracefix/runtime/sdk_adapter/examples/mas_research/spec/Protocol_translated.tla",
+   "bytes": 33639,
+   "blob": "a8f2d52f7b46c36ea80c8828137af8bf7e7706bf",
+   "sha256": "13583dcebf5e8540b73d2e3e1ef6eb8715bb15fc9d589dac57f707d9945a5b87"
+  }
+ ]
+}

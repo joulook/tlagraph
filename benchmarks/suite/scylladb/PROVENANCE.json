@@ -1,0 +1,38 @@
+{
+ "id": "scylladb",
+ "upstream": "https://github.com/scylladb/scylladb",
+ "commit": "49fcfe87e81b1fb7add0121e1a41a38e50faeb19",
+ "root": "docs/dev/",
+ "licence": "LicenseRef-ScyllaDB-Source-Available-1.1",
+ "licenceEvidence": "LICENSE-ScyllaDB-Source-Available.md (ScyllaDB Software License Agreement 1.1)",
+ "committed": false,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 25128,
+ "files": [
+  {
+   "path": "LICENSE-ScyllaDB-Source-Available.md",
+   "bytes": 17609,
+   "blob": "c64b304547f9f8b89d275bb43b30b7bc6df5a854",
+   "sha256": "10b7064bbe786ab3f95176530815208d814d171a20b7eb0ee6e272c144ba9e2f"
+  },
+  {
+   "path": "NOTICE.txt",
+   "bytes": 492,
+   "blob": "5ce601414a618204890d7d0bc272521f94a4c95d",
+   "sha256": "7700bb6035bf96d00f3814037d2d9366d9b62cc34614ee1359feb4a00229dc56"
+  },
+  {
+   "path": "docs/dev/README.md",
+   "bytes": 804,
+   "blob": "ad3f00f80417e8dec3b085dda0abcc9ddc04b653",
+   "sha256": "516690b0738860f8e21e1927e2598a7b3295ac687eef13911d140329c62037b4"
+  },
+  {
+   "path": "docs/dev/advanced_rpc_compression_negotiation.tla",
+   "bytes": 6223,
+   "blob": "90b4f89ab9ba1a4e910b54612d9068cde99da1f1",
+   "sha256": "af701d0e9607372e07caab2a8ddeb03d296a39fa6999ee93a4ebcec7d0f28eb0"
+  }
+ ]
+}

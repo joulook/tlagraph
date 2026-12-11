@@ -1,0 +1,212 @@
+{
+ "id": "mongodb",
+ "upstream": "https://github.com/mongodb/mongo",
+ "commit": "c5578526fad5d689974b773aff0a920f3f928e39",
+ "root": "src/mongo/tla_plus/",
+ "licence": "SSPL-1.0",
+ "licenceEvidence": "LICENSE-Community.txt (Server Side Public License)",
+ "committed": false,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 239953,
+ "files": [
+  {
+   "path": "LICENSE-Community.txt",
+   "bytes": 30608,
+   "blob": "4e1383df1ee4c2e34d3c091e859408d5ed8d1574",
+   "sha256": "09d99ca61eb07873d5334077acba22c33e7f7d0a9fa08c92734e0ac8430d6e27"
+  },
+  {
+   "path": "src/mongo/tla_plus/Concurrency/OrderedTicketSemaphore/MCOrderedTicketSemaphore.cfg",
+   "bytes": 361,
+   "blob": "efa1544b91220ee1da0e66d734e58360500baa38",
+   "sha256": "fea51e650dff3e54a9e810f648611b17c60367d91c1f60c4e5f5de626fa21516"
+  },
+  {
+   "path": "src/mongo/tla_plus/Concurrency/OrderedTicketSemaphore/MCOrderedTicketSemaphore.tla",
+   "bytes": 963,
+   "blob": "04a0d7d1176155aacb2df4a566ba7a41ccfbf263",
+   "sha256": "1bb60be4023da6dca42a0e44ca97526d51e1555b86f420773393d919f11b9be2"
+  },
+  {
+   "path": "src/mongo/tla_plus/Concurrency/OrderedTicketSemaphore/OrderedTicketSemaphore.tla",
+   "bytes": 7767,
+   "blob": "6e8810239d9b62197bf501483b624c1b07f6f559",
+   "sha256": "a75f32a7d101d4ab80fdc7504258eecfacfa61597e56f57af4a79504b60b0609"
+  },
+  {
+   "path": "src/mongo/tla_plus/RaftMongoWithRaftReconfig.tla",
+   "bytes": 10118,
+   "blob": "aacb2903a1b3638c70af0268834d086bc01fd7f7",
+   "sha256": "e65baa246b8fbeffcdfe002018a75b1e6c7bddd20fd976b53b1f6c4c0c09c37c"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/MongoReplReconfig/MCMongoReplReconfig.cfg",
+   "bytes": 955,
+   "blob": "beb093325193b15fe10edff2a85db7512f64929f",
+   "sha256": "48ad03e45ee19513d690f373e579bde4e8f858b5c9a15e6d6e092fd03f2bbb41"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/MongoReplReconfig/MCMongoReplReconfig.tla",
+   "bytes": 919,
+   "blob": "5ebe485967804d853ab0d22a7653b79fe676bd48",
+   "sha256": "3d424feaff29e69858355fc76702bb12665cfc7ad78f039df4e482e75da42255"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/MongoReplReconfig/MongoReplReconfig.tla",
+   "bytes": 23125,
+   "blob": "fe3061827be4043791c016f7e0ff176f1a055abc",
+   "sha256": "623837b57d1f67db7bd5c911bdff71a55e6961f324506898ae77360350f6de46"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/PipelinedOplog/MCPipelinedOplog.cfg",
+   "bytes": 799,
+   "blob": "06013b6199a55903785887c34dbc28f2f4f9d1e3",
+   "sha256": "36cb6d2714dd11751244ecd57c6fe157937cf198da5eb4a6dd2332371278a827"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/PipelinedOplog/MCPipelinedOplog.tla",
+   "bytes": 871,
+   "blob": "f31baa2756312440ca8d8c16aa92aeef6de277e7",
+   "sha256": "92ca72cdc498ec0e9e940caac8d4426fd31b48190dcd98fd7f731f5416c9607e"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/PipelinedOplog/MCPipelinedOplogInline.tla",
+   "bytes": 975,
+   "blob": "c5125d23a403cb399dc651c83105fa9d63baecc4",
+   "sha256": "32a14ba2e5697bec6a2763ea96b52b03a25ff5392cf1581b01af8d2b00a480bf"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/PipelinedOplog/PipelinedOplog.tla",
+   "bytes": 19790,
+   "blob": "f1da5053d456bbb978e4cbbaf4c933f5a78e40f9",
+   "sha256": "aefbf2e3a1b2a4c8944b681c3eda11f7b607d6508d3a18d3bb64848e433392fa"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/RaftMongo/MCRaftMongo.cfg",
+   "bytes": 1052,
+   "blob": "3724efb7f0b607c0d943389094d64c8b5ca14fc4",
+   "sha256": "d2b39b8518db72df39923f525b5ca8f8fefbb8f0e7f9d86ed7c64b4ea296147b"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/RaftMongo/MCRaftMongo.tla",
+   "bytes": 391,
+   "blob": "057e3dd7a912f85bc9d2f70b68bfcc4ee08ffdb7",
+   "sha256": "6626c34d73c49c0aa3aedbbf833d082e5740b67cf2e7632dce96245fcb2e6733"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/RaftMongo/RaftMongo.tla",
+   "bytes": 12027,
+   "blob": "bb1ce3f6684b2fac98cf18c5317d9a0df1db9147",
+   "sha256": "fb3f2654334a3e93e3b85112b1c0eef3dc6daeaf61333d534c307029b41ab81e"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/RaftMongoReplTimestamp/MCRaftMongoReplTimestamp.cfg",
+   "bytes": 1475,
+   "blob": "1336141a4d2d9402363457030d4be72489e6e6c4",
+   "sha256": "c7907150bd652af4717dc1d4dc28d9b43837831e3bc44f6620326699bff3aee4"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/RaftMongoReplTimestamp/MCRaftMongoReplTimestamp.tla",
+   "bytes": 673,
+   "blob": "b71cc252cc1bfe1bdac2c36cdf84fd4ff1d0024e",
+   "sha256": "3efd76950da61fd0ae248d55d5bc4526a9bb6d0dfcc0fccc4fb2d2f0cf5f13cb"
+  },
+  {
+   "path": "src/mongo/tla_plus/Replication/RaftMongoReplTimestamp/RaftMongoReplTimestamp.tla",
+   "bytes": 18302,
+   "blob": "cad0a1a85c15fd242ff04fd7fee802794f7457c9",
+   "sha256": "2a0f64599b043029adcea99a6b5529dec7b9d145610a1fad78783ab4eab94bff"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/MoveRange/MCMoveRange.cfg",
+   "bytes": 1026,
+   "blob": "d110b8d3ca0486062f178ad5ea9ab31394d7c612",
+   "sha256": "c738e003bd6cb306c034fdac99e8aebe55f4faa1a88cf4345172395450aeb1fe"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/MoveRange/MCMoveRange.tla",
+   "bytes": 1656,
+   "blob": "f1de1644101444b69a3bb6568e309a7a807bdec8",
+   "sha256": "72ea4586e63125b634e062ab55e31621a59721e0742bf0472896b77ab28cd2e9"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/MoveRange/MoveRange.tla",
+   "bytes": 26282,
+   "blob": "6fdbd1bb75a95c47e6b2188e73d1fe0557d5475e",
+   "sha256": "0fe9294f1c9d4d6de581374dbdd9084c6e64fcc09fc77747e8c5fc42525d96b1"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg",
+   "bytes": 224,
+   "blob": "3ac012c6003f63a9dd973a1869a3109b21843f03",
+   "sha256": "dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+   "bytes": 828,
+   "blob": "3079ea30862e8b73e904d567829ad94652966a33",
+   "sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+   "bytes": 11176,
+   "blob": "858d24937ed66dd3abda8db5844522baa9d7b872",
+   "sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/MCTxnsCollectionIncarnation.cfg",
+   "bytes": 1843,
+   "blob": "06c42e17c808e24dfca21f2d96a4461591894357",
+   "sha256": "b79718308a65a3089e28688e035e0b3044f14cbe08e716aa0f43e2f482a41597"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/MCTxnsCollectionIncarnation.tla",
+   "bytes": 2532,
+   "blob": "e472601abf9b4525e4891a954f185d5327e8fdcf",
+   "sha256": "54f36189eeb34970e9281c88e9c2a01f82e943a4dd53885017cb375939c7cc61"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla",
+   "bytes": 30300,
+   "blob": "3c80b755212a15cdf5b2ca95b23863f77ddf5735",
+   "sha256": "da02eb16aea2db0de9f7e8529678f86cd5a24baeeb63100dbd67bbb3fd8ef286"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/TxnsMoveRange/MCTxnsMoveRange.cfg",
+   "bytes": 514,
+   "blob": "d83fc1d369958f6a263fa66513d95dc705a0e7b2",
+   "sha256": "84a00750b034f18f48c8610fc17ea096dc008dd382b901b24ecf2a5f9ef44647"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/TxnsMoveRange/MCTxnsMoveRange.tla",
+   "bytes": 1756,
+   "blob": "382447f441e4649c429ba691e4081f95cd4fbc01",
+   "sha256": "750d5cdf981c8798ac48433f51686dad8705008131913c9bccc65a9b5174c7e1"
+  },
+  {
+   "path": "src/mongo/tla_plus/Sharding/TxnsMoveRange/TxnsMoveRange.tla",
+   "bytes": 16889,
+   "blob": "1a0093081769f5db6941cd467a145417601b6829",
+   "sha256": "0adcbffb92f850ef1e8c20331cd4f7d374fa322bcc2a12a4f569d523296ca2fd"
+  },
+  {
+   "path": "src/mongo/tla_plus/Streams/ExactInitialSync/ExactInitialSync.tla",
+   "bytes": 13272,
+   "blob": "fa3c6034a93318cf9120b6ca3963888cd29e171e",
+   "sha256": "52ccef261a0bc8b264531031c5fff1115851780e4650e0058968d60ec6b5cfa4"
+  },
+  {
+   "path": "src/mongo/tla_plus/Streams/ExactInitialSync/MCExactInitialSync.cfg",
+   "bytes": 272,
+   "blob": "1f7ee7ca0ae12c4f28cac894ccce7cdffb9e4cae",
+   "sha256": "4e204f5102bda75de11ef5f9b293a066af21a9d07c0427f3e376e89f1a7f8fa0"
+  },
+  {
+   "path": "src/mongo/tla_plus/Streams/ExactInitialSync/MCExactInitialSync.tla",
+   "bytes": 212,
+   "blob": "de1fa6bfcd24a34b8ebf715b1f8259e2a5197ed1",
+   "sha256": "bd786e58a94b1a2ad4aeb0954a4cdb0319f532ed523351208fa91c07e899d39a"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "etcd-raft",
+ "upstream": "https://github.com/etcd-io/raft",
+ "commit": "2acdff9d79e3242acdf7ed1e9a556e1f7f5024e8",
+ "root": "tla/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 85547,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11358,
+   "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "tla/MCetcdraft.cfg",
+   "bytes": 1822,
+   "blob": "31ad9584623886c2512b5df028a7ae735d569d92",
+   "sha256": "5cc769549deb7acdf280a8b2600d87c88810c299f5102b15f5176f64a9ae04a9"
+  },
+  {
+   "path": "tla/MCetcdraft.tla",
+   "bytes": 5438,
+   "blob": "5302c2bc9aedb6ecc872b8ba45d318e0148ff4cf",
+   "sha256": "3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6"
+  },
+  {
+   "path": "tla/README.md",
+   "bytes": 6518,
+   "blob": "c9255ea8fa241d791f60c6b10df15b0294fcf1f8",
+   "sha256": "00d312f6e6f845fa4d2161eb7b2096f6a2bcaaea09482d40616f2a9b5878f5b3"
+  },
+  {
+   "path": "tla/Traceetcdraft.cfg",
+   "bytes": 2687,
+   "blob": "36e6c8aaf54aef12f0df2a51e583c3b15f0e5ba0",
+   "sha256": "f146d25a0311f6944f5f3b3a89dcd66409d7fc3aac9326373b7cebf70a0b1795"
+  },
+  {
+   "path": "tla/Traceetcdraft.tla",
+   "bytes": 19795,
+   "blob": "ccbae2d3fee387bbf94d5be033e9b4395e41d55e",
+   "sha256": "93e46f774c6602674d6f6db90c75ddc4144cfadc101c2f1cb31fd1ce2e90b0bc"
+  },
+  {
+   "path": "tla/etcdraft.cfg",
+   "bytes": 1348,
+   "blob": "ae731380fe6b67bcd64f3a46ab3ff9612384b06b",
+   "sha256": "0279cc6c7c100f622e30230ad56d383eb9d9bd8ac99c996fe707710106a9960e"
+  },
+  {
+   "path": "tla/etcdraft.tla",
+   "bytes": 36581,
+   "blob": "7828474506da57d5ccfec1283eb93c978af075ef",
+   "sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "bgpr",
+ "upstream": "https://github.com/google/bgpr",
+ "commit": "8815406169260567b3a39d526651e2fdaf31d273",
+ "root": "",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 84627,
+ "files": [
+  {
+   "path": "BgpGr.cfg",
+   "bytes": 126,
+   "blob": "54334ef6ae5226edc8394632c59ea4d586b31689",
+   "sha256": "c8611faf8bad2268f13f0e1927db323b96119b1e71b308acf9a59f996026e435"
+  },
+  {
+   "path": "BgpGr.tla",
+   "bytes": 32069,
+   "blob": "d935d6e23c0c46d2daa1112f21da807208a5978d",
+   "sha256": "5600ecc2ba07998e1eae4f33a1d6a2da09d3830234d586d693870440594cd67f"
+  },
+  {
+   "path": "BgpGrRestart.cfg",
+   "bytes": 175,
+   "blob": "21eed9e53b93d14d6da108acb8f433a3bc1f1615",
+   "sha256": "2b35300ee26784e728ea5f7ccf7818e39704bbb8f903dfecc07352f2e85a4a46"
+  },
+  {
+   "path": "BgpGrRestart.tla",
+   "bytes": 3791,
+   "blob": "058727ac5d27770ca52df2c72b5b6b55b72c089a",
+   "sha256": "da3007682a9d70aeaf54796beb4edd962a1898083012207241f0fe2b28347f2b"
+  },
+  {
+   "path": "BgpGrRouteAdvertisements.tla",
+   "bytes": 5345,
+   "blob": "5adf5f4b6c131d1014321d2d7a9f0a9f80fde8cd",
+   "sha256": "c777e9145b6132e18e0bd4e88e101fdff89de2ba28c9396ce3e73f0d8e99c52c"
+  },
+  {
+   "path": "BgpGrSingleSpeaker.cfg",
+   "bytes": 97,
+   "blob": "fc937a0a4010f7f7d49c1b46caa770efe498fdc5",
+   "sha256": "ab71d3f786d53f71ccd6a007f0444d2ae9da3e545cdfa726ae226c950c161af1"
+  },
+  {
+   "path": "BgpGrSingleSpeaker.tla",
+   "bytes": 9151,
+   "blob": "b4fcbc9ac1442f3b3f937586f144adca94f0d382",
+   "sha256": "7df6289c214e23692188bb90af20d3096f299477ce4cd1dcd46f06484b3716d9"
+  },
+  {
+   "path": "BgpGrTwoSpeakersSimple.tla",
+   "bytes": 3409,
+   "blob": "95abffd661cb9dda18c6b27491aa521608f9b39f",
+   "sha256": "cb0f7b673c0b16d4488a9a2b1a1e18ed761fcee6304c3f6757cb73bb296c9ac6"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 11358,
+   "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "MultiThreadedRW.cfg",
+   "bytes": 126,
+   "blob": "32615ca86fd4f8ad3a3688767b48685246315f52",
+   "sha256": "c19d7f9af94bff8174705da6876d5896041b1b4b7b79d0d1b2e0d920475cc13f"
+  },
+  {
+   "path": "MultiThreadedRW.tla",
+   "bytes": 8395,
+   "blob": "91d9c58d489fab52f5be330a9cccc0e77e187b29",
+   "sha256": "a7be2f8455f5255b928d325178e3dd1c55cf93e9feedfc9e115092307f398221"
+  },
+  {
+   "path": "MultiThreadedRWTyped.tla",
+   "bytes": 8570,
+   "blob": "8e1980d0dbff9e1990cda54dc32a7948699db4d2",
+   "sha256": "3d35b636c5c470804e0773d2f7c31451cf4933963741d3ab0897ad2691a72195"
+  },
+  {
+   "path": "README.md",
+   "bytes": 2015,
+   "blob": "1771d8459216a7a1a20066c678bb9eb1c8c697d3",
+   "sha256": "6086df54af5aac19e9fb1bc059ceefb1875594142b9155fa33d85778fb739df0"
+  }
+ ]
+}
