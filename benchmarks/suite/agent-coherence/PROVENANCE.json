@@ -1,0 +1,224 @@
+{
+ "id": "agent-coherence",
+ "upstream": "https://github.com/cohexa-ai/agent-coherence",
+ "commit": "7d8025a7ab2c4c567d43ae5623a396e853eb1d3d",
+ "root": "formal/tla/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE (Apache License 2.0) on the dev branch",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 266044,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11136,
+   "blob": "1eaf1a6ee57ace0198d05677c08ebd65fe482633",
+   "sha256": "5348bfd4776116f2a7ae1ed44e5494731f9897338a8c016afbe2becbf444020d"
+  },
+  {
+   "path": "formal/tla/AtomicPublish.cfg",
+   "bytes": 369,
+   "blob": "189b9a5f2c7d7483c7bfeccae7696db4c0c94de9",
+   "sha256": "b2d0490f4e7f9b609daffc7126d70dd07d04bcd8506f4b404deff32cfceb84b0"
+  },
+  {
+   "path": "formal/tla/AtomicPublish.tla",
+   "bytes": 9975,
+   "blob": "5a4e366cf016e6e48f58a27a1efd65940995104b",
+   "sha256": "fc7e2f12082cff7e2f1288088219c9b43ccb6074850d9225d6d66e5ef953e860"
+  },
+  {
+   "path": "formal/tla/AtomicPublish_CI.cfg",
+   "bytes": 369,
+   "blob": "8c6b43d1f4c069877fa2dda11baaba324d63a718",
+   "sha256": "314246a36ae3394d3ad1264be646a60d6258a3e3ce0cfdfee43c8b04f8d16a95"
+  },
+  {
+   "path": "formal/tla/BasisGate.cfg",
+   "bytes": 647,
+   "blob": "5430ce0dec934e435f7f9812c3dea150ee9bac57",
+   "sha256": "98783dccc441ca3b51effc154f2094b20c5292ee3bbf16d26a6a7abc69e97be0"
+  },
+  {
+   "path": "formal/tla/BasisGate.tla",
+   "bytes": 27124,
+   "blob": "8435ee14cef188ed3e36d20c22719a97991fa892",
+   "sha256": "5862948ff257fe6f05efd513e6a96234ef92bb7185f957626f6227d796784b90"
+  },
+  {
+   "path": "formal/tla/BasisGate_CI.cfg",
+   "bytes": 984,
+   "blob": "c2045b7f7bac4a064486306f062cbaabcc6f4552",
+   "sha256": "103062066b6c785194051883b4dbfe14507300600ad940aa280813892c28fde8"
+  },
+  {
+   "path": "formal/tla/CrashRecovery.cfg",
+   "bytes": 310,
+   "blob": "521287cdd3d44b345dfd67383d33817d0f82ee94",
+   "sha256": "6692e266982feb7816187595ade848c6b478c429cfe051a9eb77699c91072a0c"
+  },
+  {
+   "path": "formal/tla/CrashRecovery.tla",
+   "bytes": 8336,
+   "blob": "7bb45218abb7a934abe5a5331c42264e0fc04f98",
+   "sha256": "0b5c5110bc1b66d874ae80ced618a94473f5a676334208264b838122ee8ea0d9"
+  },
+  {
+   "path": "formal/tla/CrashRecovery_CI.cfg",
+   "bytes": 309,
+   "blob": "073fd9dc667878e1c84239121ae87b92789df48a",
+   "sha256": "4687d0c1c1ca71a6082772c2bc6b0f7729cd237ec98e4877aa6901aac9d22a2f"
+  },
+  {
+   "path": "formal/tla/EffectGate.cfg",
+   "bytes": 449,
+   "blob": "a2763e0c58a39ba8b8c4de3131883756a99a1dc9",
+   "sha256": "7136656b3a35c5af08bde21aa2befc05740b2bab2daaaf49917ada8123ae9af7"
+  },
+  {
+   "path": "formal/tla/EffectGate.tla",
+   "bytes": 10683,
+   "blob": "56aabddc31e42b68acdf2509b5205c5221ca7956",
+   "sha256": "e60930d9be06344e8a1e4df05587967d8e888f478c93daf9ddc3167f10b09a7b"
+  },
+  {
+   "path": "formal/tla/EffectGate_CI.cfg",
+   "bytes": 353,
+   "blob": "334e79fcb6cffc4fa0ae68da8391200deae4c0f0",
+   "sha256": "fbc67bc6c7fc8828934edf16ea9ea82bb6175231aa3fb49af41ed9a2744c29d5"
+  },
+  {
+   "path": "formal/tla/Fencing.cfg",
+   "bytes": 406,
+   "blob": "520052e1eff9190e799b49c1dc4d691f6ca1c01a",
+   "sha256": "022c1ebef8d71bb202e1d89a95e0c0a653e58295acded4a87aa9064c244ebb29"
+  },
+  {
+   "path": "formal/tla/Fencing.tla",
+   "bytes": 28020,
+   "blob": "51a9c5ba63483c7fc5bcf4fbc17edcb08d172751",
+   "sha256": "3b3309922c5fd2ae23d263b0172139aea156cc325eeb2202ba2551d4ab8ea552"
+  },
+  {
+   "path": "formal/tla/Fencing_CI.cfg",
+   "bytes": 406,
+   "blob": "190a6d70a76e11711d726caa2b63cc0d68968ba2",
+   "sha256": "fb215204c53ca3941a9b5c8e3f7c8558d25b33ad53434bff4ffcfef0c5847784"
+  },
+  {
+   "path": "formal/tla/MESI.tla",
+   "bytes": 5352,
+   "blob": "f42020471dad91205e29c2ce84806659acd61545",
+   "sha256": "95a9d424f863a74c3df76c6cfe55dc068809a30bd84b926890fd4b4c67fc9148"
+  },
+  {
+   "path": "formal/tla/MESI_Standalone.cfg",
+   "bytes": 148,
+   "blob": "decb86538448b20e3b5e5c2499916b3f15620285",
+   "sha256": "239fb2b53fc7993f730722dfa8e7b94114449261d17194040cbcb0a8b1e88687"
+  },
+  {
+   "path": "formal/tla/MESI_Standalone.tla",
+   "bytes": 453,
+   "blob": "8db16373d1a624b19a47a745f7834d67a05f6577",
+   "sha256": "d43ea65c8679c2261d8ece90a2b7a93c4dca04620f654ee8a7d199b8a44eaf58"
+  },
+  {
+   "path": "formal/tla/OCC.cfg",
+   "bytes": 328,
+   "blob": "f96c0644c8ddbbce925d71a76e1c4cbdde4ad37b",
+   "sha256": "37a76fb3a64cd0b0e914f54d336ed2bd3743b24a96209f387a5c06ba3c31fc75"
+  },
+  {
+   "path": "formal/tla/OCC.tla",
+   "bytes": 7771,
+   "blob": "672e361950b128d765862dfd6aad7d89dc5eaf41",
+   "sha256": "6a7de897227d3a89178ce7aeefba127f62750b926381747d8e3bbe958b7167fa"
+  },
+  {
+   "path": "formal/tla/OCC_CI.cfg",
+   "bytes": 328,
+   "blob": "624ce3f7b6c8c5dc6c36a020fbdd8a4975e4342c",
+   "sha256": "bc1483d9502b309f2153c4b0bd7d0e60a4980afbbb306eacf808925ac1141b0c"
+  },
+  {
+   "path": "formal/tla/README.md",
+   "bytes": 70362,
+   "blob": "3967b9a98f30c4bd76aeb71b4383b0b07145518f",
+   "sha256": "9a94419540597f52413ad412b8fca354bff7e1785fc2c928708b39f5930161b8"
+  },
+  {
+   "path": "formal/tla/Retention.cfg",
+   "bytes": 482,
+   "blob": "0ac9df42d08a790b2b76accaa80130c36bcd18ae",
+   "sha256": "cd2c3bb2812735861960fd462e66d03b7497135b2e57ee242b6ea0728383816d"
+  },
+  {
+   "path": "formal/tla/Retention.tla",
+   "bytes": 18857,
+   "blob": "00603a53ae03d6b1ac10a8f132dcdadd1e9ccb79",
+   "sha256": "9667db03ecfa4231e53a790cf16fa78db77b1f6ac076bb8c4ad555adcd14a058"
+  },
+  {
+   "path": "formal/tla/Retention_CI.cfg",
+   "bytes": 482,
+   "blob": "bd21809a2b0fc5d22410d08877bc913a96d879c0",
+   "sha256": "6ca9fb1f67016e1ca45458cc5b2129b58d12b587bcfea31403042a67fcd15e04"
+  },
+  {
+   "path": "formal/tla/Snapshot.cfg",
+   "bytes": 518,
+   "blob": "76182a292e575086993cb0d1a393703301d7e983",
+   "sha256": "4bce2078f0030d8163f0898d8871bdde371f68505f0b1160e0faaaad4a25114c"
+  },
+  {
+   "path": "formal/tla/Snapshot.tla",
+   "bytes": 17006,
+   "blob": "440c6ff59d928f4b90150da7db4c14caa0cbd2d4",
+   "sha256": "5fd5ab97015e4998e87cb1a9b69dc8c7d73e53b8a882f33f41212c0b1598d5b5"
+  },
+  {
+   "path": "formal/tla/Snapshot_CI.cfg",
+   "bytes": 514,
+   "blob": "0f906b01b8605633ec969c143336f9d8e713fee9",
+   "sha256": "cf398870df715574b6e8349fde1f95a5e7e939a5c8807d0f58e4a18d058f100f"
+  },
+  {
+   "path": "formal/tla/WorkspaceVersion.cfg",
+   "bytes": 766,
+   "blob": "605341ff66bafd630f316c98b57ae1c67ac18faa",
+   "sha256": "f32468e8188fc0b2deced738e972baaa34ddd242fb8572ecfb3087cdc5ab88d8"
+  },
+  {
+   "path": "formal/tla/WorkspaceVersion.tla",
+   "bytes": 31342,
+   "blob": "0e5b0a5b35ce9a983f40f640c58552e39aade678",
+   "sha256": "ec35220583639ce0d84e827a8ae4e281dc7e591fbf0cba39c574871943a97cb4"
+  },
+  {
+   "path": "formal/tla/WorkspaceVersion_CI.cfg",
+   "bytes": 631,
+   "blob": "4f7bd82a4273b1bb71e35892a151f7391108a31b",
+   "sha256": "0c1c401cee4827c4f6415bf13964b816f49e4e228ac4646a04c53672d2fe8c10"
+  },
+  {
+   "path": "formal/tla/ZombieRevoke.cfg",
+   "bytes": 415,
+   "blob": "41cef02c837bbf3b86d3e1438f322afd57bba39a",
+   "sha256": "a3550f6d0decfd9f78423967b4b6852889d6019e833185660316570a88093401"
+  },
+  {
+   "path": "formal/tla/ZombieRevoke.tla",
+   "bytes": 9998,
+   "blob": "2fd61ce4b72c9823bc292b0898ce06181b5a2212",
+   "sha256": "74b397540c6743d269a793804917f7c4c69793809325fe2b1f91476cad30f90d"
+  },
+  {
+   "path": "formal/tla/ZombieRevoke_CI.cfg",
+   "bytes": 415,
+   "blob": "5d97e8c93dffa8fc4e06095c4b6c3da5380a5910",
+   "sha256": "87428afc1c1f84cfac25a8cd72ef2752dd751b3f2a0bea83af2cb24491b4def4"
+  }
+ ]
+}

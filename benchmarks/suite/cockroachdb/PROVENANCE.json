@@ -1,0 +1,44 @@
+{
+ "id": "cockroachdb",
+ "upstream": "https://github.com/cockroachdb/cockroach",
+ "commit": "d30c905fff79ef825adc96bcc647f1872a90f2ff",
+ "root": "docs/tla-plus/",
+ "licence": "LicenseRef-CockroachDB-Software-License",
+ "licenceEvidence": "LICENSE (CockroachDB Software License)",
+ "committed": false,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 83304,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 8782,
+   "blob": "b053f86e0c3b52cf1914507fa2732cb3598606ce",
+   "sha256": "cb4f34a516b09ec1815bd8376a34de7ea5e6da06c70bed756110943ad1b340e4"
+  },
+  {
+   "path": "docs/tla-plus/ParallelCommits/ParallelCommits.cfg",
+   "bytes": 313,
+   "blob": "8e4f9076f8287d6a3125da94d61fc399f438db23",
+   "sha256": "bb654ed1dc087576123538e11b8d2eb5aa57cb1e04926b4fd1b8b025e4f856ef"
+  },
+  {
+   "path": "docs/tla-plus/ParallelCommits/ParallelCommits.tla",
+   "bytes": 47388,
+   "blob": "84d316e4eadc24e965740186416266b03645034a",
+   "sha256": "2ecc5f7fa6b2a575d12d8ad79a572ef78b8729b2326191b04dafa0ebb6bf15bd"
+  },
+  {
+   "path": "docs/tla-plus/StoreLiveness/StoreLiveness.cfg",
+   "bytes": 466,
+   "blob": "951e00969b1bbf83744c31e7a7df3e92352980fe",
+   "sha256": "848a5637ea29c91bc34a57140a2a7a081f9a6dbf51d2e25eee28613c63cd791f"
+  },
+  {
+   "path": "docs/tla-plus/StoreLiveness/StoreLiveness.tla",
+   "bytes": 26355,
+   "blob": "77ace1ef3119aba5e4a2b40ce21b42c5bcfc994d",
+   "sha256": "bf4e251cb75f88898880b9223a22a18c6e40f0248066459ca60bab368ff71790"
+  }
+ ]
+}

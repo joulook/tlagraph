@@ -1,0 +1,56 @@
+{
+ "id": "azure-cosmosdb",
+ "upstream": "https://github.com/Azure/azure-cosmos-tla",
+ "commit": "a8357c9c0a8d0ed710c68a64bc3a9ed0dc860a8a",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 47768,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1162,
+   "blob": "21071075c24599ee98254f702bcfc504cdc275a6",
+   "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0"
+  },
+  {
+   "path": "general-model/README.md",
+   "bytes": 1994,
+   "blob": "50c913a9ac7d252e68d4ec5084392f5a0991129d",
+   "sha256": "83c14fc6013872788dbb93fdfee2a87066f71f68d96faa730765ed26b226bb36"
+  },
+  {
+   "path": "general-model/cosmos_client.tla",
+   "bytes": 16788,
+   "blob": "24d42f4b7a8dee324e3333ab3f1077743425a464",
+   "sha256": "291e075b35eb4c4917bf90a58a1800c878883478a8335bce76e6112ba583c1d8"
+  },
+  {
+   "path": "scenario1/README.md",
+   "bytes": 6417,
+   "blob": "52045d4e17468bcd49058110228e1023c14bfe34",
+   "sha256": "588bc2f4aae8f50ffb63a3a662f8f38141bf11adce3e722733ee8cf36cb2cfe1"
+  },
+  {
+   "path": "scenario1/swscop.tla",
+   "bytes": 9715,
+   "blob": "532a5fdf4a9c20897c3ea0957db512339147e9c9",
+   "sha256": "5ab6a5c97e5e826b29d87ab090660bbfe05369855baf56dbe74bad8eb7c71584"
+  },
+  {
+   "path": "scenario2/README.md",
+   "bytes": 1818,
+   "blob": "4fc00285d9dcd105a8f2ade93bc330ab7d5e3950",
+   "sha256": "5e3bacc8a636260eece409d36d0e9352b0946ce6cca1f292ba7f26c8555db3d3"
+  },
+  {
+   "path": "scenario2/swscrw.tla",
+   "bytes": 9874,
+   "blob": "4673ad708c60af08f4d804fa7fe5347eae42473b",
+   "sha256": "0ca5b997867797238bee74fc09e1a186a79c113390cb141f7db72a62d9f2e5d5"
+  }
+ ]
+}

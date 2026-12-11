@@ -1,0 +1,32 @@
+{
+ "id": "tikv-raft",
+ "upstream": "https://github.com/tikv/tlaplus-specs",
+ "commit": "bd6b67635653d2cc5ab4b0cccd003e3fdca7eb29",
+ "root": "",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 24789,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11357,
+   "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "path": "raft/Raft.cfg",
+   "bytes": 482,
+   "blob": "0af0ca9357ef06752c58bad8e3499f24d8305298",
+   "sha256": "523aaf07654baeb5d800ff0c7ad45504e8de57365761887e389b19f7d1f170fa"
+  },
+  {
+   "path": "raft/Raft.tla",
+   "bytes": 12950,
+   "blob": "7b3d4e9b697e7858a274e465b7940c84a038818e",
+   "sha256": "a9d63da5eccfb2f4703006fd826050635d03d40ee30a477c01e618853f5e2d1e"
+  }
+ ]
+}

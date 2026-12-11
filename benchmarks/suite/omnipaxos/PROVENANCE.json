@@ -1,0 +1,38 @@
+{
+ "id": "omnipaxos",
+ "upstream": "https://github.com/haraldng/omnipaxos-tla",
+ "commit": "0cea08abd2a490a1c505fb9004c2834c638ebb7d",
+ "root": "",
+ "licence": "NONE",
+ "licenceEvidence": "no licence file or header in the repository",
+ "committed": false,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 35639,
+ "files": [
+  {
+   "path": "MC.cfg",
+   "bytes": 362,
+   "blob": "76b5be82313756fbe421ca3d51d81b851b8c33c3",
+   "sha256": "f4d1e2013236c3055c266e5e4485e73666f9f7fccb55e25d98906a6841ec384a"
+  },
+  {
+   "path": "MC.tla",
+   "bytes": 475,
+   "blob": "338101f82b34c636aa5de16db5fee38370748f6b",
+   "sha256": "eefb20a28b3bf3e68b52e8c63401c5a0d426cb7e91d0146a6a19e4dd7bef25b3"
+  },
+  {
+   "path": "README.md",
+   "bytes": 995,
+   "blob": "2eb16cf3057298b165c6e0b9391b9fcc41438ca9",
+   "sha256": "d02ed6c2707c1383d1718b3af87413c32264a20a646ca4d320168a3d013e8eee"
+  },
+  {
+   "path": "omnipaxos.tla",
+   "bytes": 33807,
+   "blob": "ad943d20628b69d907f463e6136e09bda4758ee0",
+   "sha256": "1dac9f03f2fb5bc42a75df34ac170430fa8a0cbb00cf6887c9ea8d93843b1e07"
+  }
+ ]
+}

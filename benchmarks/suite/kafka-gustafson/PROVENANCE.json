@@ -1,0 +1,75 @@
+{
+ "id": "kafka-gustafson",
+ "upstream": "https://github.com/hachikuji/kafka-specification",
+ "commit": "d68782b5772f93e2ef01f8a9ff68bbd9370f6b7f",
+ "root": "",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "Apache License 2.0 header in every .tla file; no licence file in the repository",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 54463,
+ "files": [
+  {
+   "path": "AsyncIsr.tla",
+   "bytes": 5278,
+   "blob": "91b857838c2dc7b718632824114e0599fb05287f",
+   "sha256": "6c29fa0de4174c9a36b1b933b43df115f53254f727cdf6b05b1c6306e77f3e46"
+  },
+  {
+   "path": "FiniteReplicatedLog.tla",
+   "bytes": 4288,
+   "blob": "a4a57f8b15f439917bd6c127b63911617e0822e5",
+   "sha256": "cc6193fcc9bc75be6ce2b4ab9719d9bb645c0e0441e53fda630097e13edde747"
+  },
+  {
+   "path": "IdSequence.tla",
+   "bytes": 1476,
+   "blob": "7f6ead050acc2a97e42000fb1575e57302cf7b57",
+   "sha256": "bf8a9f74c8ccad8aa2ee4139df4297942f9a8a429afffb2e1f032833b6912654"
+  },
+  {
+   "path": "KafkaReplication.tla",
+   "bytes": 16653,
+   "blob": "7e72a1eba09462d5288da4f8d1f24a3aa3a7007b",
+   "sha256": "80fffc6c9e430106cb0be059f542239fa85079ffe5834493f96cbadfe122ed9a"
+  },
+  {
+   "path": "KafkaTruncateToHighWatermark.tla",
+   "bytes": 2186,
+   "blob": "08e0f018167b5d77f80d358d5552e10b54ef6f62",
+   "sha256": "97b38e8c1d41113173784cee59c884b54554a9608ac7ddad442f80eed7af6d35"
+  },
+  {
+   "path": "Kip101.tla",
+   "bytes": 2737,
+   "blob": "e34e9a23b4395f42faf0646ca8bdd0bb25195db7",
+   "sha256": "77a8ea39557ae7e19c975eb62cc1b4253761a22426c562c1e891fc361f918f6f"
+  },
+  {
+   "path": "Kip279.tla",
+   "bytes": 2788,
+   "blob": "8bb6f8176b846fcbcebcdd13e63f2ab84a49600c",
+   "sha256": "9568ffd395b77367722757b8a3aab999b682ab657e4fb13d41629c3696b4e39f"
+  },
+  {
+   "path": "Kip320.tla",
+   "bytes": 9029,
+   "blob": "f04045bebf7edc690b6a32fcb80135e83964f588",
+   "sha256": "4f2dccca13414af26dbebeffbdb105b46973f55c79a46c04be76cde73aa963ca"
+  },
+  {
+   "path": "Kip320FirstTry.tla",
+   "bytes": 8759,
+   "blob": "887131d448312cc7b599bdc1e7c9077cd024d116",
+   "sha256": "b2985bc5dad379d15cc88e838f0e3bce8e232a52a197c7f5dcd941821467d705"
+  },
+  {
+   "path": "Util.tla",
+   "bytes": 1269,
+   "blob": "fe17901b942293af3154f10c93f787d8f8b28fbd",
+   "sha256": "56a9514e28ac684657a91456f1f8985351bf23c9ec29d65e69a65987cfc9b385"
+  }
+ ],
+ "licenceSource": "file header (the repository has no licence file)"
+}

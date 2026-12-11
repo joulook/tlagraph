@@ -1,0 +1,44 @@
+{
+ "id": "zookeeper",
+ "upstream": "https://github.com/apache/zookeeper",
+ "commit": "1a895c69069935712fd3eb2b57c118ef2c04248d",
+ "root": "zookeeper-specifications/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE.txt, NOTICE.txt",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 229110,
+ "files": [
+  {
+   "path": "LICENSE.txt",
+   "bytes": 11358,
+   "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "NOTICE.txt",
+   "bytes": 1074,
+   "blob": "9b3afcb47052eb2d4ebf7315bf207ad81a5a507a",
+   "sha256": "c861ab7893be1ec5c3d4dd7ee42a037f5430b6e875e3c5bb76e139ba77d98847"
+  },
+  {
+   "path": "zookeeper-specifications/protocol-spec/Zab.tla",
+   "bytes": 68542,
+   "blob": "25379f55080a41c83c26be74da64285d7595bfa9",
+   "sha256": "ae3ad295b6cf4e898ac20148658f5e20e8c1e33b10b108d246a3ce50a3abe481"
+  },
+  {
+   "path": "zookeeper-specifications/system-spec/zk-3.7/FastLeaderElection.tla",
+   "bytes": 34932,
+   "blob": "a5a44ba2ca015c16834a32d67d4d978769e0de36",
+   "sha256": "69e2dbccee0f440f9162c32f3963a7562da7e69bc51ac36c8d2b1959a4161e24"
+  },
+  {
+   "path": "zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla",
+   "bytes": 113204,
+   "blob": "cf8ca8fa180ebcbba3c82ec37bf850834905c954",
+   "sha256": "97f4b1e264c6191299af4149013cb3a5cf7b74abbfb564ef963b66aa0e8e0bcf"
+  }
+ ]
+}

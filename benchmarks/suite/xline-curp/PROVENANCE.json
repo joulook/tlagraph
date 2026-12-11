@@ -1,0 +1,32 @@
+{
+ "id": "xline-curp",
+ "upstream": "https://github.com/xline-kv/Xline",
+ "commit": "71479a4fabdd12fe67eec0bee95e652976937541",
+ "root": "crates/curp/tla+/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 26747,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11357,
+   "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "path": "crates/curp/tla+/README.md",
+   "bytes": 781,
+   "blob": "7b32ad4e87094907586b8c25d58bc25295889028",
+   "sha256": "1c9a78778f52d76da6f915a7d3b4bf1f73319395437a83a0a07729df06f494b8"
+  },
+  {
+   "path": "crates/curp/tla+/curp.tla",
+   "bytes": 14609,
+   "blob": "c25847c469c1573458cbfec628d5fa82b3f9949f",
+   "sha256": "b3c45fe3d9592df474633d80839aec75d83437280e7855b74756679e7015ffe8"
+  }
+ ]
+}

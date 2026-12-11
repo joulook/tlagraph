@@ -1,0 +1,122 @@
+{
+ "id": "bookkeeper",
+ "upstream": "https://github.com/Vanlightly/bookkeeper-tlaplus",
+ "commit": "fe199dc717b5723f5308aca74eda6ab3b03917e5",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 335503,
+ "files": [
+  {
+   "path": "BookKeeperProtocol.cfg",
+   "bytes": 885,
+   "blob": "9b670b4d614f0652be177843e2e29227db72f739",
+   "sha256": "79e2bcff3b6adbf503fba80ef5fa1da3d746ede4addbb94fbf65fd86eecdc5bf"
+  },
+  {
+   "path": "BookKeeperProtocol.tla",
+   "bytes": 54021,
+   "blob": "22c0c9a22661da87d3020c073d01f8affd9128ac",
+   "sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
+  },
+  {
+   "path": "BookKeeperProtocolWithLimbo.cfg",
+   "bytes": 933,
+   "blob": "9b127dd10969d20a7abe713e53f71ca90adf19db",
+   "sha256": "648b78e8a8c4606085110696f844ef5275d5f1e3e29d8ed6a35b5c9812b7e345"
+  },
+  {
+   "path": "BookKeeperProtocolWithLimbo.tla",
+   "bytes": 54312,
+   "blob": "61a68bf494b9b097a9bb7e763a010c6933ab08e7",
+   "sha256": "4218a817500eed07fcfa6f6b4a03b6caa6d9d11fdb381ef8fcd32f412f0f241c"
+  },
+  {
+   "path": "BookKeeperProtocol_v4_13.cfg",
+   "bytes": 752,
+   "blob": "58434fbf00f3ea4c329c02059ce00fcc9fe56655",
+   "sha256": "a1c7bd337cbeed61b3629ebe78d3de49d661bc9b4c0a1a46c8f24e78db95588e"
+  },
+  {
+   "path": "BookKeeperProtocol_v4_13.tla",
+   "bytes": 49733,
+   "blob": "22892b206cf6148d8915f80e49cb05f876a8d75f",
+   "sha256": "51a8137927d69abac08a93d3b38329e86ee7280a78e6eb61df2cedc44f789b76"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "blob": "f46e173b4d477682d5f80ec15abe37c3b6433c30",
+   "sha256": "fcd39437b68b60a05b23abdecafb78bdb58f99fac5c29eae0128b0bba016a1d3"
+  },
+  {
+   "path": "LedgerChaining.cfg",
+   "bytes": 679,
+   "blob": "3b83ca3aa47fa861a48b2d09fcb1802836572926",
+   "sha256": "ece5d33e6d351f4760667f8a88e85fc2ff0780f381132be2d6d5c8090dc9268a"
+  },
+  {
+   "path": "LedgerChaining.tla",
+   "bytes": 13822,
+   "blob": "9913a90413e10f9cdfda59aa2af87df8f1c8eba8",
+   "sha256": "8369cb72363bc83b6bd66a71a2915584d079264e23193fb73e54cbc51d7c60fc"
+  },
+  {
+   "path": "MessagePassing.tla",
+   "bytes": 6446,
+   "blob": "586711a9d86bd1e1030affc2ca41242468a6bc6c",
+   "sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
+  },
+  {
+   "path": "MessagePassing_v4_13.tla",
+   "bytes": 5876,
+   "blob": "1f5cebb73701941718dde13ef28985dd409d8a95",
+   "sha256": "0966f5dbd2a31635bc8a669078c966dccce2c12fde92d56871c92d1e3c8241ac"
+  },
+  {
+   "path": "QuorumCoverage.tla",
+   "bytes": 1994,
+   "blob": "bea49f3a5c279e830b3f2854db5f247fbf3ca37d",
+   "sha256": "f3d1b3ddb16b1edbf74180323ee74d186336ab49ed89da76db924f650ac283e9"
+  },
+  {
+   "path": "QuorumCoverageFencing.tla",
+   "bytes": 3457,
+   "blob": "f617d91887d0962e7a2467ab8ae707a9725947f1",
+   "sha256": "dd5d936e87826ab9b72edd06b4bc8104bdaaefc795ddf08f315dc26fd814037a"
+  },
+  {
+   "path": "QuorumCoverageRecoveryReads.tla",
+   "bytes": 4019,
+   "blob": "88132ad0be438663bf281ea615b76272e7d10380",
+   "sha256": "9dd2f837c7e5fde94089152a68fe9afaf4c2b80416fb8468d36359c232ced9cd"
+  },
+  {
+   "path": "tweaks/MessagePassing.tla",
+   "bytes": 6645,
+   "blob": "a3a313baa6abdaf21f8be9a9a9998248b46043a9",
+   "sha256": "8962877e030593aad2f30a89ab6c951c28e496843a97d6a22979e1f696a392c4"
+  },
+  {
+   "path": "tweaks/MessagePassingUnboundedLedgers.tla",
+   "bytes": 6745,
+   "blob": "494b99f79d4eeeb9a007ed8721b195bff2012338",
+   "sha256": "1113b9b6e50ea7b413145ea4d82079670466eb66f321cc0a8a548b063716e36a"
+  },
+  {
+   "path": "tweaks/ProtocolUnboundedLedgersAndGWQ.tla",
+   "bytes": 65146,
+   "blob": "46ea9f6ef5c41571fa7d3299eadc439259d654e7",
+   "sha256": "1f5242cb7b159f89b69aeb4a2988da4850e546359438086d8ed738a196af5bcc"
+  },
+  {
+   "path": "tweaks/ProtocolWithGuaranteedWriteQuorum.tla",
+   "bytes": 58966,
+   "blob": "c355bb53b365c977946302c2ce75eec85955aed3",
+   "sha256": "df904c859b3867db08e66cf06f8cae13aa55e29e289651e947f8fc95c50d3b2e"
+  }
+ ]
+}

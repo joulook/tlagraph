@@ -1,0 +1,44 @@
+{
+ "id": "hadoop-registry",
+ "upstream": "https://github.com/apache/hadoop",
+ "commit": "1a708ebd338b03290f13c93ff4b6bf33e072ed62",
+ "root": "hadoop-common-project/hadoop-registry/src/main/tla/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE.txt, NOTICE.txt",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 89103,
+ "files": [
+  {
+   "path": "LICENSE-binary",
+   "bytes": 29423,
+   "blob": "c88acb485f4ab3be1962af44ddfb450567d481c5",
+   "sha256": "a881085da5f2a222f0d311755fb8d4045273a4e7c10c932d3cee3a817273fb5b"
+  },
+  {
+   "path": "LICENSE.txt",
+   "bytes": 15769,
+   "blob": "5ab5097aa6dc42450b27dd44a3c36353f967a831",
+   "sha256": "1cd7319cd139fe0e28c4393ae431b6c8b583472cef1189bd1139a4b13c4be997"
+  },
+  {
+   "path": "NOTICE-binary",
+   "bytes": 27373,
+   "blob": "f1dce0d0eed7c09c850c3d2b8f46b053506ca411",
+   "sha256": "609150b90b734ca9491c8e1d63716a0ce0c9e837a36cfd60495af3a0830266c5"
+  },
+  {
+   "path": "NOTICE.txt",
+   "bytes": 1541,
+   "blob": "f6715f7beb085eeea1e4fc5f6175da47eebefb48",
+   "sha256": "bd8d44431e4ce7a8d03d194d6d11f6d1b3206de594885825ef7ce98ee40c456e"
+  },
+  {
+   "path": "hadoop-common-project/hadoop-registry/src/main/tla/hadoopregistry.tla",
+   "bytes": 14997,
+   "blob": "ace3cb25b9623dae39b8263e67c64b99e7e32827",
+   "sha256": "c4ed2dbacfbb9e9b5280da24075ee9a14c7ecf2b51dbfac37614b49cd76f4171"
+  }
+ ]
+}

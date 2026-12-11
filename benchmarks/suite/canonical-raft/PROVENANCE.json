@@ -1,0 +1,86 @@
+{
+ "id": "canonical-raft",
+ "upstream": "https://github.com/canonical/raft-tla",
+ "commit": "0d69721dd80b1d976c03c32f650033c9546195ec",
+ "root": "",
+ "licence": "CC-BY-NC-SA-4.0",
+ "licenceEvidence": "file headers and README: CC BY-NC-SA 4.0 (non-commercial, share-alike)",
+ "committed": false,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 580119,
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 1769,
+   "blob": "8e208317a5d172a5a2fcd9efb2df58e09a889a67",
+   "sha256": "607962df3877cdaa72a364af345b9bb021fd8bfef25682a41881851dcf03b615"
+  },
+  {
+   "path": "proof_cluster_committed.tla",
+   "bytes": 190189,
+   "blob": "393c6ba99be9999052ff0094f84f52749d28969d",
+   "sha256": "a73a903bd178a13d91671f82785b5b32c2a77562af51e28bc418828868a646d8"
+  },
+  {
+   "path": "proof_cluster_committed_base.tla",
+   "bytes": 14455,
+   "blob": "6c755ba27976ff58b9afa691a80dc632385dad9d",
+   "sha256": "e84c40e6fb330bc3e2a11b7152468ce4530823a88499c65eaae110fd39456da7"
+  },
+  {
+   "path": "proof_commitindex.tla",
+   "bytes": 13113,
+   "blob": "b8fa340df65f1fdc4c2091da2679438252e4b149",
+   "sha256": "acf051ae324fec4ee720b1941ad44a7ce70f1eb336b328621f714b7a4dcfb50f"
+  },
+  {
+   "path": "proof_committed_prefix_inv.tla",
+   "bytes": 113761,
+   "blob": "c6207947c2d112c44cb92c4fd98059bad9500f35",
+   "sha256": "00e4cec97b6876dbc1a6cf4cb1137bfdf6d7ddddcec20679dff29c766bdc93a2"
+  },
+  {
+   "path": "proof_electionsafety.tla",
+   "bytes": 3950,
+   "blob": "da4ba675fed439f3cf7bd8da990c24464ea95371",
+   "sha256": "e764e40e963ad572324c802c6ec6f20facafcdb6221e83a1afda14d5a24c46c1"
+  },
+  {
+   "path": "proof_inductiveinvariant.tla",
+   "bytes": 144739,
+   "blob": "2acc9f5a9e03f4e3527014c14d6197c18b0a42af",
+   "sha256": "3660e9a86460459a8874611335f3c028552997751e116185f670b1c3bb9e58c9"
+  },
+  {
+   "path": "proof_library.tla",
+   "bytes": 4630,
+   "blob": "a807a1640cf0009c55e4aee67c3619505830defa",
+   "sha256": "a5143fb2922ccd84c7ca886e7b5de3ab15e0c39b2f0663036f95310597bd6907"
+  },
+  {
+   "path": "proof_log_matching_inv.tla",
+   "bytes": 52226,
+   "blob": "5e168166b7bc0b0dd22a06eae72f239bdabe84eb",
+   "sha256": "ac94f646d2a840213384e3f4b4d080395e37812a9794059eab232e494ebcf9e8"
+  },
+  {
+   "path": "proof_log_term_monotonic.tla",
+   "bytes": 16405,
+   "blob": "904b3d411f858a16b3890ffec0f02c218621cfde",
+   "sha256": "4ee5dcdac75fef48582461598a2f3fa750bb35bb7cc47c6971946404c3d41f75"
+  },
+  {
+   "path": "proof_more_than_one_leader.tla",
+   "bytes": 2196,
+   "blob": "2cb8349c923bd8038ff946307b6adfaf2acb6508",
+   "sha256": "42b08b2c02c764a49565bb6c6bf4f0f91728601a8da6ac8b31facaf20888cad5"
+  },
+  {
+   "path": "raft.tla",
+   "bytes": 22686,
+   "blob": "70a4391303769ac3935daf9a528d9484f3e0da70",
+   "sha256": "2f78616d9cd98ef01ebcc40c8e7150d3739801060f96e234c6218934951bf6e3"
+  }
+ ]
+}

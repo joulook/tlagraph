@@ -1,0 +1,86 @@
+{
+ "id": "venice",
+ "upstream": "https://github.com/linkedin/venice",
+ "commit": "c2238d836b034172ff56e4fa6680554fcb740932",
+ "root": "",
+ "licence": "BSD-2-Clause",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 45055,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1329,
+   "blob": "54cb2f6e8e9828c100f4c3ea9cde63f7ba918132",
+   "sha256": "00a832d974f720701b1404744f16d5ff15ada8eb658a71eecf33dcd1b2da7549"
+  },
+  {
+   "path": "NOTICE",
+   "bytes": 171,
+   "blob": "98ae55b0b0676667ec0dcda2e65450737cae18e2",
+   "sha256": "0ebc4339e55331c8a58ae4150ee7e79405ce8b395b72358f5442ae53a01327b6"
+  },
+  {
+   "path": "docker/apache-zookeeper/zoo.cfg",
+   "bytes": 84,
+   "blob": "ab68fc24e9e79a22d397a92e1cbbb43034aea142",
+   "sha256": "6ec05c5025c0e9a731e5fb43905b02587941d56cbe2498b8ce8cb09a99832375"
+  },
+  {
+   "path": "specs/TLA+/CRDT/BoundedCollection/BoundedCollection.tla",
+   "bytes": 5815,
+   "blob": "2d6799bed0bdd4f36cd241bde59b1c1678a350a4",
+   "sha256": "fed5f9f5a87ff2d7905024e0c0a6ad208437677880c0153fbf8cbee1f99c1fd6"
+  },
+  {
+   "path": "specs/TLA+/CRDT/BoundedCollection/MCBoundedCollection.cfg",
+   "bytes": 161,
+   "blob": "ae624f01eb9aa8f08c712f91a2e47212e9a9995a",
+   "sha256": "01b5de00e98c25b962f4e66acbc51c22688dbefa5150ebcd5ef97a461ed971db"
+  },
+  {
+   "path": "specs/TLA+/CRDT/BoundedCollection/MCBoundedCollection.tla",
+   "bytes": 233,
+   "blob": "69722ccc96b47e0c6578c252fdcfda93846dff3e",
+   "sha256": "c957e4b69c0837352483a54bc2df2696feb4a0525f8dcece287c29dde893fdb9"
+  },
+  {
+   "path": "specs/TLA+/LeaderFollower/AbstractVeniceLeaderFollower.tla",
+   "bytes": 10396,
+   "blob": "c0c9cf2eab4b528d77add9ee94f17a92ac1cdd88",
+   "sha256": "34bb7cddfc73a7146ba960a1d6cf4a9239376c9777f28cdda275363fa5a72fe6"
+  },
+  {
+   "path": "specs/TLA+/LeaderFollower/MCAbstractVeniceLeaderFollower.cfg",
+   "bytes": 191,
+   "blob": "bdf43573dda0520e36d32892f36eeca8a3542aec",
+   "sha256": "ab0fc104d950b6aed2a9c9026c8fea360d0c1f1a507f08acf6c472e4caee2dcf"
+  },
+  {
+   "path": "specs/TLA+/LeaderFollower/MCAbstractVeniceLeaderFollower.tla",
+   "bytes": 210,
+   "blob": "1cd337a911ab6929dc6f903ffd2443313b7c11f4",
+   "sha256": "cbbdbb01651d36abb0d826ac09aa5991fa25821b184ebec67052b5f94fd57a1e"
+  },
+  {
+   "path": "specs/TLA+/LeapFrog/MCleapfrog.cfg",
+   "bytes": 246,
+   "blob": "4b3e23dc413966a28e605d44ff45620cac77e3cb",
+   "sha256": "888fa2cb2d254d2b71eb10e29f8478f59facb102e47f6d1b634c8922b573c3cc"
+  },
+  {
+   "path": "specs/TLA+/LeapFrog/MCleapfrog.tla",
+   "bytes": 686,
+   "blob": "f2cba428b4dc62d5c2196f1167461af0920c2c0c",
+   "sha256": "a72d028c64d962957a9618a0bd9a6809657df5ede360490c63b5c2cba597f9e6"
+  },
+  {
+   "path": "specs/TLA+/LeapFrog/leapfrog.tla",
+   "bytes": 25533,
+   "blob": "2c4ed88b62375ca51669cd692d40466513badd01",
+   "sha256": "8d84438caf73ee2a8e7da0dedbf2bf28afa52fca5bfadeccf1e9d284174eaaa7"
+  }
+ ]
+}

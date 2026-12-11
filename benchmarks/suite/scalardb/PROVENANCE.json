@@ -1,0 +1,98 @@
+{
+ "id": "scalardb",
+ "upstream": "https://github.com/scalar-labs/scalardb",
+ "commit": "416cdc22f1d8bd10cee4e5f8a64fd72477e1776b",
+ "root": "tla+/consensus-commit/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 102598,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11357,
+   "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "path": "tla+/consensus-commit/CC.tla",
+   "bytes": 4849,
+   "blob": "1e099aa58db532575f3216aab0098ffb109dbefb",
+   "sha256": "f74957594172e893d4dfa7a97f4996aff29b0ab350ba2bd0f74e148a4ad8c262"
+  },
+  {
+   "path": "tla+/consensus-commit/CC.toolbox/Model_1/CC.tla",
+   "bytes": 4771,
+   "blob": "91770dad1abc9b4d46d9b7dd7af36efe130ad9ad",
+   "sha256": "4f7025a499d4450e3a991c8874bd782cf578ce1a8408af6f7ac57fa1ae9f7f9b"
+  },
+  {
+   "path": "tla+/consensus-commit/CC.toolbox/Model_1/CCSpec.tla",
+   "bytes": 2163,
+   "blob": "d7e98a954048db6cb0f91e49a25101bcfbb7aa19",
+   "sha256": "9d1a13cae136a994806f83eb1cd352ab38eecde5853c4d1c74b648e000192735"
+  },
+  {
+   "path": "tla+/consensus-commit/CC.toolbox/Model_1/MC.cfg",
+   "bytes": 411,
+   "blob": "973d2e4dec784edffff030b7274602b4dbd60e35",
+   "sha256": "af13b9c33ab80b351b52e8de63f2ea4429895ad8a5abc60210ce4013c4fb6071"
+  },
+  {
+   "path": "tla+/consensus-commit/CC.toolbox/Model_1/MC.tla",
+   "bytes": 579,
+   "blob": "29e2afee45577c598de104ac8be430dc45e361c0",
+   "sha256": "d06a0a6273d35000368ebeb7c3e1a241f45a69dc40aa2a740b568b3b6fb8347e"
+  },
+  {
+   "path": "tla+/consensus-commit/CCSpec.tla",
+   "bytes": 2170,
+   "blob": "f6d49a1d4d15e4e3c7ee00217e06c55c3e163f59",
+   "sha256": "6bcef85347e45aef7132d457e83375c39d0002e520d9d7c840da372883488f23"
+  },
+  {
+   "path": "tla+/consensus-commit/CCSpec.toolbox/Model_1/CCSpec.tla",
+   "bytes": 2163,
+   "blob": "d7e98a954048db6cb0f91e49a25101bcfbb7aa19",
+   "sha256": "9d1a13cae136a994806f83eb1cd352ab38eecde5853c4d1c74b648e000192735"
+  },
+  {
+   "path": "tla+/consensus-commit/CCSpec.toolbox/Model_1/MC.cfg",
+   "bytes": 364,
+   "blob": "fd2c1ab46f422e0da06a88d1c52ea1aae2eff969",
+   "sha256": "a36b06c29d2f09fbab67e49d7b603a7a2e53088f455c093ce59f30c29e7b6aef"
+  },
+  {
+   "path": "tla+/consensus-commit/CCSpec.toolbox/Model_1/MC.tla",
+   "bytes": 293,
+   "blob": "2c5aa4a6f9a439070742248f6a238821b08cd553",
+   "sha256": "f2808b329e598d5f69a978b84ebfa6cbc83b37e8e082a986deab3cd597b862da"
+  },
+  {
+   "path": "tla+/consensus-commit/CoordinatorWithGroupCommit.tla",
+   "bytes": 36701,
+   "blob": "9e3282fe11c8371885a26394fbcbc427dc678a34",
+   "sha256": "19de74562a0aaccd9c78265e9472aca4bb027ddc237c0d7e2a08d0140e6088e2"
+  },
+  {
+   "path": "tla+/consensus-commit/CoordinatorWithGroupCommit.toolbox/Model_1/CoordinatorWithGroupCommit.tla",
+   "bytes": 35830,
+   "blob": "021fe75c31a60af5fd61f2797dcd3a0edc1cf403",
+   "sha256": "fc31df7589eba0efc60029ab70595e974dd5257c08a784894afac2117bb66395"
+  },
+  {
+   "path": "tla+/consensus-commit/CoordinatorWithGroupCommit.toolbox/Model_1/MC.cfg",
+   "bytes": 451,
+   "blob": "2232e9a4d5cf25c3a9ab455e8fc98d7cc1613285",
+   "sha256": "21977fc53759624d44421ba646d9598f89f1087438895c9ec7080e7aa6fea743"
+  },
+  {
+   "path": "tla+/consensus-commit/CoordinatorWithGroupCommit.toolbox/Model_1/MC.tla",
+   "bytes": 496,
+   "blob": "1baf16e91f787feb030442bccf60fd70885024aa",
+   "sha256": "516157f23a447413a97a6ed0ac2ea4cc7944eb8029c21504f805b3ddc1cb4172"
+  }
+ ]
+}

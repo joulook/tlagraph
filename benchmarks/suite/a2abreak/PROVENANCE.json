@@ -1,0 +1,68 @@
+{
+ "id": "a2abreak",
+ "upstream": "https://github.com/arlotfi79/A2ABreak",
+ "commit": "fd997407bcb36bffc1b20e36d49165b12d6f0577",
+ "root": "formal_verification/tla/",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 6895,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1070,
+   "blob": "08621d5f4db42aa6361a4524dbdcda0412713a24",
+   "sha256": "d06db691b372135fb3d07ada646348608218dc6ab39b2242797cb72c13a1f9b7"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss.tla",
+   "bytes": 4639,
+   "blob": "e40337cdfc36b17d824517f774cb6b2ffda17a77",
+   "sha256": "d45542135f99ed911266258da16cbc80400a2344feb1e4a928865ea17c8071bf"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_bind_harvest.cfg",
+   "bytes": 165,
+   "blob": "5729585bc44943d117c5cc37a232a5a15e28551e",
+   "sha256": "e56d3bdbac46505c3bf525bb3797a907e651867c04330035b4e7a74697395174"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_fixed.cfg",
+   "bytes": 213,
+   "blob": "4144c048c24042d0f6ab6c0e295f2aa7826a3c24",
+   "sha256": "afc12703ebe0eb0f51912ac927d8c389c2fdb40e72b37d37dc14ec26234c357f"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_hopauth.cfg",
+   "bytes": 158,
+   "blob": "38b31fd54c4124ba5fb916c9a267b2f7b87a1800",
+   "sha256": "16814265321818d07f890ed1d84708e6217d28775df54bba77bb2880158fe7bf"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_origin_harvest.cfg",
+   "bytes": 165,
+   "blob": "b34da856e39a2dc40e958140ef9cbb804d71b37a",
+   "sha256": "391bcbf8b7d9b9eeed3e9d5d92a4d4e9c47504984657992aceb7ab949e9954a9"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_origin_prov.cfg",
+   "bytes": 159,
+   "blob": "35bd426bbfa382d8545cf5c64ec0a2ce390a30a0",
+   "sha256": "a604088c110b054f700bd97fc0e5cef33405721964e23dac02d1e9212338dda3"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_spec_harvest.cfg",
+   "bytes": 166,
+   "blob": "3bc6b0590ebe62f49e46db88accd9c6998072afd",
+   "sha256": "59056765c2ff8e4866e3a0cfc09e1865315240baab248b317ed081bbe94d76fc"
+  },
+  {
+   "path": "formal_verification/tla/IdentityLoss_spec_prov.cfg",
+   "bytes": 160,
+   "blob": "3d86c72cf6bf6cee59ed41d1042c085ff8f414ab",
+   "sha256": "8b682bb456d946c4ea444b876d059487ed8ab0b0a22d615e09784741ad9a4ad0"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "caspaxos",
+ "upstream": "https://github.com/tbg/caspaxos-tla",
+ "commit": "50229e7b8914d4d1f297940a4494b010377fccf8",
+ "root": "",
+ "licence": "NONE",
+ "licenceEvidence": "no licence file or header in the repository",
+ "committed": false,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 18061,
+ "files": [
+  {
+   "path": "CASPaxos.tla",
+   "bytes": 16700,
+   "blob": "14448a1db268dc9e9873332cf089b5b54dc2fee3",
+   "sha256": "a87b537c688ceb9b1582af59fac611c066b32f010f5c359f6905e9723cd61f82"
+  },
+  {
+   "path": "CASPaxos.toolbox/Model_1/MC.cfg",
+   "bytes": 499,
+   "blob": "eb9f00661b9c3f6732ad8ad602fd74efe96e8de9",
+   "sha256": "f0bed07eb163b185e9ea7289bece49c54dbccb36f68f83c97f69bc2302ee4aae"
+  },
+  {
+   "path": "CASPaxos.toolbox/Model_1/MC.tla",
+   "bytes": 862,
+   "blob": "3696339bddd13f25c74469a9b63470e4df4d3fe3",
+   "sha256": "a365f129582c26beae69c6fbf83377688533339ddaa0dbf2676aa3e0a3df7974"
+  }
+ ]
+}

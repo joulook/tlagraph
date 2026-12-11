@@ -1,0 +1,21 @@
+{
+ "id": "raft-ongaro",
+ "upstream": "https://github.com/ongardie/raft.tla",
+ "commit": "6ecbdbcf1bcde2910367cdfd67f31b0bae447ddd",
+ "root": "",
+ "licence": "CC-BY-4.0",
+ "licenceEvidence": "raft.tla header: Copyright 2014 Diego Ongaro, Creative Commons Attribution 4.0 International",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 20059,
+ "files": [
+  {
+   "path": "raft.tla",
+   "bytes": 20059,
+   "blob": "ce9fc1573b576b15c12e4c0dea337fce41be720a",
+   "sha256": "2cf54dbedc5d81f3b108596a24644279a3bbc94cc0980108ee51590c7461cc3b"
+  }
+ ],
+ "licenceSource": "file header (the repository has no licence file)"
+}

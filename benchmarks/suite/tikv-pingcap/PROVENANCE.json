@@ -1,0 +1,266 @@
+{
+ "id": "tikv-pingcap",
+ "upstream": "https://github.com/pingcap/tla-plus",
+ "commit": "5649f86df14c73b0ab8773dda3802bc1937ace8d",
+ "root": "",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 189736,
+ "files": [
+  {
+   "path": "CollapseRollbacks/CollapseRollbacks.tla",
+   "bytes": 18605,
+   "blob": "87c5f03b33100bd618ae311d5d2a4eeee30610ec",
+   "sha256": "22e517abe23f054b5755ec05336f33fbe88e0c09241282535da7666600e0b3b6"
+  },
+  {
+   "path": "CollapseRollbacks/Test1.cfg",
+   "bytes": 348,
+   "blob": "9fa8fa1a66f7a077211e7549609f5815c88e8a06",
+   "sha256": "aa10cc2ad60261f2aaa3bf1367c3bca877d3d5b30137bcd2ddf11035089a5805"
+  },
+  {
+   "path": "CollapseRollbacks/Test1.tla",
+   "bytes": 504,
+   "blob": "e0b9243d744627096e54b73c1523708f27cac5ad",
+   "sha256": "32fe8ab3b4671f7da75370ea8e7c856b04a71cae67008e4c07d8360501b24952"
+  },
+  {
+   "path": "CollapseRollbacks/Test2.cfg",
+   "bytes": 317,
+   "blob": "798dc43ed649189a8417fbb7420641c75efbee7c",
+   "sha256": "d55ff0c87db1a29d7d5ff3c50e22197f471f86236a8c7a4fea8374e694daff35"
+  },
+  {
+   "path": "CollapseRollbacks/Test2.tla",
+   "bytes": 426,
+   "blob": "911d5d9d71fbc6b8c64831c01cb27331d9197014",
+   "sha256": "8f2e15224491bf44dc093716d5f49bf1797e3d949d1656eef3e0d47b478a521b"
+  },
+  {
+   "path": "ConcurrentPercolator/ConcurrentPercolator.tla",
+   "bytes": 16474,
+   "blob": "1b78aa965cd7517a7127a10f120889c3ac5869e9",
+   "sha256": "3b9cc74795b774f5d4c1d46d3b5e07b809779b77255b9d4dfd6949045573eb0b"
+  },
+  {
+   "path": "ConcurrentPercolator/Test1.cfg",
+   "bytes": 348,
+   "blob": "9fa8fa1a66f7a077211e7549609f5815c88e8a06",
+   "sha256": "aa10cc2ad60261f2aaa3bf1367c3bca877d3d5b30137bcd2ddf11035089a5805"
+  },
+  {
+   "path": "ConcurrentPercolator/Test1.tla",
+   "bytes": 507,
+   "blob": "1c320ebdb18a62f03369a4bacb4194b677081874",
+   "sha256": "dd02c8694103a92f04c26de3778e24deb62c8723981a15809cf85576c30fcfa4"
+  },
+  {
+   "path": "ConcurrentPercolator/Test2.cfg",
+   "bytes": 317,
+   "blob": "798dc43ed649189a8417fbb7420641c75efbee7c",
+   "sha256": "d55ff0c87db1a29d7d5ff3c50e22197f471f86236a8c7a4fea8374e694daff35"
+  },
+  {
+   "path": "ConcurrentPercolator/Test2.tla",
+   "bytes": 429,
+   "blob": "1537cc8d611eb2fc6143d0d17a1d9f00b933b5d7",
+   "sha256": "26f849b987e61079642bdb410e1bc37cec18ff92c91d265ffebcf1c71f267124"
+  },
+  {
+   "path": "DistributedTransaction/DistributedTransaction.tla",
+   "bytes": 43222,
+   "blob": "3109719989ce98c2fb65e99841bdc56b5a35400b",
+   "sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
+  },
+  {
+   "path": "DistributedTransaction/Test1.cfg",
+   "bytes": 522,
+   "blob": "9ac3a63abdf3cf68e56b0494ebccd5f34eb3699b",
+   "sha256": "469913b6060a6ceca52c9d83c218e25cb15ef7ae0a4fa779f8272ec08f2fb309"
+  },
+  {
+   "path": "DistributedTransaction/Test1.tla",
+   "bytes": 482,
+   "blob": "1b8f5ead22498a1695975a28ef6c52359b5b027a",
+   "sha256": "b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49"
+  },
+  {
+   "path": "DistributedTransaction/Test2.cfg",
+   "bytes": 532,
+   "blob": "0949218ddbf6fdfe198787d5795fbf90ca1f3583",
+   "sha256": "db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e"
+  },
+  {
+   "path": "DistributedTransaction/Test2.tla",
+   "bytes": 498,
+   "blob": "e31dd2369004ac33357b92873b0477a48e528bf0",
+   "sha256": "63abfe9f7ce438eb5e74281b94cff34edc00b40ce7123ac119453dd1b90ed9c8"
+  },
+  {
+   "path": "DistributedTransaction/Test3.cfg",
+   "bytes": 512,
+   "blob": "9ec836404e0a5fba1aa543cc7a1c2e6c421fb169",
+   "sha256": "b79d5fd2fa3455f851ddca5597499fe524c0389b833ad6471cf2a8ebcdcc45f6"
+  },
+  {
+   "path": "DistributedTransaction/Test3.tla",
+   "bytes": 436,
+   "blob": "f9ba94b19748f39a7d63ee805862325da25fe047",
+   "sha256": "0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942"
+  },
+  {
+   "path": "DistributedTransaction/Test4.cfg",
+   "bytes": 502,
+   "blob": "fff2207b58f2e859beeefd22f7c83a3e6e61c11d",
+   "sha256": "3b659d8656e23f7e5bae4d2690b6e3170c5f318ee967e04f7953edb793449135"
+  },
+  {
+   "path": "DistributedTransaction/Test4.tla",
+   "bytes": 416,
+   "blob": "7878525cd54ea0da32977e52cf287762ed937d15",
+   "sha256": "df2305e969738ef98173406002b4326eeea65b9d73b9bbb8ece0773c7ce5b578"
+  },
+  {
+   "path": "DistributedTransaction/Test5.cfg",
+   "bytes": 532,
+   "blob": "0949218ddbf6fdfe198787d5795fbf90ca1f3583",
+   "sha256": "db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e"
+  },
+  {
+   "path": "DistributedTransaction/Test5.tla",
+   "bytes": 498,
+   "blob": "a5e076c69535d59664c2f020e610e63d0e95a171",
+   "sha256": "307c4e6539e371ce5863e44af1ba0977a49bcb257b496ea2b2dd41ef7a911b77"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 11357,
+   "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "path": "OptimizedCommitTS/OptimizedCommitTS.tla",
+   "bytes": 16814,
+   "blob": "aab9a52a4833be3b42d405279511c46a4ca443a8",
+   "sha256": "ce8973752ed5c9955d60c2a35abc1d33bf3dee644879f8ce041b213fbd67cfca"
+  },
+  {
+   "path": "OptimizedCommitTS/Test1.cfg",
+   "bytes": 348,
+   "blob": "9fa8fa1a66f7a077211e7549609f5815c88e8a06",
+   "sha256": "aa10cc2ad60261f2aaa3bf1367c3bca877d3d5b30137bcd2ddf11035089a5805"
+  },
+  {
+   "path": "OptimizedCommitTS/Test1.tla",
+   "bytes": 504,
+   "blob": "4964aaf11cfb2485c1dcc8c0fd90c93ce0a05e2d",
+   "sha256": "9a848ed5d10762c5ccb0fb4a6e8cf9ae187d7100bf26b7944c34899990da04ab"
+  },
+  {
+   "path": "OptimizedCommitTS/Test2.cfg",
+   "bytes": 317,
+   "blob": "798dc43ed649189a8417fbb7420641c75efbee7c",
+   "sha256": "d55ff0c87db1a29d7d5ff3c50e22197f471f86236a8c7a4fea8374e694daff35"
+  },
+  {
+   "path": "OptimizedCommitTS/Test2.tla",
+   "bytes": 426,
+   "blob": "3aa99a59d6fa6abdc520988f1cddeb8c478fe8fe",
+   "sha256": "852045113796d3fa7c423317324c9c1387408f698e2c03421cf4aa4ce57fbb6f"
+  },
+  {
+   "path": "Percolator/Percolator.tla",
+   "bytes": 15022,
+   "blob": "9e21a759a56bae67babf29a3a1c11c9e1f7502f0",
+   "sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114"
+  },
+  {
+   "path": "Percolator/Test1.cfg",
+   "bytes": 312,
+   "blob": "2e0aabd49f1ce0571ff5b7868250f64d88856229",
+   "sha256": "50bd414f342d5d27cb9ca135f63f6cf28494a3d0c666e2819746e39ba1137072"
+  },
+  {
+   "path": "Percolator/Test1.tla",
+   "bytes": 497,
+   "blob": "3f8e7ab52da81c559817a4bbe7fb369cdb0089fd",
+   "sha256": "1899d20a457d829bb2c469d4e553e87d518f33f1e4475b994d51108b6490309c"
+  },
+  {
+   "path": "Percolator/Test2.cfg",
+   "bytes": 281,
+   "blob": "86be2b1357ebc7cfc802ab126510c007ed7d7ee0",
+   "sha256": "461c6d12bd933fd066afe29ce8f2c813e6637f7da4b20e614905883bc0a7effd"
+  },
+  {
+   "path": "Percolator/Test2.tla",
+   "bytes": 419,
+   "blob": "944a649462e6dacc86eb2746dad14773a246ae6d",
+   "sha256": "7a36da7e033ae125a5f1e7fc42d384a5319a6851551f1b816a1b8e2341d50e81"
+  },
+  {
+   "path": "Raft/Raft.tla",
+   "bytes": 19939,
+   "blob": "53a14d4b2b19e65f99bf71c4d898fd71e80d2185",
+   "sha256": "8cd22f8124800cf3697b7e879d718133c4e065529141ea449ff98f1aaeae504e"
+  },
+  {
+   "path": "RaftMerge/RaftMerge.tla",
+   "bytes": 19636,
+   "blob": "f9240b2565d122aa3af259d2c56c4e66e7cb59aa",
+   "sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b"
+  },
+  {
+   "path": "RaftMerge/Test1.cfg",
+   "bytes": 581,
+   "blob": "0b1d697d4d30bab68402c1415ea9f1fa8471808b",
+   "sha256": "cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794"
+  },
+  {
+   "path": "RaftMerge/Test2.cfg",
+   "bytes": 581,
+   "blob": "7b7637d4ee94f9a70a07b5a5ab715279c758792c",
+   "sha256": "fbf8854fcdf9571ab9d0135b0a561b4b694f6a2d3298563e4d22a2e759897405"
+  },
+  {
+   "path": "RaftMerge/Test3.cfg",
+   "bytes": 580,
+   "blob": "8ccff88b621dedddabf537e26547939dabd0764b",
+   "sha256": "3d88b6258f5c83e4dc65dcdd63b818a0606ce58c52bf2c0f3e2d4c10e6584648"
+  },
+  {
+   "path": "RaftMerge/Test4.cfg",
+   "bytes": 580,
+   "blob": "7bef2d6303e8352b8f7307d6af6d78f36df22b7c",
+   "sha256": "722ea0b0af04d28364ce95d3b6eb8ad67ce2de1825510ff778c21c1904b18b9d"
+  },
+  {
+   "path": "ResolvedTS/MC.cfg",
+   "bytes": 407,
+   "blob": "1c357de7c73db3de970cf2222cfa76ba2db0a673",
+   "sha256": "3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700"
+  },
+  {
+   "path": "ResolvedTS/MC.tla",
+   "bytes": 447,
+   "blob": "3b0215069769ce5cb1704ff00c778aad229d474c",
+   "sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
+  },
+  {
+   "path": "ResolvedTS/ResolvedTS.tla",
+   "bytes": 9001,
+   "blob": "dd119c620d35eda8d62c820f6543746f8196104a",
+   "sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8"
+  },
+  {
+   "path": "TwoPC/TLAPS/TwoPC.tla",
+   "bytes": 5260,
+   "blob": "967b11c781c6204632767a150261bd8b3e7a844b",
+   "sha256": "06c3dad0a615313cceb9b6688df24e9ab8bdbb8fb8db2e0709d48bafe529c007"
+  }
+ ]
+}

@@ -1,0 +1,704 @@
+{
+ "id": "pilotswarm",
+ "upstream": "https://github.com/microsoft/PilotSwarm",
+ "commit": "03c00d0d3175857afd5893ffc895bffaac5d4a19",
+ "root": "docs/formal/",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 1985732,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1121,
+   "blob": "a758344e609ec0e393c61e84b90011cd01efc0ad",
+   "sha256": "d6a63c1f42286bbcd74a0ef0d22d1101e36af6deb14cf4c5c927573108a4502d"
+  },
+  {
+   "path": "docs/formal/README.md",
+   "bytes": 22013,
+   "blob": "81b9d12990fff43507089d95aa6606d0090cf430",
+   "sha256": "3b598e100aa5813a765839fc79cd89871f18084f837e20e3c66fa0f1ba076e9e"
+  },
+  {
+   "path": "docs/formal/SessionEventWake.cfg",
+   "bytes": 218,
+   "blob": "d21b71f87ce6da180e90198d4ebe05e22f52b1cc",
+   "sha256": "0b29eb8108b46adbd6d683af16402f4f11aac5122711c0f6791a3d01d24f9e7f"
+  },
+  {
+   "path": "docs/formal/SessionEventWake.tla",
+   "bytes": 13698,
+   "blob": "fc03cd1ab160dd92a0103f6384d35ef334dac0cf",
+   "sha256": "d25d7a281546f9477f2972bccab111b5591df6be16c117393e94c260fe69f249"
+  },
+  {
+   "path": "docs/formal/SessionEventWake_witness.cfg",
+   "bytes": 210,
+   "blob": "f09ea14be6e64c9e432e3c3fb8c4c8a26fe7c223",
+   "sha256": "9ccd6116ef2146f9c28ee8ccc167ca67187a69ec011a266509a5c35cba2b302a"
+  },
+  {
+   "path": "docs/formal/session-orchestration/CarriedGiveBack.tla",
+   "bytes": 12471,
+   "blob": "64ac43aadefb7545c3e0409646af3f3b7b77d901",
+   "sha256": "d26b5844608ac897ebc37c8ee44018874cb887d464ed74842c0ed79fc8b80cf6"
+  },
+  {
+   "path": "docs/formal/session-orchestration/ChildDelivery.tla",
+   "bytes": 5232,
+   "blob": "39bf33c8222b90727bbdc335fd7bb835e74f1000",
+   "sha256": "143c87b3c3c45cafb551e83d2a2be38f1662169bfaa11614b7cd6b5ef60daed3"
+  },
+  {
+   "path": "docs/formal/session-orchestration/DeliveryIdentity.tla",
+   "bytes": 2678,
+   "blob": "06ce0397efcbfc2a94d8a37683503fee2b801b3e",
+   "sha256": "7efeff92a6f649dfffd2c4547f09994fff92ba2b89337a90340f66425b3eb59f"
+  },
+  {
+   "path": "docs/formal/session-orchestration/DigestWindow.tla",
+   "bytes": 4949,
+   "blob": "09574d9696c009f86726afd8acfbbca6c6f0cae1",
+   "sha256": "2d0cd254bcab854ac10cabe7a87ffdbdd5a01cb6507dfc356df000fd4cda8f5a"
+  },
+  {
+   "path": "docs/formal/session-orchestration/ForcedRefresh.tla",
+   "bytes": 2952,
+   "blob": "54bebac38658a4fffae9614de82c89b73ba5b172",
+   "sha256": "164f0ad7690e1b501519140b4046d5bc21cdf8b200a7f49be3b875a8453ca826"
+  },
+  {
+   "path": "docs/formal/session-orchestration/IntakeDrain.tla",
+   "bytes": 7185,
+   "blob": "705f5135785a90d8b27c34418d5001ef1a0658cb",
+   "sha256": "bef3e997782ffa5e2d8de0b22cf23914b22359f632a09c74436acd2e03f609cf"
+  },
+  {
+   "path": "docs/formal/session-orchestration/MergeRule.tla",
+   "bytes": 7747,
+   "blob": "a74dc89d8687221c059bd97a47c31abc4b6c25ac",
+   "sha256": "63f694fdf061d66d93f50a6dd59262cfad0b268fdfb5f6f58598adca8564ae5c"
+  },
+  {
+   "path": "docs/formal/session-orchestration/OwnedRetry.tla",
+   "bytes": 12706,
+   "blob": "a23a99fc4ef0be9f888e526b2ce60deeeb506641",
+   "sha256": "19358cae5eb1c99f7746abc7695395741f29c0d7736dfc80f143ed1b6089beea"
+  },
+  {
+   "path": "docs/formal/session-orchestration/README.md",
+   "bytes": 52414,
+   "blob": "76dbbeae83a5c2e280f059c426688fd291837244",
+   "sha256": "b9ef8929c2728f4d07a963091327bd5d9f0ec4067da8906f07af0d93363d0a27"
+  },
+  {
+   "path": "docs/formal/session-orchestration/RehydrationNotice.tla",
+   "bytes": 13620,
+   "blob": "08856c045545752bd601eb054880f6954f2a8037",
+   "sha256": "94826c84f6c992e461e1239c85c463651f28675053a625588a3e79e868bcb7bb"
+  },
+  {
+   "path": "docs/formal/session-orchestration/RollingDeploy.tla",
+   "bytes": 6544,
+   "blob": "967008f7c3caaf20c1b520eea6894747cff86aa0",
+   "sha256": "34fe0d090e6db04d5133647277353534a9b43ee211dc8d519e8ed291af48f2ed"
+  },
+  {
+   "path": "docs/formal/session-orchestration/RuntimeLoss.tla",
+   "bytes": 16954,
+   "blob": "a2e7ec3d15ab46299015f5e4c866368a6ddd9729",
+   "sha256": "24dbb69bd69ea7b3d1833a665a78e37f2d88f6401398ae072f2b5cccfe45906a"
+  },
+  {
+   "path": "docs/formal/session-orchestration/SnapshotWarmDrop.tla",
+   "bytes": 6571,
+   "blob": "d7e5229aa32cf8a936ff46e62142bcad5fc192ea",
+   "sha256": "ed328436cc24e1dc3736d06c065a727504fa257171d9f6c5de51975fdb4dd236"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TimerGeneration.tla",
+   "bytes": 2970,
+   "blob": "2cb76533fa85ce51dd1eeaf1fd0b118e8b222ec9",
+   "sha256": "68e50869f839de9513c0cf57d157e466a6897f7144fb05090d9878546c78ae79"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TimerHandoff.tla",
+   "bytes": 4148,
+   "blob": "00d88250be55c9c311e2ea051d2f8f7b41c4f9e0",
+   "sha256": "12973732dee449a910652cec7e1ffe98c06af19e83f2f089f6b463bb23b2eb77"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TimerInterrupt.tla",
+   "bytes": 3135,
+   "blob": "9dd5af3cb34e30b88851d66cc1f3dcd6a27f0749",
+   "sha256": "788529c752ab69716f174235054f0bea71f19beb2175280b81223f07ec6f351c"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TimerStarvation.tla",
+   "bytes": 2451,
+   "blob": "ad2b1c5dccd13a89949f29cfa55eae5ca0699b58",
+   "sha256": "0802d4431cb6a1b1a5c8d892a52cc1952f7bfbc39cc91bb2e3c870aa0dcae459"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TurnCommit.tla",
+   "bytes": 2164,
+   "blob": "38683d022741b3c3d74a39fb7dd537008e0686a7",
+   "sha256": "c4bcbc63c1b39f036e4b590eb486c2fc5827e425c00ea19336465faee7e60d7f"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TurnCut.tla",
+   "bytes": 25767,
+   "blob": "f7e7cfc3568983cd2d5da428549f9b06adc65649",
+   "sha256": "5c907d26f0bb10b33de627f532efb33eedab6701f8b3bbf0502359084bdf7dfa"
+  },
+  {
+   "path": "docs/formal/session-orchestration/TurnLoop.tla",
+   "bytes": 8033,
+   "blob": "b14d29ed88251b157555498056d7e17c9d940e9f",
+   "sha256": "63bcac114c742a32a866cec3dbbd71c16cfd509ea8ed231da40ad7643fd0d9b0"
+  },
+  {
+   "path": "docs/formal/session-orchestration/VersionHandoff.tla",
+   "bytes": 9650,
+   "blob": "611630a6cfdfa42e9a7330b32d33f2f799a01d22",
+   "sha256": "86a0a47735a9987cc1b01e3a9e7db3c209ba4ed18396a85f0212e2efe28d7be5"
+  },
+  {
+   "path": "docs/formal/session-orchestration/WorkerShutdown.tla",
+   "bytes": 6990,
+   "blob": "cea5b7e02c654ff851fd7e43f3a8e23832c33143",
+   "sha256": "fb30ffb1dc74c821f91f6669f84ffe13f51a3a221688d011a7dabe59d985ba34"
+  },
+  {
+   "path": "docs/formal/tools/leakage/LeakChain.tla",
+   "bytes": 7816,
+   "blob": "0ad27fe73da93d1cf3228b3ae930e72da4cd2786",
+   "sha256": "33e3d3e05be7649749b040d035c2d29e4fba8383f2800eceeea8b6371079cdaf"
+  },
+  {
+   "path": "docs/formal/tools/leakage/LeakCore.tla",
+   "bytes": 8304,
+   "blob": "7f9fd5738ee142f3b86b43d28d997a0ae32bbc3b",
+   "sha256": "cbe1f25415b38fb05c8e68ca6d05754f427b75d5e81b0fbbf3594b1800f11288"
+  },
+  {
+   "path": "docs/formal/tools/leakage/LeakRules.tla",
+   "bytes": 7922,
+   "blob": "b766037607ebad89960e72592fff18d1d7d39876",
+   "sha256": "7683e652e078487ff2892cc88bac517b18e944cc6f6b119983eaf0fc302b3088"
+  },
+  {
+   "path": "docs/formal/tools/leakage/LeakStore.tla",
+   "bytes": 13071,
+   "blob": "57a00e47dd6684d204c878defe2ff5a6169c85c6",
+   "sha256": "caf3ed721bc213ca602853b9515c3a5e8f4fdb399f0c3d1f2ddac7fcb852b27e"
+  },
+  {
+   "path": "docs/formal/tools/leakage/README.md",
+   "bytes": 5847,
+   "blob": "5cc6a3a061334f9458ef5e16c50981d612a64d32",
+   "sha256": "40c4fc4d782b0b3e831211d2bdd0542341674dea3ea189a961e421b263212c85"
+  },
+  {
+   "path": "docs/formal/workflow/README.md",
+   "bytes": 141741,
+   "blob": "e902f21969ba502d13d97cc48037b79e5c5b467a",
+   "sha256": "97474aa0f6f4e6bcf663d52fb380a259a48ebc643998629a90508d85c94fbbec"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowAdmission.tla",
+   "bytes": 17624,
+   "blob": "b1bf85c91714e6c4860b3e2807b3dc8020a14118",
+   "sha256": "cfddb5f45c3e36803707e6f47e69aaabc94f270637c2b00509cd5f546017ac91"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowLifecycle.tla",
+   "bytes": 27731,
+   "blob": "5bb51185236324792c87306e7e6f14fb3dab27db",
+   "sha256": "9c5d9e30400c4876861336cd7fb0245649ad937693203ee568be27a70387c935"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowReceive.tla",
+   "bytes": 26181,
+   "blob": "15480ac7c085f31f13eb739c144562d92590bd52",
+   "sha256": "c1891cfcbcda7c363c489ae0e224ba76e6e67103082ea9dbef36cf267fab6a72"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowRun.tla",
+   "bytes": 36249,
+   "blob": "85764dd7d979f26d989cf03b4639d8dc05050c87",
+   "sha256": "424274b8ccf14fea1190147874650fa6454db775238b1650e8ed7fd125c4e822"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowSend.tla",
+   "bytes": 22996,
+   "blob": "8798d9ab29c43bf165d5a1f904c566e87eb67bfe",
+   "sha256": "a3e0e5f37899800fe925eeaea7eb54e4ab6ea0ba0d7b524acc8322c8fba289e2"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowSessionCommands.tla",
+   "bytes": 15643,
+   "blob": "ade782f692e64c818258dfc321ea2151308c2d21",
+   "sha256": "71bf9a401669cd394a7891369d3ea43756377820ec0876153b018578cf83e99b"
+  },
+  {
+   "path": "docs/formal/workflow/WorkflowWait.tla",
+   "bytes": 21186,
+   "blob": "bce434a0d1ce507fae3e8800da7b728ad853e3b2",
+   "sha256": "56fef0d1f71490c205bf01ff411a2b9839ec35f01ebd028d34b5359f631ea7f5"
+  },
+  {
+   "path": "docs/formal/workflow/approval/README.md",
+   "bytes": 10787,
+   "blob": "7693118bb53ba8a138e9a6461421b2202ee06146",
+   "sha256": "56b674dcf8f29e3219028f351bbc2817acbdc73b426fe405aee56df4702f8598"
+  },
+  {
+   "path": "docs/formal/workflow/approval/WorkflowApproval.tla",
+   "bytes": 23506,
+   "blob": "a1c4119fc7bbe2ee056d3b63916bc78ca50884f8",
+   "sha256": "4f982b0b1a500793d66b6ce98cd9c39470ebef2c0306df2a73030b0781e403d6"
+  },
+  {
+   "path": "docs/formal/workflow/carry/README.md",
+   "bytes": 4870,
+   "blob": "2c2ec4827265eb394efbc582cf4c4b1d7dcb4401",
+   "sha256": "7fe7df533672c01fd02e18625ec41f8e8a7a0f2a41ecdcb66304c0e6b77ae084"
+  },
+  {
+   "path": "docs/formal/workflow/carry/WorkflowCarry.tla",
+   "bytes": 12656,
+   "blob": "c39ce7f94f3c13b71f3947714e1a52528a9afeae",
+   "sha256": "8afbaff3ea06fa6a8e96f7ad15fa50be1bcd0d8efc296ab5304645ea0bd9f898"
+  },
+  {
+   "path": "docs/formal/workflow/continued-session/README.md",
+   "bytes": 28574,
+   "blob": "eaf25de7672512ea90dc8bd7999e30dbed1f391b",
+   "sha256": "ce0caace07d468b9e5510500e74a5a81fd57102ed21ffb76ab7ecfefd1c20530"
+  },
+  {
+   "path": "docs/formal/workflow/continued-session/WfBranchContinuedSession.tla",
+   "bytes": 37024,
+   "blob": "d76a48982fd95212bee1b40e24636f976c668b4b",
+   "sha256": "ac22c0fdb792282fa7a8ea8b769474a8fdb27400279f2ee46056e76d06d784d4"
+  },
+  {
+   "path": "docs/formal/workflow/continued-session/WfContinuedSession.tla",
+   "bytes": 55792,
+   "blob": "aa775c58f26bc979cd6d9b968c8bfe7998f29466",
+   "sha256": "014926672f2efb3ae1763c5650f44656108ee13c0e43af48de393f18f77568f5"
+  },
+  {
+   "path": "docs/formal/workflow/decision/README.md",
+   "bytes": 5435,
+   "blob": "3470cbf3c8622196b478e0ca04be1597cf334243",
+   "sha256": "6a395fd1125a8f7104375f5173c211fbb4edb4c380e00f704b5210f99aab1871"
+  },
+  {
+   "path": "docs/formal/workflow/decision/WorkflowDecision.tla",
+   "bytes": 18185,
+   "blob": "122ff6d3a26fae85a9546ee1b1f6100b91ba312b",
+   "sha256": "e7ce7e3c226c1749e5acbf9a102e17e5f4fe6dc3da755d99ed33be9ed35f2e20"
+  },
+  {
+   "path": "docs/formal/workflow/fork-join/AbsForkJoin.tla",
+   "bytes": 4934,
+   "blob": "e0cba4d1ac25e76873c06af7677b160ac29ad88f",
+   "sha256": "45974e87f22a5ccba59328fa21dc047ee3ec52157b3f4b092d6c1c357e1dfbdb"
+  },
+  {
+   "path": "docs/formal/workflow/fork-join/README.md",
+   "bytes": 8658,
+   "blob": "f7b71c08ea779fe2e68b81bce148389bd3f895e6",
+   "sha256": "f02e4484ed9d2177613bd2ecd8fdff3bb4d7ab4628fcb3921ffc5052f9b86e0a"
+  },
+  {
+   "path": "docs/formal/workflow/fork-join/WfForkJoin.tla",
+   "bytes": 49067,
+   "blob": "e866f605621b6648adfa8fcb687f14b7506c9c28",
+   "sha256": "e9fc23ff7498a8539ff59203403086c91b97c51eed195a3a28dd325ce7ced8d2"
+  },
+  {
+   "path": "docs/formal/workflow/fork-join/WfForkTokens.tla",
+   "bytes": 12365,
+   "blob": "5b902a1bad58977a24342502f4963bc6df48ef95",
+   "sha256": "b6bd9a2681dd10ff9c19012b1878ec2b55a90a66189694f4d5e92ef588ca1a6f"
+  },
+  {
+   "path": "docs/formal/workflow/handoff/ControllerHandoff.tla",
+   "bytes": 7805,
+   "blob": "a28e75321229ea1a58384328292c931d7db0563e",
+   "sha256": "0c39a3770b7da63d7c3de7340dd4e6b9798cca2dd3666db557e4c4972246f96a"
+  },
+  {
+   "path": "docs/formal/workflow/handoff/README.md",
+   "bytes": 5453,
+   "blob": "a597db12c5c53da9e5d83e3673f78c57e7b4ba7d",
+   "sha256": "1f693a978c8b3bca857aadf5ff495e4de4702ed7afeee373d9dcc0fb6d870f8f"
+  },
+  {
+   "path": "docs/formal/workflow/idle-wake/README.md",
+   "bytes": 3130,
+   "blob": "e9e2ee9b175c78a14cb20c210589e57b95213db1",
+   "sha256": "c195a01dd9c8e2d93f167a6fa9107530b33c88497b85f619c5b2461447bebf2d"
+  },
+  {
+   "path": "docs/formal/workflow/idle-wake/WfIdleWake.tla",
+   "bytes": 4114,
+   "blob": "e3f82e92002694fee13e43e0dab9e50a92c334ff",
+   "sha256": "6b3b1e7b2be6912195122448eac3ef32741e0e8c008090e61130602d72bd793f"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/README.md",
+   "bytes": 37021,
+   "blob": "323265e3390244882847e705c370a2ca3eb3cbb1",
+   "sha256": "c7685f7c78382118e11adfd8a58a146cfee33123e5f6fa89fbdf4cbc7a6ed5a2"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfAgent.tla",
+   "bytes": 24448,
+   "blob": "b984aba314f49ed985d14f22410c8c53ce60e2b9",
+   "sha256": "c9326cb62a1b645e9a5c7757f688fb8f7979a0327dad74036dd1572e6e10b8d5"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfExecLease.tla",
+   "bytes": 10462,
+   "blob": "01705938b8a19acc4f7cacb81b30dbd398cd2fca",
+   "sha256": "a5df1ebba34e04a08c44ca9d3674d123bca79ce045045ac07c705bbbdc78241e"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfExecShare.tla",
+   "bytes": 26010,
+   "blob": "0f750ea7f64dbb15c663973b677b877b2cf9c675",
+   "sha256": "a08a3fc7c25ceec2162e0f98f3fe0a90ade21c5f827c1924e8e302dd5908076a"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfExecutor.tla",
+   "bytes": 7403,
+   "blob": "7606eb93a934b6056ab2f61ceeefeced2541c7e7",
+   "sha256": "9ae74a598cc474675c937095bf0811241a06971f6f6a305feb348dc49a2f3739"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfGraph.tla",
+   "bytes": 48169,
+   "blob": "3155ffb4a8807a5be638763cda29b5b4dfcb8a13",
+   "sha256": "fdfbc33e805dcea2ad1318a21db3242d939b391a0733fea93a772611c62cf9cf"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfPaging.tla",
+   "bytes": 5069,
+   "blob": "8250db5a6e22d2ad23fa8a1de54d1f3182e8f81a",
+   "sha256": "dfa87f97b428942d73fa140b7932490eb355acb8d2b6686f07099b4c7df72704"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfParent.tla",
+   "bytes": 47145,
+   "blob": "fce42743e50d1bc023c65ac80e289d47d63a5fee",
+   "sha256": "7c5802a11eea4156f6c294de5d42f53f6e4048958fdb9672d99780b61e5b0078"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfPaused.tla",
+   "bytes": 24126,
+   "blob": "c168aa3ac3b4b9e9d55481ab96c38273c88f7602",
+   "sha256": "6efcfbd199bad2fa670cefa478aa9355d523a3459c8ecf78e4ccdc0ce4885bc6"
+  },
+  {
+   "path": "docs/formal/workflow/orchestration/WfRecover.tla",
+   "bytes": 10327,
+   "blob": "604ab8136ecd1eeb9ab314cbfb1a8c25de5891de",
+   "sha256": "f2d03cca47e91f154a92a80d5f76f1d55184254f7a07d7f5e53f3fad9a28af17"
+  },
+  {
+   "path": "docs/formal/workflow/paired/MCWorkflowRequestCode8021Clock.tla",
+   "bytes": 1255,
+   "blob": "b1c2799c52481baaeb916b4f15c6eb352a5c5685",
+   "sha256": "b1605f56824fe524e82ae0be7ba9a93d9bcb6fd341e9e3309544a840725b4327"
+  },
+  {
+   "path": "docs/formal/workflow/paired/MCWorkflowRequestSpec57Late.tla",
+   "bytes": 1610,
+   "blob": "8031d0c36eee0e7041516516ae756b034017adf1",
+   "sha256": "632a35ca467c23ae52873dbca4e8c7d37088d7b5529ad43228bdd76169d33b14"
+  },
+  {
+   "path": "docs/formal/workflow/paired/MCWorkflowRequestSpecView.tla",
+   "bytes": 1662,
+   "blob": "320906d8583e4fe78f9308198c4d4d9d39127601",
+   "sha256": "73d380f86bd5151f275660ffa7045d8cfef52468975544a21cd3a205e5bfdd52"
+  },
+  {
+   "path": "docs/formal/workflow/paired/README.md",
+   "bytes": 13721,
+   "blob": "0137e0c68c26d75f93bd1d5c6ee3245cdabafa9c",
+   "sha256": "ee815b91306f0c82521ff78e9c972b015542e3731d633d58e25fe6cce27b4810"
+  },
+  {
+   "path": "docs/formal/workflow/paired/WorkflowRequestCode.tla",
+   "bytes": 16625,
+   "blob": "e262ff12598734f951d55b8e34e5e59f5e27a095",
+   "sha256": "b6e36912845388bdb52caaafcc8218f212aeadaeb306970d9259b03b8b85dfcc"
+  },
+  {
+   "path": "docs/formal/workflow/paired/WorkflowRequestCode57.tla",
+   "bytes": 18128,
+   "blob": "c2fe5e330467f3987b099d0f6606f6c2506f8c92",
+   "sha256": "e4484f50ed4c1559c381ed43a9d0d05014fb21c6eb809be70c70acf6b289b0e8"
+  },
+  {
+   "path": "docs/formal/workflow/paired/WorkflowRequestCodeAuth.tla",
+   "bytes": 2939,
+   "blob": "d4393f34e131d2a960490d91e9fc58cdd778e6b0",
+   "sha256": "f57e9e9b7e52a9aaf1c76192f8258d9ff44db326b3bcb3e1f9edec14460c67f3"
+  },
+  {
+   "path": "docs/formal/workflow/paired/WorkflowRequestSpec.tla",
+   "bytes": 30553,
+   "blob": "e5d77af6a8e4ad41f9ef18d14e1a6d146b475ac6",
+   "sha256": "d88b8f93fb2bfced1a3db167886f886cf9de46e8174a255f69e9e33a25baaee8"
+  },
+  {
+   "path": "docs/formal/workflow/paired/WorkflowRequestSpec57.tla",
+   "bytes": 33394,
+   "blob": "95918a4a22b6bb8aba8e8509ad0ffc6da9141f08",
+   "sha256": "237745a7a35031da338cb3edc6b8faa5caae60bb00089f5604a2b818351e1ac7"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCExposureCode1e24Composed.tla",
+   "bytes": 2454,
+   "blob": "7baa2d21b4fb041975ac3b1d85864dda8ec0a7af",
+   "sha256": "1efd24377be430b117700c61793b115c4c97e1d72aa08b645378acfde155a0c4"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCExposureCode1e24Runs.tla",
+   "bytes": 15826,
+   "blob": "c8e93ae881529a0378663a7cc977bec64593f317",
+   "sha256": "69a77298fe164ac8b3348673f42d8dce67e5047d7ea80ff3003231edd98ab7a8"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCExposureCodeC1EndCancel.tla",
+   "bytes": 11321,
+   "blob": "05dc67c7df4b7f8aed269610aa87d4a8cace61d3",
+   "sha256": "28f8251580466e5adf86c1c027dffd314ed32686a5585aa5275cc9a4fefdd46e"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCExposureCodeC1Runs.tla",
+   "bytes": 11103,
+   "blob": "7d3c14000fba5ed4f31f99ec5981b0928d8583b3",
+   "sha256": "ee193bb95e1af710dcac6a8d39e2a27a2170d7962fb69cc2dd5327076830279e"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCExposureCodeRefines1e24.tla",
+   "bytes": 10568,
+   "blob": "450a55cc4dd530854fbfc1a20cea33f6cbd34cc9",
+   "sha256": "9479a3e725a002e56947139d8f8fbd8872b4dc1b3c9b75d4fa5635c8f3330e35"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCRecipientTurnGWitness.tla",
+   "bytes": 2119,
+   "blob": "50812e245c8064d405be673b72426b9709395e4a",
+   "sha256": "822b2f4c943796b5639d7f8dbb7f57cb1b8457712dd634da27ec567cb85a3070"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/MCRecipientTurnWitness.tla",
+   "bytes": 3979,
+   "blob": "08b14cad36501ed13ff05040868b49a761c540af",
+   "sha256": "7c8ea523ad880eb56559cd67e3a0addc9424b36a5700202abe06694f2c4eae58"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/README.md",
+   "bytes": 20652,
+   "blob": "35dfc320edc619c8c57982a091b30a441cd08e21",
+   "sha256": "8fa61c2a296dbbf8d5619afe1a841a0dfc23fa2663be47a2e3b3d78378ef0343"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientCancelOrder22A.tla",
+   "bytes": 13777,
+   "blob": "14af9efb296530e6e658a40ee603385f37678f04",
+   "sha256": "650c3339d82d88c2569108bb1d7352122625a12449d23b89af42e0b413023b8e"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientCancelOrderB92.tla",
+   "bytes": 12556,
+   "blob": "5fa2624bf20f342d4a6df1749b6bbda577a318df",
+   "sha256": "361793ce38a0135a8d6ffbe39eabde6fdad39af7078f64cc9483cc691f741fe2"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientCancelOrderSpec.tla",
+   "bytes": 3881,
+   "blob": "4607aa3a3a8e34a5d9174452f6fb736f11e3e98e",
+   "sha256": "be8a2a0294381c30669cd9117b2873d8f2f5ab4471c62e3c23b6e63452886eec"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientExposureCode.tla",
+   "bytes": 22519,
+   "blob": "5797ae30b65abc19d95f476953c87ad3bc28348a",
+   "sha256": "f7ec312c98a72de9d6942ce691306d6d9c34fc77079d1a3c6e57d5676254668e"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientExposureSpec.tla",
+   "bytes": 25413,
+   "blob": "c010d9026fdb9a6c1769f1bc3756b99cff3bf7b6",
+   "sha256": "8bc9baf780cfd56c7425bf8cd05b70c3aac42cfbbfe247a3d30947caeaba91b4"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientIntakeCode.tla",
+   "bytes": 26190,
+   "blob": "f7a7761b58b3e829ebdf6bb9937e4f2e8828b344",
+   "sha256": "0294a5c3826f6b0e4b8c954c57f98021c522d97c011ba2094e39d0ff23de799c"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientIntakeSpec.tla",
+   "bytes": 21297,
+   "blob": "5bc2e98bd26107a745fad9d13ad33a90694c619a",
+   "sha256": "3abeb63cd8d930dd8f22fa79f54e0eb848e3acc85f5f29c15d9738cd70f41a74"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientTurnCode.tla",
+   "bytes": 19014,
+   "blob": "b4b5dc6e99e913d93379cbbbf3c1c0626e68ff0d",
+   "sha256": "b3091a81b891aa77d73b644a2da7d229df06a2ed70a967cac7bb17362c43bc19"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientTurnCodeG.tla",
+   "bytes": 2168,
+   "blob": "1f5b50e8afe47d7584ed8f3de16807d59b3ca4b6",
+   "sha256": "b0512d044e0b0656dbaee5195d9b3d888bd5df1dd08dceb10e4bf7f64dd86854"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientTurnSpec.tla",
+   "bytes": 12129,
+   "blob": "67634e8d592cfe5efa344ce58d8a58bf0e18916f",
+   "sha256": "3f22d58ba4f5e878c37c324b47a014ab9a7fc7c99fc26abe263773a543ee8a10"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientTurnSpecG.tla",
+   "bytes": 12687,
+   "blob": "0a0b12037cc5e3b2933851bdd1733d1a2f04d456",
+   "sha256": "4ed86f5007e7d8aaefa354ec641006fd0488b9a5e3bf137cb07d6f8856d0e1ff"
+  },
+  {
+   "path": "docs/formal/workflow/paired/recipient/RecipientTurnSpecR2.tla",
+   "bytes": 3390,
+   "blob": "2aefbe0257fe2245e9c9e5310a7ab7c9d681b7bd",
+   "sha256": "7def5a8cfc48b4c541601dd790f678c7e0f4658bfc04c934d98532637dac6369"
+  },
+  {
+   "path": "docs/formal/workflow/paired/request/MCRequestBStrict.tla",
+   "bytes": 2875,
+   "blob": "259871529d247f82e8ef960fe3f214c10663417b",
+   "sha256": "f49e23a6e87c9cbb589d8c459bf4e56c7786e8299bbcc0fec10f4a3ba6fb1740"
+  },
+  {
+   "path": "docs/formal/workflow/paired/request/MCRequestCandidate.tla",
+   "bytes": 1926,
+   "blob": "9e24a7d307a3ac23f0de80f444b44571abef5f32",
+   "sha256": "5b9176ae140b42e7be10db0d71881e9d952e7f8468a364c4230866123fa69fdc"
+  },
+  {
+   "path": "docs/formal/workflow/paired/request/README.md",
+   "bytes": 6971,
+   "blob": "df3976a825a01d36b6f8bbd76428f7ec4224917f",
+   "sha256": "c82b21e5e6547ffe52b9ab3e9c72c1db4807319dbe57054709902250217c885d"
+  },
+  {
+   "path": "docs/formal/workflow/paired/request/WorkflowRequestSpec57.tla",
+   "bytes": 33394,
+   "blob": "95918a4a22b6bb8aba8e8509ad0ffc6da9141f08",
+   "sha256": "237745a7a35031da338cb3edc6b8faa5caae60bb00089f5604a2b818351e1ac7"
+  },
+  {
+   "path": "docs/formal/workflow/paired/request/WorkflowRequestSpecB.tla",
+   "bytes": 4095,
+   "blob": "a21867406ce8f2ba79a9fa15f9b96b7d14c47aa9",
+   "sha256": "01b8d227f01a8e6c67d55e1089be4f47b15644bfcd27a2396030233c0e33fb5c"
+  },
+  {
+   "path": "docs/formal/workflow/parallel/README.md",
+   "bytes": 12790,
+   "blob": "c4eb4c7937f94dade3cbf80c638d8a37ca6503c1",
+   "sha256": "c5e381e8c2155f71bb75326e90cd22e32141510da11fcf63591d53114f48d307"
+  },
+  {
+   "path": "docs/formal/workflow/parallel/WorkflowParallel.tla",
+   "bytes": 50239,
+   "blob": "5554db32bf817dcedd6908120d767b302cc4f4c0",
+   "sha256": "19fe1382e5864f8680c8a338040084e5ed2d4f7e17ade9c7ff43d5a65e285bc8"
+  },
+  {
+   "path": "docs/formal/workflow/reminder/README.md",
+   "bytes": 4127,
+   "blob": "1cdb5907cf0de56cf0c4f66614cd9fecd7b21123",
+   "sha256": "3f08e434a6108dea4879f3fba91f2640700bc4f7e7a07c9429c4fa7053771cec"
+  },
+  {
+   "path": "docs/formal/workflow/reminder/WorkflowReminder.tla",
+   "bytes": 15480,
+   "blob": "17ae7f5b3ba939c602c906eb85e4eadae2b536e3",
+   "sha256": "321a490e2c5b03670cae4bc39c893e5c51be3c43056f834d37fdae5e1c579d9c"
+  },
+  {
+   "path": "docs/formal/workflow/rerun/README.md",
+   "bytes": 56828,
+   "blob": "ec8c9ad9887e0f30c20c6b98e84d3f4e8f68b610",
+   "sha256": "c120f321b36877215049e7bd216d6ba935bb15083a299560aa78a052a623a069"
+  },
+  {
+   "path": "docs/formal/workflow/rerun/RerunContinuedSession.tla",
+   "bytes": 14486,
+   "blob": "178d96c1f9025701361d49d4b0cc42807759554c",
+   "sha256": "c5f572d0fa004f8d2c223d00708c00db7ce25e17d06138ba96c318932ac4e004"
+  },
+  {
+   "path": "docs/formal/workflow/rerun/RerunPassOver.tla",
+   "bytes": 45703,
+   "blob": "42bbe5af6013a7b776c2a062c5dfc8a75db72551",
+   "sha256": "5522cadfeca5abf5e88895dd152e42ce6c639916c10891fd94bd0cbdc8be6b0a"
+  },
+  {
+   "path": "docs/formal/workflow/rerun/RerunPlanGate.tla",
+   "bytes": 31289,
+   "blob": "5f38e8ff2358d1ad6ac632cb9441cdc23fea2e6a",
+   "sha256": "0d0aa03a1e408a701a6530559ccb0425e8f723d30dfa48cba78cbbfc4b78eca6"
+  },
+  {
+   "path": "docs/formal/workflow/rerun/RerunStartRaces.tla",
+   "bytes": 33394,
+   "blob": "b37d7a5b891dc5566dcbcf71929d82fb68e48df7",
+   "sha256": "9e429a5a531e00f85dd3f1d45012ffbbb098d0bd55f79293cbb91e4a207f9332"
+  },
+  {
+   "path": "docs/formal/workflow/rerun/WorkflowRerun.tla",
+   "bytes": 125874,
+   "blob": "15faf8e132df8adb1d69de521f9c87b72d11fe51",
+   "sha256": "af47aa9773973d15a040bdb1ee133f0720d0b6bd4f66c78b06c15e0fb439916e"
+  },
+  {
+   "path": "docs/formal/workflow/resurrection/README.md",
+   "bytes": 7709,
+   "blob": "bb142324c4442dee403c5b6be6f4ca2806e37de6",
+   "sha256": "08a36a0ec8eba8fd5d358e4f7f1d8d88adc715636a9596727b7fbdd61a3f94e6"
+  },
+  {
+   "path": "docs/formal/workflow/resurrection/SessionResurrection.tla",
+   "bytes": 15852,
+   "blob": "c66a442a7937d42e7f25a4afe33572def874787b",
+   "sha256": "5070b39276fe06e95faf820c1645f660dc428ca3899025f8a532bd62110c9a63"
+  },
+  {
+   "path": "docs/formal/workflow/tool-invocation/README.md",
+   "bytes": 5365,
+   "blob": "eda319867a11d5f92cef46524c08e8b423883ca4",
+   "sha256": "9049bfe53905ac43895269a74534ae50a5caae49dbf095970f9d45a964eeb29f"
+  },
+  {
+   "path": "docs/formal/workflow/tool-invocation/WorkflowToolInvocation.tla",
+   "bytes": 4968,
+   "blob": "699af5d5651526f22ed1246711ac17f726b4a583",
+   "sha256": "1ebb5ec7a4a36f952da7d6e4f849df3115d4fe395001232d56c1db44a88cdd9f"
+  }
+ ]
+}

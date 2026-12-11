@@ -3,3 +3,6 @@ target/
 states/
 *.st
 *.fp
+
+# Benchmark files obtained on demand (sources whose licence does not allow committing them)
+benchmarks/untracked/

@@ -1,0 +1,44 @@
+{
+ "id": "xen-vchan",
+ "upstream": "https://github.com/talex5/spec-vchan",
+ "commit": "18ad59af529bf9a41b2f2b0e0a3125a9c4258dc0",
+ "root": "",
+ "licence": "BSD-2-Clause",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 183704,
+ "files": [
+  {
+   "path": "COPYING",
+   "bytes": 1276,
+   "blob": "c096fceacd5421f2ad217af81a6d6f9df1d571b0",
+   "sha256": "298437a964e0c572fd5b300482a98d6c23c1d9908a65c08be7969d54685ee370"
+  },
+  {
+   "path": "README.md",
+   "bytes": 338,
+   "blob": "75be609c0dbbccb29f8787e96ed5fc59d35fcd6e",
+   "sha256": "b3eacb108e6d5e42b4fd908e2a867402eb050ed4cbbf8faf0e29f53aa0b3e4d0"
+  },
+  {
+   "path": "models/QubesDB.cfg",
+   "bytes": 301,
+   "blob": "c702ea2407513c64844a786355c69845e8cb9432",
+   "sha256": "e29e337ffb44e1b7a8f11cfca740451349b9a63a633716437f9b93fe95fddf6d"
+  },
+  {
+   "path": "models/SpecOK.cfg",
+   "bytes": 302,
+   "blob": "2a2e45f2123fe0a752b8f1834403d553ccabeae7",
+   "sha256": "7289676ec4d01df40548a47c598024b1baac468639274a3ab669407ffb5ac124"
+  },
+  {
+   "path": "vchan.tla",
+   "bytes": 181487,
+   "blob": "678f044cf66827efc906b66e0585935be3b3a930",
+   "sha256": "c31667a1c595f1d00de4b13112af0a76ea30e64e7a7f4f31eb8c6aeb6d6cb42e"
+  }
+ ]
+}

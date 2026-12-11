@@ -1,0 +1,344 @@
+{
+ "id": "summerset",
+ "upstream": "https://github.com/josehu07/summerset",
+ "commit": "2edf936e8e038fd724491f77f9a706a107fd55e7",
+ "root": "tla+/",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 510231,
+ "files": [
+  {
+   "path": "License",
+   "bytes": 1073,
+   "blob": "ae1af85276c4de82512454126ee3c19c6491c69e",
+   "sha256": "2892afe5f8386e6e4795d707d3ee27124617e728b63a181f823e5aaf4b29fe98"
+  },
+  {
+   "path": "tla+/bodega/Bodega.tla",
+   "bytes": 73850,
+   "blob": "de12d3421188b6e624c4aa57bbb3dec394cfb70e",
+   "sha256": "c34c080e321a06896189f2d438f869953649a92b3286e1332a2f319ecd1054d5"
+  },
+  {
+   "path": "tla+/bodega/Bodega_MC.cfg",
+   "bytes": 408,
+   "blob": "acdda43cfd7b15e3e5abca9262edd5e02b3a4a45",
+   "sha256": "8d481a3119e07a7f0b080921ff22414662cc5a4eb7aadf1389a602524e73bbe6"
+  },
+  {
+   "path": "tla+/bodega/Bodega_MC.tla",
+   "bytes": 3832,
+   "blob": "d8a1a9b24dfd79d5ba7002979eb262e4f9fe5fb1",
+   "sha256": "0be6e2ace2b23bb65ad86712af9ca0683987eedd9f74cb0d798bc0039a3759a0"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/Bodega.tla",
+   "bytes": 46465,
+   "blob": "98c26e6011c1f7d90e7faee459ec8171538fd732",
+   "sha256": "d95099cc6da76e6e3c7afa6baeafd03c35d07cb0c5992712ba071b969fc16181"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/BodegaRefine.tla",
+   "bytes": 3570,
+   "blob": "2c45e34dc211b8e78f819865169709e467dcd485",
+   "sha256": "1e3b5bc9973b55d4bfb1dd67a5932b58b24024d30e0ac868d6346b646bdbd133"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/BodegaRefine_MC.cfg",
+   "bytes": 444,
+   "blob": "ed713a5deb440c6f132ad27f2c516042ae8a7eab",
+   "sha256": "9427a633cbcf7bb9fe96489a455e11b163bd4d4dafc3a13b8d92d31d0ec17d3d"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/BodegaRefine_MC.tla",
+   "bytes": 2370,
+   "blob": "69609dfa36db728b8bd5d3ecd64bfe531e76a590",
+   "sha256": "30f03d87e6529fb6b2d40e7d7fae35cff5949af220cfde692004d056a488e28c"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/Bodega_MC.cfg",
+   "bytes": 311,
+   "blob": "0d18fc2072bf02a0c7af41e2371f456f02262f54",
+   "sha256": "6ec6bb7107905dca0bdb057069791f230503ae55f5e0582e305030bcef4c53b7"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/Bodega_MC.tla",
+   "bytes": 2988,
+   "blob": "e0cd7feda9b6b5c8641ee0479f7e6a145b5bdbf4",
+   "sha256": "84a07a2e2d9c85f116bfa40ce13edca3bbea5f685a6a671da58944025e2c2428"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/RosterLeases.tla",
+   "bytes": 35198,
+   "blob": "c6bfc842f3ddd31826f39351855cd43298c1fff6",
+   "sha256": "755dd5dd50e512a2714adc2d2b29044851951d5e2d38d96149095f12a9f421cf"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/RosterLeases_MC.cfg",
+   "bytes": 405,
+   "blob": "cfda416abf1ba19afacd7591ac3062f10b39fded",
+   "sha256": "5f8009b113bb03e4ef748c8191fc912d96709d7b190f775e705544ce38c9e5dd"
+  },
+  {
+   "path": "tla+/bodega_refine_lease/RosterLeases_MC.tla",
+   "bytes": 1390,
+   "blob": "af72e6e750770648463d45c1b75f8e7519751807",
+   "sha256": "f187c6b56b684d970b49f3a2054e3e5dfe5eb9016eacacc8dcc1921e5ce23a2c"
+  },
+  {
+   "path": "tla+/crossword/Crossword.tla",
+   "bytes": 37394,
+   "blob": "8b0904e056e8772907ce41538aefd561ecd86e77",
+   "sha256": "8e5dda34f8bc759fcc3517976ecd7bc40d6d319a67a40be15e7332dd32417609"
+  },
+  {
+   "path": "tla+/crossword/Crossword_MC.cfg",
+   "bytes": 286,
+   "blob": "3224bc01bf71a2ca2eb27090780bf07b0b82ec6c",
+   "sha256": "7ca7cd9d5930d2724d31e596c56e84bd57bba032b098b008a45835423c97e5d7"
+  },
+  {
+   "path": "tla+/crossword/Crossword_MC.tla",
+   "bytes": 2397,
+   "blob": "38f7c8a359e03f38f916b19a6f7496b6178ab01e",
+   "sha256": "e45770371d5766c10a9d83b58c29ca4104ecb5f19b3708217eea56b28e498512"
+  },
+  {
+   "path": "tla+/multipaxos_canonical/ConsensusMulti.cfg",
+   "bytes": 233,
+   "blob": "5a0c285ebd78527f78c423f1663f0af1906ed076",
+   "sha256": "ec70ac382053b187360f26008ac1ecc61f9a4b3ef81d92bd3e7a8a31a2dc0c7a"
+  },
+  {
+   "path": "tla+/multipaxos_canonical/ConsensusMulti.tla",
+   "bytes": 2854,
+   "blob": "3cfe0b52606db7fda9e82790e4b7f230416a2490",
+   "sha256": "d6e2f62ab7791ca9dea1cb1f23ff2c621278e4d86c053294425727440b07ddca"
+  },
+  {
+   "path": "tla+/multipaxos_canonical/MultiPaxos.tla",
+   "bytes": 9743,
+   "blob": "96d1e5ce4435e9c985464d6cdbf8890872c27605",
+   "sha256": "9d118a03987f9e52b781f3d9d9bcae87e4d48a4e6f37a968ba185721569b7ab7"
+  },
+  {
+   "path": "tla+/multipaxos_canonical/MultiPaxos_MC.cfg",
+   "bytes": 429,
+   "blob": "9833002706ff0333bb355c0d1b04adeb3a99a0f7",
+   "sha256": "0e1283a2e8295496713d2c037e6ce92bd793764a4fabd2a4176d304abaab88c2"
+  },
+  {
+   "path": "tla+/multipaxos_canonical/MultiPaxos_MC.tla",
+   "bytes": 4523,
+   "blob": "42b2c1f46b8c734542a90063a8117277bb14c1f9",
+   "sha256": "75114fc1cba825a89f53dc204e08b1c52c93ce53c1f5abd7f23332d4e308ecd2"
+  },
+  {
+   "path": "tla+/multipaxos_leader_lease/MultiPaxos.tla",
+   "bytes": 61610,
+   "blob": "65fd94cc6c35e4143f3b7d043573ccb693a3502d",
+   "sha256": "e7245d1305c1eabaa22db9d190e16a6d670e0a494cd30eeb63e8b84df24e2bc6"
+  },
+  {
+   "path": "tla+/multipaxos_leader_lease/MultiPaxos_MC.cfg",
+   "bytes": 408,
+   "blob": "937843b82926448372db670100c74a61f046b763",
+   "sha256": "19bd29cf2f575af7fa8be7966d27d96729dcdaf2024c3b8f0dfaaf8d7b6a4038"
+  },
+  {
+   "path": "tla+/multipaxos_leader_lease/MultiPaxos_MC.tla",
+   "bytes": 3728,
+   "blob": "046d5ebc4232fc442e38702c684d6e5b9da1749f",
+   "sha256": "f465935fd05096ef77c01b75cdbb312f407184601e2454fe8d4f96770e98f6d5"
+  },
+  {
+   "path": "tla+/multipaxos_practical/ConsensusMulti.cfg",
+   "bytes": 233,
+   "blob": "5a0c285ebd78527f78c423f1663f0af1906ed076",
+   "sha256": "ec70ac382053b187360f26008ac1ecc61f9a4b3ef81d92bd3e7a8a31a2dc0c7a"
+  },
+  {
+   "path": "tla+/multipaxos_practical/ConsensusMulti.tla",
+   "bytes": 2854,
+   "blob": "3cfe0b52606db7fda9e82790e4b7f230416a2490",
+   "sha256": "d6e2f62ab7791ca9dea1cb1f23ff2c621278e4d86c053294425727440b07ddca"
+  },
+  {
+   "path": "tla+/multipaxos_practical/MultiPaxos.tla",
+   "bytes": 11259,
+   "blob": "94d1190c9d56a888c2af0eab3320b0710771c355",
+   "sha256": "c59bb11c54e9a734d8c6e3c9662d03c568b66a6c7bbe7739f0525f3439985b68"
+  },
+  {
+   "path": "tla+/multipaxos_practical/MultiPaxos_MC.cfg",
+   "bytes": 319,
+   "blob": "a3665e29ea6f6287fd06d45e1b59f4ae8b3efe9b",
+   "sha256": "b31310b9a01c5a09ae960cefa58b9249d00cd323dfcf64705fcc9e034838d050"
+  },
+  {
+   "path": "tla+/multipaxos_practical/MultiPaxos_MC.tla",
+   "bytes": 3496,
+   "blob": "4a802d4d95e2cc030fe8b4586b53b926f4b27a7e",
+   "sha256": "fc9e694e4dfc4d68d577a85b27b2cb3234c61332d086e1eb82fdca8a5b862c81"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/LeaseProtocol.tla",
+   "bytes": 32092,
+   "blob": "b2e36a04f6221108f3dcdaf1ab398644d892b568",
+   "sha256": "d3a696a79c50bf40845843ab976ed76736ae8c89048b030cbd8dc0f1d0abfab4"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/LeaseProtocol_MC.cfg",
+   "bytes": 405,
+   "blob": "cfda416abf1ba19afacd7591ac3062f10b39fded",
+   "sha256": "5f8009b113bb03e4ef748c8191fc912d96709d7b190f775e705544ce38c9e5dd"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/LeaseProtocol_MC.tla",
+   "bytes": 1392,
+   "blob": "ccd992d62cebb1d67d2cbba31810463e2b8b4283",
+   "sha256": "b17abd532864a267deef1b791f42dd38b2a2188082e0b7e1241d56295183a4b5"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/MultiPaxos.tla",
+   "bytes": 43602,
+   "blob": "2ab8eb90385a58f6847c60426d7129f37941d941",
+   "sha256": "b462537862ef9117386c42be450bc787350b8b7d9aa5414f7563a687a2fb0977"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/MultiPaxosRefine.tla",
+   "bytes": 3585,
+   "blob": "84cc9142803a5f43a32dec2f46cc86f1b4a50993",
+   "sha256": "54a39bb3535205ee04f3a595533d08d8fa01a4dccb2ebc0852d2e5fa4bf9f414"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/MultiPaxosRefine_MC.cfg",
+   "bytes": 448,
+   "blob": "0329e4c79eb646b40d73bcc6084483c79f4ffd19",
+   "sha256": "b8dca3de940a8ce16948192b7e316957486d244a0cbe6902e9de6d504d6137fa"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/MultiPaxosRefine_MC.tla",
+   "bytes": 2391,
+   "blob": "2a2a3d49f9ea2402cac380ae83c2a1616213b3f2",
+   "sha256": "6f10c3af3eff6d3e3bc70f3574ab1da7ee9b9fd4a04b4cffbeda56f446bded2c"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/MultiPaxos_MC.cfg",
+   "bytes": 309,
+   "blob": "73f4c5c093bb66db90e9899f653ff3d43909f567",
+   "sha256": "e7338d1740405330a6405c99fbfc44d7b90ec529c661184d0acfca73fbbb8544"
+  },
+  {
+   "path": "tla+/multipaxos_refine_lease/MultiPaxos_MC.tla",
+   "bytes": 3183,
+   "blob": "7d3e8707d0da047f6326d065d061a349fdceb3d1",
+   "sha256": "7683eb8f642adb1dee34288a0e739fce1d7db8349b7be19fde0a7638ed43923d"
+  },
+  {
+   "path": "tla+/multipaxos_smr_addon/MultiPaxos.tla",
+   "bytes": 44187,
+   "blob": "bdf686b799e3a2862e188b4ab1e14a79d4aca76e",
+   "sha256": "323b748628ca6430fcfdcb9687754b843be691a88b07375a24a9d481dd8e4913"
+  },
+  {
+   "path": "tla+/multipaxos_smr_addon/MultiPaxos_MC.cfg",
+   "bytes": 353,
+   "blob": "74ee7edfd9ff3d2e8a645c249ce0874ed7132e74",
+   "sha256": "27d4b5a3e6fcdcfc519cfe06fcec127cb3ff1cc01642d64890e0b34820678198"
+  },
+  {
+   "path": "tla+/multipaxos_smr_addon/MultiPaxos_MC.tla",
+   "bytes": 2558,
+   "blob": "15450f4f9f5c94f5e8d476ed007b2e1c7909c268",
+   "sha256": "3d27a838d674c3cf3815aa7684f8bf845d03f2927128506ceb73bb369aca3a80"
+  },
+  {
+   "path": "tla+/multipaxos_smr_addon/MultiPaxos_MC_lease.cfg",
+   "bytes": 352,
+   "blob": "ddc6872187a89fff93535b021a5b9d384940dcfc",
+   "sha256": "4a819ecc64281dce07547e79e19dd68dca2a683354ca890b57612e951561a266"
+  },
+  {
+   "path": "tla+/multipaxos_smr_addon/MultiPaxos_MC_rwqrm.cfg",
+   "bytes": 349,
+   "blob": "1b2c376abd85cb1ba852bb6fcf4463fdf06b8a12",
+   "sha256": "81e32d8b811641cecb293f7a3d835288f3b202a7162db4ac39c8d727e063ff2c"
+  },
+  {
+   "path": "tla+/multipaxos_smr_addon/MultiPaxos_MC_small.cfg",
+   "bytes": 346,
+   "blob": "49ab60690363aa9e5630a65124e8f5b5d43ddd04",
+   "sha256": "fbd3ea5caad74d1db02cfccbf41850790b0bb3cd037a9180c5596d739f9ce324"
+  },
+  {
+   "path": "tla+/multipaxos_smr_style/MultiPaxos.tla",
+   "bytes": 31134,
+   "blob": "10cbd5fcedd717d09716df01161260c033c95ee1",
+   "sha256": "b71c886f4c2d54102904a9ef41112504fbb2b52ead045173449a38d41b655ca5"
+  },
+  {
+   "path": "tla+/multipaxos_smr_style/MultiPaxos_MC.cfg",
+   "bytes": 274,
+   "blob": "c0d10b4d13da4b9210461509130a325193587a9a",
+   "sha256": "189cec6422f86f5586fa6d49c3baa254bf722e510e30626cfb0f28ab94a69255"
+  },
+  {
+   "path": "tla+/multipaxos_smr_style/MultiPaxos_MC.tla",
+   "bytes": 2377,
+   "blob": "757afcaafa0a8618dd7b3803c1f6e2a900ecab2e",
+   "sha256": "b47c0ce2ec685fba8f1e968f267aaa1cd017379691eee691be4c5e5da5b30ee2"
+  },
+  {
+   "path": "tla+/multipaxos_smr_style/MultiPaxos_MC_small.cfg",
+   "bytes": 271,
+   "blob": "127aa79d9c76669f337d076bbca347742720a891",
+   "sha256": "14f50de7c230f06ea66a15b88adb90b08cdf2bde15c671e9cc667d0216b39933"
+  },
+  {
+   "path": "tla+/multipaxos_smr_style/README.md",
+   "bytes": 3157,
+   "blob": "8f0bf268fc674183a7f687c58bbc75abc00f69b4",
+   "sha256": "a435d04a3b75e30f5323de32cf5ccd7a5eec4f598afbbf9e58376814c82c79a5"
+  },
+  {
+   "path": "tla+/paxos/ConsensusSingle.cfg",
+   "bytes": 182,
+   "blob": "7182d0281ff05eb05f33f62b4250d78e93315d2a",
+   "sha256": "a2c04ee0026dc191406dd15ee84e9581e217eda99a9d7e9eabb88983687ee103"
+  },
+  {
+   "path": "tla+/paxos/ConsensusSingle.tla",
+   "bytes": 6664,
+   "blob": "c17569df14bb0155695f9b9ba479de7f93a6ad09",
+   "sha256": "4bbe7100c49848d68c8affb248342a070dc8837ad99a56cdf638daa1b4350c57"
+  },
+  {
+   "path": "tla+/paxos/PaxosByHand.tla",
+   "bytes": 5904,
+   "blob": "b9d05462f2e2b040070e79f1a6c4fe29a2eadefd",
+   "sha256": "eed95df00ddd906cfbda27bb5feea5f88a1549c667837b3e01b67a1b8a3c70fc"
+  },
+  {
+   "path": "tla+/paxos/PaxosPlusCal.tla",
+   "bytes": 6619,
+   "blob": "27e67db7979ca3ed45e52583adff02c395c8b085",
+   "sha256": "69451a1a29208250d55b945dc920b4bef2c2f2455879374d87dc4b0e9b865bda"
+  },
+  {
+   "path": "tla+/paxos/Paxos_MC.cfg",
+   "bytes": 331,
+   "blob": "daefb278fd57ccb6e6cc01dbe89b19098a2f5692",
+   "sha256": "fd9aff140340a1214f10ad6a8e5fc01072ccb54458f02a90ffac649ba95834ec"
+  },
+  {
+   "path": "tla+/paxos/Paxos_MC.tla",
+   "bytes": 3696,
+   "blob": "55179609095b0957d8902566e8ad7eb0d3461e6d",
+   "sha256": "577721a11828b4f5c54603aac9bb666b68ff0c98c3c08fd033f0c50cd1a98b4f"
+  }
+ ]
+}

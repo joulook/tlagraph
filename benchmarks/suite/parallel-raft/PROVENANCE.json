@@ -1,0 +1,62 @@
+{
+ "id": "parallel-raft",
+ "upstream": "https://github.com/HappyCS-Gu/Parallel-Raft-tla",
+ "commit": "567f3ee16432b778899d4802d9291bceea9306ad",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 84707,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1068,
+   "blob": "9f06222dd6248bcc0168f254605a0cafc77bbdd3",
+   "sha256": "117810be0c5b9ecb6306c5911e83fb57badc233476e8c763d1e108dcef66899b"
+  },
+  {
+   "path": "MultiPaxos.tla",
+   "bytes": 6712,
+   "blob": "56a66c7f8bff133639016b07f79e8909c4c8ef29",
+   "sha256": "b02e7db5353af5b139967838c36638a6578a11c0e61ebaf3ba0af1007d4eaf91"
+  },
+  {
+   "path": "ParallelRaftCE.tla",
+   "bytes": 23099,
+   "blob": "ad59424ea3a907970b18522eaafc5b2a00e620c1",
+   "sha256": "44fef6109d20631362e2f2eb34255b16d7210bacee29770c84f290162f8785cf"
+  },
+  {
+   "path": "ParallelRaftSE.tla",
+   "bytes": 11162,
+   "blob": "bf703577c202b9a5c19dc7ac04fbd613417c66ad",
+   "sha256": "bb861b6e8ce5e800cfbb64a1200fdf07dc7257267f1ace139b74e52eecaf179b"
+  },
+  {
+   "path": "README.md",
+   "bytes": 1693,
+   "blob": "3b9d6ca766d21690d0ccf99bfa139619cb5697f3",
+   "sha256": "a3dd0d813704b46ca26e638ba537170b1b477b88d1a78519abfdd189421554fc"
+  },
+  {
+   "path": "specification/MultiPaxos.tla",
+   "bytes": 6712,
+   "blob": "56a66c7f8bff133639016b07f79e8909c4c8ef29",
+   "sha256": "b02e7db5353af5b139967838c36638a6578a11c0e61ebaf3ba0af1007d4eaf91"
+  },
+  {
+   "path": "specification/ParallelRaftCE.tla",
+   "bytes": 23099,
+   "blob": "ad59424ea3a907970b18522eaafc5b2a00e620c1",
+   "sha256": "44fef6109d20631362e2f2eb34255b16d7210bacee29770c84f290162f8785cf"
+  },
+  {
+   "path": "specification/ParallelRaftSE.tla",
+   "bytes": 11162,
+   "blob": "bf703577c202b9a5c19dc7ac04fbd613417c66ad",
+   "sha256": "bb861b6e8ce5e800cfbb64a1200fdf07dc7257267f1ace139b74e52eecaf179b"
+  }
+ ]
+}

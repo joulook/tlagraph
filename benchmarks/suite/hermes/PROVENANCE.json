@@ -1,0 +1,38 @@
+{
+ "id": "hermes",
+ "upstream": "https://github.com/ease-lab/Hermes",
+ "commit": "949229c238818509aed1435c46f9a76819ce2818",
+ "root": "tla/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 34153,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11358,
+   "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "tla/Hermes.tla",
+   "bytes": 11726,
+   "blob": "00bb12ae18383cd3fb09f9046cab50ff5f650c48",
+   "sha256": "6149572832551f61db6517781905f99068f0571e61280c6a535561461b76d759"
+  },
+  {
+   "path": "tla/HermesRMWs.tla",
+   "bytes": 10786,
+   "blob": "ac914aeadab32340da86fc3f87b835572d2f9204",
+   "sha256": "fc47a5444a6282908b13f7d28a6b34f0a3a56eb39ec2fee6339ccd15d0d119cc"
+  },
+  {
+   "path": "tla/README.md",
+   "bytes": 283,
+   "blob": "d9ab15c532181c101aba3993abd67e733b41bc7f",
+   "sha256": "f7b7efbde3c5e19ba46ba2a9284da938ffeb82e5e59351c599cf2e71912b0cca"
+  }
+ ]
+}

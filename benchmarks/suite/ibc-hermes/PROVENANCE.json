@@ -1,0 +1,260 @@
+{
+ "id": "ibc-hermes",
+ "upstream": "https://github.com/informalsystems/hermes",
+ "commit": "5e78a424904ff669a787a6c0eda53353c8096c11",
+ "root": "docs/spec/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 383400,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 11347,
+   "blob": "58b61ab0f62e67bf4ea3a0e5530138bb09a830ed",
+   "sha256": "1816dfba29b8182ddffbc675e228906b2acaa338fcaada5e330065e650092689"
+  },
+  {
+   "path": "docs/spec/connection-handshake/L2-tla/Environment.tla",
+   "bytes": 15250,
+   "blob": "6ea00d17c2be90b10cd927ff365e1448a0e36d1f",
+   "sha256": "0a3380c06850ca8495858693381c75188ec9ad425a3f522c75656cbc74d1392b"
+  },
+  {
+   "path": "docs/spec/connection-handshake/L2-tla/ICS3Module.tla",
+   "bytes": 22409,
+   "blob": "1716b4d8fb1c7e0bfec96ab0b209d88f033c7980",
+   "sha256": "0ab5004601a7d257cc5b7799ef2c7bcb53d3ce0a739a2fd7e895907ade380f95"
+  },
+  {
+   "path": "docs/spec/connection-handshake/L2-tla/ICS3Types.tla",
+   "bytes": 11130,
+   "blob": "fed0d0c0452028e320e8efbd53d262c820059232",
+   "sha256": "c762937180196c6fb2458d90e3fd5a8d04348a4d2de9ab73659cc9b217a75120"
+  },
+  {
+   "path": "docs/spec/connection-handshake/L2-tla/ICS3Utils.tla",
+   "bytes": 1309,
+   "blob": "98a52eb6d362f50eeb075479f804981dc35c4d38",
+   "sha256": "9beda964076d9ae6461f60d27e09637c686911854c892b5504c57b2c2d879c29"
+  },
+  {
+   "path": "docs/spec/connection-handshake/L2-tla/README.md",
+   "bytes": 4921,
+   "blob": "d0572c3d382ab4f08134c8e6225af7593dc0b669",
+   "sha256": "dffcdbf887e391ad0effd5b598acd33709103de0ceb663dbe0369206d646768f"
+  },
+  {
+   "path": "docs/spec/tla/client/Chain.tla",
+   "bytes": 6249,
+   "blob": "765c9b245094adfe78b511757eae0792dc4ad08e",
+   "sha256": "61e8f48b1dc008f3d94cd9e45d5590b742c20b8a6ccb396f149288857e9ef65a"
+  },
+  {
+   "path": "docs/spec/tla/client/ICS02ClientHandlers.tla",
+   "bytes": 5065,
+   "blob": "2e31ed2df5907f44d5baf733cea9e70a58f5121c",
+   "sha256": "f469c1b47ba828955d251f49bfdb359a97088f0ca2cf5b35f7638e5b711dd3c4"
+  },
+  {
+   "path": "docs/spec/tla/client/ICS02Definitions.tla",
+   "bytes": 4053,
+   "blob": "d7b367166a07104c4d63fb1dbe77f43fa8e1b966",
+   "sha256": "07c0fe50456bf3475a482667d2aa17ef30a8ac8b01ed1d5f87e3e261f2a2c8b7"
+  },
+  {
+   "path": "docs/spec/tla/client/ICS02SingleChainEnvironment.tla",
+   "bytes": 3720,
+   "blob": "41a58038ee40847743a0b5bb32b4cd30ce2e40e5",
+   "sha256": "72111c45ce072e5d695aac40a55ad4bf5d49b658eef4377db6ed64e7055de590"
+  },
+  {
+   "path": "docs/spec/tla/client/ICS02TwoChainsEnvironment.tla",
+   "bytes": 5934,
+   "blob": "f8ed9f67b1e8f62bc22333d169953d05a82aacff",
+   "sha256": "f745ad387bb268a14eb561f5d25eb9a835a44b7ba6423e8faf82e44245d9c462"
+  },
+  {
+   "path": "docs/spec/tla/client/MC_SingleChain.tla",
+   "bytes": 512,
+   "blob": "68dd22c294740cd48ca72cbcf9fdedc4b9d3c4f9",
+   "sha256": "770a5338ccaa8e8d0925bb801d07c030b619440e6968a0bb6bf7eafd1ba965c1"
+  },
+  {
+   "path": "docs/spec/tla/client/MC_TwoChains.tla",
+   "bytes": 712,
+   "blob": "7bbf436552089c81669b9659b63a5ae49a05438b",
+   "sha256": "28f0f7022e78f820b6ec402841574879f9645b138ad8bc82ea2c1f0c004ecede"
+  },
+  {
+   "path": "docs/spec/tla/client/README.md",
+   "bytes": 4056,
+   "blob": "fbfbbbbecee04e517fe5a7c69447bbe93874e347",
+   "sha256": "e63f50b5fe7f6a06f2f698703def8a13bc9bac704c1f35ad7ed8dbd2cd176bd2"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/Bank.tla",
+   "bytes": 4526,
+   "blob": "8b1630b58418e37f10b35dfad3219c2b5d066765",
+   "sha256": "30f58cbf93cd03b645f14d49881856658316f6aba6cd8b70187d00660f574155"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/Chain.tla",
+   "bytes": 8964,
+   "blob": "aeb25ea87b01952cfc21d87d6014d16df8dcdc8c",
+   "sha256": "790ae457de9f6caccb54445e054055ad36291e6832683b5369904d3c4e0070ae"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/IBCTokenTransfer.cfg",
+   "bytes": 225,
+   "blob": "aa0fe31d8d6b66e39db23b34710ba98e127e4f47",
+   "sha256": "1be44931ae19cd5c7704ef18f2b12ebf0adc82806d02bd60de7b112641ce8091"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/IBCTokenTransfer.tla",
+   "bytes": 18915,
+   "blob": "ef1df144f5736ac38ff7ee2243b841cfe8588a42",
+   "sha256": "d2b12387478a4438f79e49cdc578e95cc3155733e15e2dfa9ef1dc1b657c5f30"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/IBCTokenTransferDefinitions.tla",
+   "bytes": 14201,
+   "blob": "3ce05096703de3027da1a91234dd51fac5b43cd3",
+   "sha256": "04e5b696b3379a5ef3c648a8ab4400338831b12a6ba1df50c308ec33c8343a55"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/ICS04PacketHandlers.tla",
+   "bytes": 16785,
+   "blob": "74f714434cbd972e4ac16c44f18a075e7d787b86",
+   "sha256": "0baea6632541bdcbc78d7b820a6a3fe69c661804fb4d5e01516eec285bed0b64"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/ICS20FungibleTokenTransferHandlers.tla",
+   "bytes": 8107,
+   "blob": "846a3066c6b0af6ed0f7e3160accc26418e999de",
+   "sha256": "c47e29ea27cd9b7bb2d5e2ca19940b7ec736a25523d642beb19d24b58642b527"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/MC_IBCTokenTransfer.tla",
+   "bytes": 1134,
+   "blob": "dcd99c6e2839e229a868d4bd61c6a8c41b8d496f",
+   "sha256": "f374f860e2aa2fa900e796bc8a26bdf493b69a1131ef954b0d1d1519ecaabe6a"
+  },
+  {
+   "path": "docs/spec/tla/fungible-token-transfer/README.md",
+   "bytes": 9264,
+   "blob": "5d7a7199d404c224c65e0ff55cdf8702764b654e",
+   "sha256": "23428f1b14201ee72b3fba0b4b08541d619873b0bd5ca2248d1444bacf0808dd"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/Chain.tla",
+   "bytes": 14240,
+   "blob": "5bbe315487d15fc6ce1b6e39b976b9a5d62486f2",
+   "sha256": "c48d44f1fc4f1a1c685642fc9d12e1e257bcafcd5a9d14029ae1629c8d8b2d8c"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/IBCCore.cfg",
+   "bytes": 501,
+   "blob": "180958f961c75dd39b18856d46609ec5e439385a",
+   "sha256": "9a614ef0343c5b78e39760dda57a1ce857ac6d6085108da10cdd89869db832cf"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/IBCCore.tla",
+   "bytes": 26669,
+   "blob": "2c3447bc60e9e09a77822b695664b1f1b8cfef59",
+   "sha256": "9e76bb3d89d58a44b6fef5234112c774bc0c78e4345c8467bdf3378c7546693f"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/IBCCoreDefinitions.tla",
+   "bytes": 23927,
+   "blob": "3bd6e5bc2dc689fead0d909cdc8f2e03dfcc9fbb",
+   "sha256": "6d815f656e8c13eb7905ed1d3d34ea086dac14f3a998102686e078b02bd18a8f"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/ICS02ClientHandlers.tla",
+   "bytes": 3754,
+   "blob": "c9d1489748cbac5741f64a478e73587f3c4a31e4",
+   "sha256": "b860cb7a27e4e19d97395fde770f5ec4cc6c32fccb1256d7728256ca4cb49861"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/ICS03ConnectionHandlers.tla",
+   "bytes": 7991,
+   "blob": "afe04436456e58ff75adc6aca0986fe251589a30",
+   "sha256": "2ee5c984a29599c3319a70020e838fe0283446c6b9299cd10130ebe77afa24a9"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/ICS04ChannelHandlers.tla",
+   "bytes": 12314,
+   "blob": "c659d61f67f2531ae885d5cb01a4774edbb06f38",
+   "sha256": "9f446dd4623cc6a26c574ec4eedfacb9e41894100e4bba1d49c47c0ad0e64715"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/ICS04PacketHandlers.tla",
+   "bytes": 18308,
+   "blob": "bb08d53e2274c82ca20f4d87e267792ace7edaf9",
+   "sha256": "650a2f508bf7c2fc398429bbd6d9357a64cf0d310fbaf6169e8d088c62866cc7"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/ICS18Relayer.tla",
+   "bytes": 20018,
+   "blob": "b3d9e8cf40044f52e117bc47c3b64f07ed278c65",
+   "sha256": "ea7f3b6cadd532d10dbf3f22dfb8d09312d486b1ef19d77155e6d9eda2aefc69"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/MC_IBCCore.tla",
+   "bytes": 2178,
+   "blob": "d9edd8e323cd59e3463377d21d65301da593f35a",
+   "sha256": "ea723d0023ba98d4d4ee99392c6524229b3d1541fe3940bbe1a64a2b2b3b4c7d"
+  },
+  {
+   "path": "docs/spec/tla/ibc-core/README.md",
+   "bytes": 12567,
+   "blob": "4bef9d100a3d73c0cb7f49d94e050d44d6230be7",
+   "sha256": "d350a0b7ab971154ddc75bd90bbbd07d4494b01c50d5b0eecdd81bcf39c3a229"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/Chain.tla",
+   "bytes": 6871,
+   "blob": "f2b9f03e3c735bc626b2f8e27bfa2ab239f84c43",
+   "sha256": "dbad902120928b21043217b224b14466e428c29ee36dd9e4ce0f6305da7a7812"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/IBCPacketDelay.cfg",
+   "bytes": 154,
+   "blob": "6b6fab9bd3a96a3d8caf5a9a6dfab26d62058536",
+   "sha256": "4bad9f9459988d2f979bcd493f11663e7a18403782d28fa4a9802b4f4a2e77f2"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/IBCPacketDelay.tla",
+   "bytes": 14825,
+   "blob": "c52903bb35d557069eeb9e2e02db218eaf7045ed",
+   "sha256": "ae6685f9eff84068b8ff45a23373d2adf6dd1f4ad9a017ea10b01552c46e1c00"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/IBCPacketDelayDefinitions.tla",
+   "bytes": 13855,
+   "blob": "915229f8961285723eb68a76e8100079cc06614a",
+   "sha256": "efec408d5f9f417d06175c18fe26212b3d0f87e20c5ef446ff74809b7f81f576"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/ICS04PacketHandlers.tla",
+   "bytes": 19443,
+   "blob": "36a5ea837969440d261859a16897c8e4dca62c44",
+   "sha256": "f572c6b03976c9d22ec70dccc9bd24fa499569835a4d28941f28923be2fe88ee"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/MC_IBCPacketDelay.tla",
+   "bytes": 1127,
+   "blob": "1411f647c7b1b84c80ec43b1e3c9673bd7906cd3",
+   "sha256": "9e4f757374f721a1f323521769e13be715d78598a2bfe337f451e6d54d1ad787"
+  },
+  {
+   "path": "docs/spec/tla/packet-delay/README.md",
+   "bytes": 5870,
+   "blob": "b01cdc44c0b5c62bd894e970f29d7d7135ca9937",
+   "sha256": "c1055b687554dd2ee87c8fec382fd8c975befbea1812e71d1ba24f9d4de84733"
+  }
+ ]
+}

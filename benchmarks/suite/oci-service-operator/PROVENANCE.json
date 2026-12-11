@@ -1,0 +1,2768 @@
+{
+ "id": "oci-service-operator",
+ "upstream": "https://github.com/oracle/oci-service-operator",
+ "commit": "b0ff0efd872e348cfcc730f6fef0624c232a9434",
+ "root": "formal/",
+ "licence": "UPL-1.0",
+ "licenceEvidence": "LICENSE.txt (The Universal Permissive License, Version 1.0)",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob; promoted from the obtained copy after the licence was read",
+ "date": "2026-12-11",
+ "bytes": 277657,
+ "files": [
+  {
+   "path": "LICENSE.txt",
+   "bytes": 1898,
+   "blob": "0233c7f7dbfc5244fb364244bdd7506e255485e4",
+   "sha256": "e8f5bcc57ede575192438d0901ad890ecaac8c199577e03d7cea5a6884a51341"
+  },
+  {
+   "path": "formal/controllers/accessgovernancecp/governanceinstance/spec.cfg",
+   "bytes": 619,
+   "blob": "fc9401f32c33d9f94d91d26e0a991a42287925ad",
+   "sha256": "be5be3dead4ada9a76a3a25b13e40671c5334c6d74423d89ad31b109857b906a"
+  },
+  {
+   "path": "formal/controllers/adm/knowledgebase/spec.cfg",
+   "bytes": 583,
+   "blob": "d771771d2c592bb84ca0bd6046999f4fb11d364c",
+   "sha256": "0808a6892ed59f084bf8aeec2e358453b954e9b645a9ef98543f4b2cfbccddfd"
+  },
+  {
+   "path": "formal/controllers/aidataplatform/aidataplatform/spec.cfg",
+   "bytes": 608,
+   "blob": "383fde1a194e16ac2a17f6aaaf605531e908d344",
+   "sha256": "6c98ae52291462c47e638715bd1210256c15aa7753e2d281383f58b8044f2060"
+  },
+  {
+   "path": "formal/controllers/aidocument/project/spec.cfg",
+   "bytes": 579,
+   "blob": "3f1397553ec189c912443f92557dc1256d02498b",
+   "sha256": "01d23ac2e647a08675838bc80fe4181342f1255f79e5951c4d966b38531fc260"
+  },
+  {
+   "path": "formal/controllers/ailanguage/project/spec.cfg",
+   "bytes": 579,
+   "blob": "7049039e27f67267987fdb7549f79541d2c608ea",
+   "sha256": "95d5dc6406c3e69061e1bbcc794b20916651e8585948075def9f3b8102d92cb1"
+  },
+  {
+   "path": "formal/controllers/aispeech/transcriptionjob/spec.cfg",
+   "bytes": 602,
+   "blob": "e7696a763f11fbabe8d4ccb1a5fe800ad6a0bea2",
+   "sha256": "d16f488e9106a34e39300a7dc1ac8ffc5a946b828e33783bd77a0813b647eca1"
+  },
+  {
+   "path": "formal/controllers/aivision/project/spec.cfg",
+   "bytes": 575,
+   "blob": "a3cd99f622c264996ba9a67aa029c67785738196",
+   "sha256": "028cf79afdd840c2d577c8d9e2d842ac330dbda8ecb548e42da074e451e561a3"
+  },
+  {
+   "path": "formal/controllers/analytics/analyticsinstance/spec.cfg",
+   "bytes": 607,
+   "blob": "0406e594069520a677a76b374680383dff3775ad",
+   "sha256": "5a4bc63f809df6d388972ad42cf6438eb9f82e772e683ded39e3f8ea6c7372b5"
+  },
+  {
+   "path": "formal/controllers/announcementsservice/announcementsubscription/spec.cfg",
+   "bytes": 650,
+   "blob": "397245361d3f60d901b562089a859b69b91a2b4e",
+   "sha256": "843aa974fdab7839028cf4f64f34cbe1a565647bb7c13c3a87b9973220ced8b6"
+  },
+  {
+   "path": "formal/controllers/apiaccesscontrol/privilegedapicontrol/spec.cfg",
+   "bytes": 630,
+   "blob": "8c8b0ebf13363169a558108b0685f37be9d62209",
+   "sha256": "7b34e6fb5585ca58fa7d43bad8c6d2438018ec30752e77b9fb5d92bec5f90cc6"
+  },
+  {
+   "path": "formal/controllers/apigateway/deployment/spec.cfg",
+   "bytes": 598,
+   "blob": "6539f819fc339852988b841b320fd93bb13e1c2b",
+   "sha256": "e24010ae0a173b370606b4aa90f74fd3a13658d9d30fb621e19c064b36bc13cc"
+  },
+  {
+   "path": "formal/controllers/apigateway/gateway/spec.cfg",
+   "bytes": 588,
+   "blob": "b7702cafe0f6ce288c031d2293fd2f5146f5edd6",
+   "sha256": "fdfc9d4602a99ffff7581e73f0ae6376c0f7f8b20d6042623f2196d422b2bf9e"
+  },
+  {
+   "path": "formal/controllers/apiplatform/apiplatforminstance/spec.cfg",
+   "bytes": 617,
+   "blob": "3dd82e4fc57fe78ab84155af8d80917b44cc0a8f",
+   "sha256": "1c52bc38aa97604745a52786af858ccfae650829b1a584f1fa7d18c91353357f"
+  },
+  {
+   "path": "formal/controllers/apmconfig/config/spec.cfg",
+   "bytes": 552,
+   "blob": "db30a5a85576d05f034b8412917354f0c2685a21",
+   "sha256": "00647c84941503edc5c735e4236016d2341b3ed3d6cb223393972d9e6033a0f9"
+  },
+  {
+   "path": "formal/controllers/apmcontrolplane/apmdomain/spec.cfg",
+   "bytes": 595,
+   "blob": "d42cde5609919e2ed48826319fd21972d6214f2a",
+   "sha256": "b3fda93eb6b9b863cc2d2557e65d4e39bc38d0c1b3fcfb9242de869f2830549f"
+  },
+  {
+   "path": "formal/controllers/apmsynthetics/script/spec.cfg",
+   "bytes": 560,
+   "blob": "07cb0c044859f8e5dff17abbcd1687f277bcfe27",
+   "sha256": "cd671162047f166c80945a08d23144f9f2b446859af3f8fdf514768bd63cbc6a"
+  },
+  {
+   "path": "formal/controllers/apmtraces/scheduledquery/spec.cfg",
+   "bytes": 598,
+   "blob": "4acce1f3565cfc00961584780964016e1264f7cb",
+   "sha256": "67b7d8c31cc679f11250c5894e87408e0d54a17a54a966f95ffa7f87324b4d0d"
+  },
+  {
+   "path": "formal/controllers/appmgmtcontrol/monitoredinstance/spec.cfg",
+   "bytes": 595,
+   "blob": "dd941b5b7b519a763b2fc242ccfc0b16825565f9",
+   "sha256": "64b92a97fbd59b370b38a8cb8f2665da1d22f0f44fea7c0804271f3ddcf475e9"
+  },
+  {
+   "path": "formal/controllers/artifacts/containerimagesignature/spec.cfg",
+   "bytes": 603,
+   "blob": "c642436dcac50c1c8713f8760b92f1ecfd964fba",
+   "sha256": "3cc04e82a47f64052230270f235b56133c989b3c2c6d4c53aa442217b6cb6337"
+  },
+  {
+   "path": "formal/controllers/artifacts/containerrepository/spec.cfg",
+   "bytes": 591,
+   "blob": "3524da1daf3ce4de00c5387e2e94a71b7ea90561",
+   "sha256": "352ef66b47d87dbac81aefb693f7e302dfcba65f202e269e63b425bb748e22eb"
+  },
+  {
+   "path": "formal/controllers/artifacts/repository/spec.cfg",
+   "bytes": 564,
+   "blob": "5fdcd85aad411f26293e9daca73fedac3f4097f6",
+   "sha256": "c42f3779c05c4e998afda3f2da9e94f603e66cf3cc701d1c12d3a77d12003b4e"
+  },
+  {
+   "path": "formal/controllers/autoscaling/autoscalingconfiguration/spec.cfg",
+   "bytes": 610,
+   "blob": "039cd09679461735980bd74b28476b00dfd46631",
+   "sha256": "0dd682996712476a4d1efb758df62b4f4bfb0a7c791f342876704718e5af4ff4"
+  },
+  {
+   "path": "formal/controllers/autoscaling/autoscalingpolicy/spec.cfg",
+   "bytes": 591,
+   "blob": "ff234ce2ee2280156738a2dd8a013522e58b65bf",
+   "sha256": "a822559ffab0582980755348fade37aaa0fc746f8360d59ad02333091f0373e6"
+  },
+  {
+   "path": "formal/controllers/bastion/bastion/spec.cfg",
+   "bytes": 573,
+   "blob": "4b28428b52f980048a6a830a0a45e823ca718c63",
+   "sha256": "9ce9af7504a47193c9ee39d5f93ce5beea540cd25d456292c1fea7f60721ee6c"
+  },
+  {
+   "path": "formal/controllers/bastion/session/spec.cfg",
+   "bytes": 573,
+   "blob": "22c36d1fbd30181a0c6f773372b115070032a600",
+   "sha256": "fbfe3c63b4354e0dedd51667fa6223f36f61c64dd6f584fefdcd873aecc5f819"
+  },
+  {
+   "path": "formal/controllers/batch/batchcontext/spec.cfg",
+   "bytes": 584,
+   "blob": "59c0247908fdce20abbac57feb207a99b7bba43e",
+   "sha256": "602347c452a745486f5382f63dcc2880ecc85323df50199bd2e720143da8fd89"
+  },
+  {
+   "path": "formal/controllers/batch/batchjobpool/spec.cfg",
+   "bytes": 584,
+   "blob": "594704eda464ea40a9bc9b2aa872254d794cf62b",
+   "sha256": "6dad9e2ad21007da8010540e591f83929daed259627ccaf12caefa6cb0d71528"
+  },
+  {
+   "path": "formal/controllers/batch/batchtaskenvironment/spec.cfg",
+   "bytes": 610,
+   "blob": "949a79e26dcf291bd19ec5d93534c8566c1be364",
+   "sha256": "10516be2f1a5d45692b0a9d8b03df368f628d8e67d106685901926b19e3e0c89"
+  },
+  {
+   "path": "formal/controllers/batch/batchtaskprofile/spec.cfg",
+   "bytes": 598,
+   "blob": "fed4338cd5bc00c39adfaae02f3457ae92bf8b4d",
+   "sha256": "971cbe10fd2ad04c5a4b966bcf9480e4385a05c73caa2c1665f2ccb1c5dc4fb6"
+  },
+  {
+   "path": "formal/controllers/bds/bdsinstance/spec.cfg",
+   "bytes": 577,
+   "blob": "8fe9632b4d48feecc8983025d7f6c69b5449bf8b",
+   "sha256": "7dae4e4d3c8641641fef1416904760815d0d8c205e930ece7f750c6b3d8b6b40"
+  },
+  {
+   "path": "formal/controllers/blockchain/blockchainplatform/spec.cfg",
+   "bytes": 612,
+   "blob": "2414c316d89ed62f4447d9cb2108b44d45880643",
+   "sha256": "6182a5ad4f1ac79d79362b09fef3bbd3cfe6da0e6fde62695d53a3a40c7814ab"
+  },
+  {
+   "path": "formal/controllers/blockchain/osn/spec.cfg",
+   "bytes": 569,
+   "blob": "41ef275d57bdb417c05470100e8178e3a94e2dda",
+   "sha256": "d2f43e999cfeab7ee86ef41aa18f62bf5d7b67eea723ff72ea505fcd9acb7be1"
+  },
+  {
+   "path": "formal/controllers/blockchain/peer/spec.cfg",
+   "bytes": 572,
+   "blob": "653c223f907a7ebe430f16c1bf6bfafae2cd5b3c",
+   "sha256": "bb35004d62d4c98deab0869945e1c94c2d2edf2d0e7079c4fbb142015ad63af8"
+  },
+  {
+   "path": "formal/controllers/budget/budget/spec.cfg",
+   "bytes": 546,
+   "blob": "242451d53bdf3ca4b20928ad03894658b3490b61",
+   "sha256": "e103093f941060c15b93d83263903e8637004ae1463af44aed0554c3d90750ef"
+  },
+  {
+   "path": "formal/controllers/capacitymanagement/occcapacityrequest/spec.cfg",
+   "bytes": 628,
+   "blob": "10717cbc9ff397d682a770a10ce64b05ebe4d485",
+   "sha256": "cd579a0dba6045f4812c0860010e42969195847041e97ebac51d685953773597"
+  },
+  {
+   "path": "formal/controllers/certificatesmanagement/cabundle/spec.cfg",
+   "bytes": 606,
+   "blob": "438d8fff5e28e898fa60c4abeced69b70b90ede0",
+   "sha256": "cd5d23076b61e401a0098e0b00f804c6bdaff8f1dd01027e51e8ba7c363c597f"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/agent/spec.cfg",
+   "bytes": 575,
+   "blob": "27ac867ba3262733b49125d2523df2e3b5c21ad2",
+   "sha256": "9a65a873d1b6336aec4029a2e1a608c9355f8da101f56a9dddcd1f05d75a2704"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/agentdependency/spec.cfg",
+   "bytes": 605,
+   "blob": "44b85b73cc4d814fada7ea210f9f1df62966a899",
+   "sha256": "fb2600fb5d5a1a372fc32e3b995d4ad986d466d88afa7695b42c1be903d1e205"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/asset/spec.cfg",
+   "bytes": 575,
+   "blob": "fb077496feccba3585cdbe5c9af5472f062100b6",
+   "sha256": "0d928e603b9d2af2eb09034b831be90ee86ccdf25fc32505386aea1b6a6e9c08"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/assetsource/spec.cfg",
+   "bytes": 593,
+   "blob": "4c539bd498b5f403e79b6bf7c4bc47435d02ecf0",
+   "sha256": "d5c36e1658769043fccfe06ebaa2921d20cd751d8e3b8e876d5206ab5f6d3e3c"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/discoveryschedule/spec.cfg",
+   "bytes": 611,
+   "blob": "d3db5ee4ca1d62b446a36dca1f501e2ed20fc0db",
+   "sha256": "3baf67317daa176e22822b6e1691bddeed9943380a4249e6d72243f417e79d0d"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/environment/spec.cfg",
+   "bytes": 595,
+   "blob": "5ff0f76f36541a406727ca152a364b33dfb69c25",
+   "sha256": "05dcec227a8d98e0187db343a8b9c258b67291122d6bfa95c9e097fe4f726c27"
+  },
+  {
+   "path": "formal/controllers/cloudbridge/inventory/spec.cfg",
+   "bytes": 587,
+   "blob": "2a0708a8384446bef51bd8c90f0be054caf711b1",
+   "sha256": "e6c34f69dd8f5978a44824b45ab1a21333fba5bfb25cbedd3e18811f7a79c76b"
+  },
+  {
+   "path": "formal/controllers/cloudguard/datamaskrule/spec.cfg",
+   "bytes": 594,
+   "blob": "7ed809f919580d05209f59697d5125a8eea55f93",
+   "sha256": "01099a49d6b9ebbb95d2a764757f7c0213a5cab0ffbc1e88292e1078b07974e4"
+  },
+  {
+   "path": "formal/controllers/cloudguard/datasource/spec.cfg",
+   "bytes": 588,
+   "blob": "5a09903fb713fb919b3b939a58e4dfa70126ca6c",
+   "sha256": "fed859013dbfbfa24efc53c7370784765b9933a95905d2f1f9ef5dd8c7acb1dd"
+  },
+  {
+   "path": "formal/controllers/cloudguard/detectorrecipe/spec.cfg",
+   "bytes": 602,
+   "blob": "0715ad0b644e2266666d8659db51d8c8db0b4d9b",
+   "sha256": "cae5147f3ebf7cb1d48ead4f57f3377523b6569e0d712f084dc7e16c623aeeed"
+  },
+  {
+   "path": "formal/controllers/cloudguard/detectorrecipedetectorrule/spec.cfg",
+   "bytes": 638,
+   "blob": "51b4820467f220e196cd7389114d9cd10eaee888",
+   "sha256": "7993cfe87241fc1ed64e86be2d9c89a06cb3ee526aad394a296993c0c15f6104"
+  },
+  {
+   "path": "formal/controllers/cloudguard/managedlist/spec.cfg",
+   "bytes": 593,
+   "blob": "00042f2e6d7aa8f35ebd6bf8ed751a34a73c6f7e",
+   "sha256": "847bcbf6954adc24c9472e9f234de370650ca03eeea4d960c488cf29b2a08f72"
+  },
+  {
+   "path": "formal/controllers/cloudguard/responderrecipe/spec.cfg",
+   "bytes": 603,
+   "blob": "6ee724ebf03c81305a73ded4a69e2bc3c6c72353",
+   "sha256": "a69c9c42cd01e862b7592065396c79caef8b29aefeb4e463aa0c66c95bacbd6e"
+  },
+  {
+   "path": "formal/controllers/cloudguard/savedquery/spec.cfg",
+   "bytes": 579,
+   "blob": "fa810ce340e7808e9972c7f350b22a9f86eec634",
+   "sha256": "90d05fe0f0f20a8784e0f90cb18716bd3bd79cb092968fa1b9efb86f892b117f"
+  },
+  {
+   "path": "formal/controllers/cloudguard/securityrecipe/spec.cfg",
+   "bytes": 600,
+   "blob": "f03e00c09c3db36226d8779acd51aa048a5c0a0f",
+   "sha256": "cde7ef287dcec70b8416a2752214a3b477c45e66f78ca36fc90b0009950d9a2f"
+  },
+  {
+   "path": "formal/controllers/cloudguard/securityzone/spec.cfg",
+   "bytes": 594,
+   "blob": "c677eded60e00dcaf71942d236b4e33f80f8942d",
+   "sha256": "2a09e35b23f98f966e43f5d9f73a8cc5fbda05337fa7ece3793a0ec8d337b5e0"
+  },
+  {
+   "path": "formal/controllers/cloudguard/target/spec.cfg",
+   "bytes": 576,
+   "blob": "53ceeabb86ac97be3988dc87bd1fc1c9de1652ec",
+   "sha256": "eb9d584a55b18025b1366a313c2e54f9cfc7267a179d806d4bc6d6b90f55d573"
+  },
+  {
+   "path": "formal/controllers/cloudguard/targetdetectorrecipe/spec.cfg",
+   "bytes": 620,
+   "blob": "276a9e4a3471fa4bd85a791afe1726c9b59b59e3",
+   "sha256": "e202fc2c6546b2dcad67858480ad68a46716e29182d089dd8d9af007742d539f"
+  },
+  {
+   "path": "formal/controllers/cloudguard/targetresponderrecipe/spec.cfg",
+   "bytes": 623,
+   "blob": "d1583dd13506e2dc0ad473d140b0829fd9e953b3",
+   "sha256": "8bf4da11ff27d4d171dfb7f737469c572721e19930b2fc12e486072f4e87ab4e"
+  },
+  {
+   "path": "formal/controllers/cloudguard/wlpagent/spec.cfg",
+   "bytes": 560,
+   "blob": "d9bc86c497fc3e134d89133844548c338cc2e3ad",
+   "sha256": "9aa5a655a4305e64589a7c5a3020a08dd0e749f88fc68dbf58fd7ee572ffba0d"
+  },
+  {
+   "path": "formal/controllers/cloudmigrations/migration/spec.cfg",
+   "bytes": 595,
+   "blob": "c97d92cdda0ce21bfcad2d2ef85e350e882d2510",
+   "sha256": "e6960f18daae104f1cc7e80c9f686018f503f41227c2b4477f0c42680aff819e"
+  },
+  {
+   "path": "formal/controllers/cloudmigrations/migrationasset/spec.cfg",
+   "bytes": 610,
+   "blob": "e7b5620c1cce701c27caef98d649c67ed4c2f0ff",
+   "sha256": "8788559a72096b4c9dfbb316c0c061bee0a6d2b8b5e42c7f4447cd878119ff6e"
+  },
+  {
+   "path": "formal/controllers/cloudmigrations/migrationplan/spec.cfg",
+   "bytes": 607,
+   "blob": "e3cbd873a4b76117ab14bf057a674df5615ceb29",
+   "sha256": "2513b1b239d4e3ca5f83ffde94c0e69a87c214817c24195866a17d858c31bea7"
+  },
+  {
+   "path": "formal/controllers/cloudmigrations/replicationschedule/spec.cfg",
+   "bytes": 625,
+   "blob": "597a37a2fc72e866e67947ef546e68a158ae6725",
+   "sha256": "bf5f349e6ea02cac0267d2b37f284f5575d66905723eeab1adbf1f0a97b8ce4f"
+  },
+  {
+   "path": "formal/controllers/cloudmigrations/targetasset/spec.cfg",
+   "bytes": 601,
+   "blob": "6ffb8b10f3824c77ae5a4eebc915895237ff40da",
+   "sha256": "5b682cd1bfce18d469806c4317cf1eb99d95966e0df56eec919fa57e1357bf41"
+  },
+  {
+   "path": "formal/controllers/clusterplacementgroups/clusterplacementgroup/spec.cfg",
+   "bytes": 645,
+   "blob": "6ba493b53a4b1ce59f99e87d58ff1dac4d404811",
+   "sha256": "1ab2be221602fa121a6e64ad0c62ae0e8a438839dacb5b510d83de4fa8a6129f"
+  },
+  {
+   "path": "formal/controllers/computecloudatcustomer/cccinfrastructure/spec.cfg",
+   "bytes": 633,
+   "blob": "78b9ab22af8057b2df16f851f067d89bee490e84",
+   "sha256": "6c438be06551944b8b459ee63dad636f9578dceb51a52d9a20d27971afad0c48"
+  },
+  {
+   "path": "formal/controllers/computecloudatcustomer/cccupgradeschedule/spec.cfg",
+   "bytes": 636,
+   "blob": "ace718510a1487644ebaa458135ef9423ed0d8a1",
+   "sha256": "f0ab883e83d6d555624855f9c4d5ff62a4742d1881b77dc9973399e9352c86c6"
+  },
+  {
+   "path": "formal/controllers/computeinstanceagent/instanceagentplugin/spec.cfg",
+   "bytes": 591,
+   "blob": "5f4dabe0e67d45d61a40e87fff236d2e7dfa5720",
+   "sha256": "b5a6fc55e53439b07afbae76e32b054480c79d31b9838e058711fef79afe2009"
+  },
+  {
+   "path": "formal/controllers/containerengine/cluster/spec.cfg",
+   "bytes": 589,
+   "blob": "9cf39fed343bc03f9e1c8b3380e5d46918a49274",
+   "sha256": "db4c594d1ffd4615f1c3e6f2d6201d39c394fb0db99fa68a6a4f443062392e1f"
+  },
+  {
+   "path": "formal/controllers/containerengine/nodepool/spec.cfg",
+   "bytes": 592,
+   "blob": "a23ab2beff756d12892d1dc031eb80b701efb9ee",
+   "sha256": "f870f820d787e53c52a8fcb8ff3cbb83fc79f55525f7035cedc9dfaeeface123"
+  },
+  {
+   "path": "formal/controllers/containerinstances/containerinstance/spec.cfg",
+   "bytes": 627,
+   "blob": "cffc0b7c8a90f600ed65f2a4faafa5cb90e80f3c",
+   "sha256": "4945e9cc101f9830d36659a3e17c0bff87c6c96216a8fb3f449845b3da5e7c95"
+  },
+  {
+   "path": "formal/controllers/core/drg/spec.cfg",
+   "bytes": 555,
+   "blob": "6c6790a6c173830548c6f38168567c9de0d26c1b",
+   "sha256": "ee5b4631f04274ec45eff503e3c173a146bc206943e856f45bf74885e5b21e56"
+  },
+  {
+   "path": "formal/controllers/core/instance/spec.cfg",
+   "bytes": 570,
+   "blob": "e1e0ec73fe0d5ab6ca71151d9ac281b92d7444e9",
+   "sha256": "9b41431b53cba8ae3dc7876d00eb29d7aac4ec36fdb2fa74fdb188a506e5c10a"
+  },
+  {
+   "path": "formal/controllers/core/internetgateway/spec.cfg",
+   "bytes": 582,
+   "blob": "f43ba1f7babdfa67514f4995eea0b0bfff8eda2e",
+   "sha256": "359b0aafdd7dc92789e207ea1cdee3483e3e41a0aeeace01e10e01f5e11c855d"
+  },
+  {
+   "path": "formal/controllers/core/natgateway/spec.cfg",
+   "bytes": 567,
+   "blob": "d673f4bf2414cddde63cf95124aa91e5ecb876e8",
+   "sha256": "a8b74c3cb21da40702d76340fbbd3da60077a65b395445a53fa3996622cc09e2"
+  },
+  {
+   "path": "formal/controllers/core/networksecuritygroup/spec.cfg",
+   "bytes": 606,
+   "blob": "2a9e6205869992f9ee252502ed7b641bb2ef6a94",
+   "sha256": "703e3008820dd31b6d076ab7ca469bccc02ebc59f59112fc6a2c27489e2e8e23"
+  },
+  {
+   "path": "formal/controllers/core/routetable/spec.cfg",
+   "bytes": 576,
+   "blob": "8c6f81ad00fadbac312d1d025ca72195ac56558f",
+   "sha256": "76a6861e842c55ba14ac2b2aacbe8ffc5befb92d04ff212d2bf926820030edf7"
+  },
+  {
+   "path": "formal/controllers/core/securitylist/spec.cfg",
+   "bytes": 582,
+   "blob": "e8026973b203b7bf3846dd92c165cb9d5e0658e1",
+   "sha256": "a63fed8d87ad473806f97f47faf5f0a3e46e171ea065f86fe27594ee91a58f54"
+  },
+  {
+   "path": "formal/controllers/core/servicegateway/spec.cfg",
+   "bytes": 579,
+   "blob": "6ff83a870f81f9f3fce10fe0d155b556000de87c",
+   "sha256": "9757206016ea73ef6ea5d35ca149171c102283ac1e57fb935a7d12a46b042e4b"
+  },
+  {
+   "path": "formal/controllers/core/subnet/spec.cfg",
+   "bytes": 564,
+   "blob": "090065effff82c71077799d657a58244e90ec550",
+   "sha256": "5589cbee04f782163277e99e94125587a2dbc001a8251ff0ed5cac0d40f6ea6b"
+  },
+  {
+   "path": "formal/controllers/core/vcn/spec.cfg",
+   "bytes": 555,
+   "blob": "db2ae053e9e552c641c1ce3c1161be8437591e79",
+   "sha256": "ca2ff21d64f4cae6fc6e336cd21ca599a9b8a8dbfa1bdcfaf7a81ff6efe9f78d"
+  },
+  {
+   "path": "formal/controllers/dashboardservice/dashboard/spec.cfg",
+   "bytes": 597,
+   "blob": "13e741f9e6faba4fe6e6890113344f0235cfa02e",
+   "sha256": "d20e2cdbc101ade2dd24f6a669ee7d9cb7993d314fc1dc4ffc36c98cf4e8d843"
+  },
+  {
+   "path": "formal/controllers/dashboardservice/dashboardgroup/spec.cfg",
+   "bytes": 612,
+   "blob": "f94dfe30afd4ad6f3654dd17139ada1da01f3ede",
+   "sha256": "58bdea0feb0803b6c94c9a0f0d5bd06d94ed4f82610df7a5ca3ebeee3674f4f4"
+  },
+  {
+   "path": "formal/controllers/database/databaseautonomousdatabase/spec.cfg",
+   "bytes": 628,
+   "blob": "f15af61b4d9bfb86be054308d3780a5c549aefe5",
+   "sha256": "52ed0d3f57943f391c0d5951898d15754de3bb530cd176e343b0bfaaa45e75ac"
+  },
+  {
+   "path": "formal/controllers/databasemigration/assessment/spec.cfg",
+   "bytes": 602,
+   "blob": "46e3469cc2acb50431573f66ee3971bdcc69cca1",
+   "sha256": "e1636522d798c68b951b6d60228bbac2f475719b1f083bdf415dd507df38819c"
+  },
+  {
+   "path": "formal/controllers/databasemigration/connection/spec.cfg",
+   "bytes": 602,
+   "blob": "b7fae391853219b0ff3d8e2629deb951d5dd964e",
+   "sha256": "93a9dea90eed6276a50a1edf2aec8a9f2adf9c60d2895f38e3c60e9041ea5794"
+  },
+  {
+   "path": "formal/controllers/databasemigration/migration/spec.cfg",
+   "bytes": 599,
+   "blob": "305bd61c9c77525d5de81540dc88c5561f66c07e",
+   "sha256": "669cce1ba9a22aed2439eebe6498c215c0498c2eead70edd404e319e0c90107d"
+  },
+  {
+   "path": "formal/controllers/databasetools/databasetoolsconnection/spec.cfg",
+   "bytes": 633,
+   "blob": "afb85597320b496ebb98e0692ffa0460bd3f4bff",
+   "sha256": "19cee51bbdaecd828f82b0dabf9653cb65e2a2c686033402283c120189ece7f4"
+  },
+  {
+   "path": "formal/controllers/datacatalog/attribute/spec.cfg",
+   "bytes": 589,
+   "blob": "28f7c02be015df584de5b8f08e729f87e5820fdb",
+   "sha256": "dc74f7d2567d2b249f9539aac9181caedb5343739cf6ba6a8ca258860bb1cea0"
+  },
+  {
+   "path": "formal/controllers/datacatalog/catalog/spec.cfg",
+   "bytes": 581,
+   "blob": "883d78b1282fe42dc2d42e873cce755fcdf928ac",
+   "sha256": "f466f5c93935cdfb26ad51ed7dbedf8fcfba4081e1a21544fac5b2f401558499"
+  },
+  {
+   "path": "formal/controllers/datacatalog/catalogprivateendpoint/spec.cfg",
+   "bytes": 626,
+   "blob": "6e8caf27214eeb9001bcc8be5d2c81030bcb7b02",
+   "sha256": "b80a589f7aaf559c919644f3e59832ccd4f8ec51013bbd2e574bf714d7a4306d"
+  },
+  {
+   "path": "formal/controllers/datacatalog/connection/spec.cfg",
+   "bytes": 592,
+   "blob": "444d423c15fc2f71b6f5586de3ffc81679f58f3f",
+   "sha256": "da627aae686d54ac74ec66f5112a2c5fef4e77157e399d7c8750be965095d822"
+  },
+  {
+   "path": "formal/controllers/datacatalog/customproperty/spec.cfg",
+   "bytes": 604,
+   "blob": "79ff61ab83ba08b852e5f1a77f48feb6a7ad8eae",
+   "sha256": "5346f790204d4fa819a39a3b334a3b286fb0f8a268c9bbd6a4ce5dc339cc5c4b"
+  },
+  {
+   "path": "formal/controllers/datacatalog/dataasset/spec.cfg",
+   "bytes": 589,
+   "blob": "afe20f307f0cc8944877a0d6e0c31ad417462a43",
+   "sha256": "791ab9e2170c50fa48da76dc790c07b69a5ed4e03da64369aabee39898a5ccee"
+  },
+  {
+   "path": "formal/controllers/datacatalog/entity/spec.cfg",
+   "bytes": 580,
+   "blob": "294407116df2545a7b27b8e2a1233bdc728560c7",
+   "sha256": "d55c0f4f2547dfdf4e51cb7a545c6d45b6b6461d23f11ea2cacac57ac667a12b"
+  },
+  {
+   "path": "formal/controllers/datacatalog/folder/spec.cfg",
+   "bytes": 580,
+   "blob": "38c47c2230d5f2485922e16356b877ef36add18f",
+   "sha256": "768bc8fdc7657bfdcc499f410a1f8985d4c90a807f08769ed48c906e291e6f04"
+  },
+  {
+   "path": "formal/controllers/datacatalog/glossary/spec.cfg",
+   "bytes": 586,
+   "blob": "d4da0d07b71719ac4e334ed01fc41adf50470f9a",
+   "sha256": "2521016578a48e3ff074ad1e84fa431a69615ae9e5c9e5dbc002e105d6e8f025"
+  },
+  {
+   "path": "formal/controllers/datacatalog/job/spec.cfg",
+   "bytes": 571,
+   "blob": "da95a0ae3ff797a49d191d346214643b0acb245b",
+   "sha256": "67a2b6520aa213a06514e549cfd321e77e2629bc2cde6cc720965a0a19bc333d"
+  },
+  {
+   "path": "formal/controllers/datacatalog/jobdefinition/spec.cfg",
+   "bytes": 601,
+   "blob": "6d8f6db4d91d1b56643bdb65f66b87ebacb885bb",
+   "sha256": "579a55f77d2a11a4e968173f175313838e5e81c3e7e1980770fd2cb6e55087e5"
+  },
+  {
+   "path": "formal/controllers/datacatalog/metastore/spec.cfg",
+   "bytes": 587,
+   "blob": "2308bd6c5cc51b4b1621fcd2cc5963a25c540dee",
+   "sha256": "1b17f129350823bc5f86b2168904bf2d096762e2625ec6b3085d612ec5b87027"
+  },
+  {
+   "path": "formal/controllers/datacatalog/namespace/spec.cfg",
+   "bytes": 589,
+   "blob": "558ced2037b0204227fe474f1d44d242082c8ad6",
+   "sha256": "456161eb3229b0446db950ff0e43c43357b9833157306780f8a22dc800b2e104"
+  },
+  {
+   "path": "formal/controllers/datacatalog/pattern/spec.cfg",
+   "bytes": 583,
+   "blob": "a489ff88b8b6fa9627d9828c204bac09da064d08",
+   "sha256": "d4dbf1359f767a2acc9f3c6ed62bcde42c887457246efa4188d02a37f62d0779"
+  },
+  {
+   "path": "formal/controllers/datacatalog/term/spec.cfg",
+   "bytes": 574,
+   "blob": "c41ac614018f70712d37cfb2514025b13ed82a8f",
+   "sha256": "218e52b5dfa93daef9b34834550f5ced186b8e613c9c17a88e52845dceba5896"
+  },
+  {
+   "path": "formal/controllers/datacatalog/termrelationship/spec.cfg",
+   "bytes": 610,
+   "blob": "fe4edce643332abb57d34ff47dc5753fb28b2d4c",
+   "sha256": "55fa81d06e1de91ef024990552d41b16fbb1dd981db98797cb856418df5a256c"
+  },
+  {
+   "path": "formal/controllers/dataflow/application/spec.cfg",
+   "bytes": 565,
+   "blob": "a1eb6e3d2471ebbe39d3bbe2fa0f562b44a6c36b",
+   "sha256": "e428c1b73102e501f334231946412231e5708fc1f3a88af82c6ed76a696eb1b6"
+  },
+  {
+   "path": "formal/controllers/dataintegration/application/spec.cfg",
+   "bytes": 603,
+   "blob": "9250b1a4aaceecfe1490a58c2c5be7cfd9e26265",
+   "sha256": "84c9f0e7352118dda88908fbcdd104e41086190a22accf5c4081b3ef915661ac"
+  },
+  {
+   "path": "formal/controllers/dataintegration/applicationdetaileddescription/spec.cfg",
+   "bytes": 638,
+   "blob": "2763c31e1988601fa5b068641ea9c1a023435ef0",
+   "sha256": "d46a925cefe2f71ff5b7c6530437a58ba27b144b6cf9ce4674af921479bd2495"
+  },
+  {
+   "path": "formal/controllers/dataintegration/connection/spec.cfg",
+   "bytes": 578,
+   "blob": "eefe047e31f810eed2749a2b713bff03841b3507",
+   "sha256": "42280f6cd29919c59b97ed378e7fa1f63b99003812a79140e8b077a65d19f8a8"
+  },
+  {
+   "path": "formal/controllers/dataintegration/copyobjectrequest/spec.cfg",
+   "bytes": 621,
+   "blob": "6c236321dec402dcc2a2180f3e5d1db15543b262",
+   "sha256": "edd241fd44234f5fbb98540b7b65a7490f0a13bd80f1d519254386345a18513a"
+  },
+  {
+   "path": "formal/controllers/dataintegration/dataasset/spec.cfg",
+   "bytes": 575,
+   "blob": "f070c8f8673fd3f6b31ecb55fc171e9b056b0925",
+   "sha256": "f8cdca5845f5b84634b565d946f87e3a7141d863170c2774a215d2cbc22000bd"
+  },
+  {
+   "path": "formal/controllers/dataintegration/dataflow/spec.cfg",
+   "bytes": 572,
+   "blob": "012c3da037274d73e246a4e7ad70d74830b9c2da",
+   "sha256": "face256fd3ba34411c8f06ecf40afb7f0c55f56b64bec869a91f902bb688c040"
+  },
+  {
+   "path": "formal/controllers/dataintegration/disapplication/spec.cfg",
+   "bytes": 612,
+   "blob": "b316ed0b8edeff72cceae20f40db116177a78310",
+   "sha256": "20569eecbd2126cf1a13064a913e828da05c2f05a76a594892813a12b5df8aa3"
+  },
+  {
+   "path": "formal/controllers/dataintegration/disapplicationdetaileddescription/spec.cfg",
+   "bytes": 647,
+   "blob": "af2bfd4e43ff2da2a190140ed1c5e6ed9b6867ac",
+   "sha256": "3c0454b4e73a7f44defa1e77040aedd8c7562010ac126c13440c3e3de43fb45c"
+  },
+  {
+   "path": "formal/controllers/dataintegration/exportrequest/spec.cfg",
+   "bytes": 609,
+   "blob": "ac9ca064615f2bec051bdd3e75766bc89e466b7a",
+   "sha256": "aff1daef1059671cd32dd66731de1a447045abb874cce4996c446a9337558dda"
+  },
+  {
+   "path": "formal/controllers/dataintegration/externalpublication/spec.cfg",
+   "bytes": 627,
+   "blob": "52b4376d01dd768bc4b1f297cc03884bae13890a",
+   "sha256": "931b0f836545beb44cc264086ca83301955301a3be22ddb4b12f2135a7e9545d"
+  },
+  {
+   "path": "formal/controllers/dataintegration/folder/spec.cfg",
+   "bytes": 566,
+   "blob": "c7fd1e59c8b0e542d2791db8ae4ba08a0ce796e5",
+   "sha256": "724c332116e5236c702fe63b7b21265def8a6f9b80e4d7e994366b6609753d03"
+  },
+  {
+   "path": "formal/controllers/dataintegration/functionlibrary/spec.cfg",
+   "bytes": 593,
+   "blob": "f9480c8c337b50b9aace29187ea30f752e0ae04c",
+   "sha256": "8c6d8057ad9a15f73f1d519e28be65783c52b988a09fcb3e3595f869af8d5251"
+  },
+  {
+   "path": "formal/controllers/dataintegration/importrequest/spec.cfg",
+   "bytes": 609,
+   "blob": "40588f4a955b92e561707964c662eb70103c8f42",
+   "sha256": "d7a15a87462dc3feb3dbbba30a3ade6398102a236c83d97563290a7e36303386"
+  },
+  {
+   "path": "formal/controllers/dataintegration/pipeline/spec.cfg",
+   "bytes": 572,
+   "blob": "34b7c8d39654d0454d623796355c07056b752e48",
+   "sha256": "281164474ba6f02619b0ace15bed320d18dec9aae17ef36992edd606e298c29f"
+  },
+  {
+   "path": "formal/controllers/dataintegration/project/spec.cfg",
+   "bytes": 569,
+   "blob": "3c160beaea759316232bf636f3b8e6fa52296797",
+   "sha256": "d7cd3651dbbbe57af940328656fd249c572e47e369faba61c1a799e04015510c"
+  },
+  {
+   "path": "formal/controllers/dataintegration/schedule/spec.cfg",
+   "bytes": 572,
+   "blob": "8e6432c354fc0878d24fe236f37cb3568dd1c8dd",
+   "sha256": "7174528fb15c127ac559686034be4903b07daa397847812d092030c66f84a1ff"
+  },
+  {
+   "path": "formal/controllers/dataintegration/task/spec.cfg",
+   "bytes": 560,
+   "blob": "701ba620a9d0fc737c78b93c098b76671a427ed2",
+   "sha256": "0c90bb5f4bb79e03c3568323aba124b82a3d1fd28bd0d958e015881ea658c463"
+  },
+  {
+   "path": "formal/controllers/dataintegration/taskrun/spec.cfg",
+   "bytes": 591,
+   "blob": "9ea4e3f174fac950ee22462f10c50b3d4ff09260",
+   "sha256": "e02cfacd46083bd120539be5405b80a28c86414284a1102b3bcfe717e79c454e"
+  },
+  {
+   "path": "formal/controllers/dataintegration/taskschedule/spec.cfg",
+   "bytes": 584,
+   "blob": "66f83bcec9aa28f70b081fc526617ff79de2bf97",
+   "sha256": "36ac358a6218ef33519d49a1cefac86cd7f1816161ed2d630ddad7b459799b30"
+  },
+  {
+   "path": "formal/controllers/dataintegration/userdefinedfunction/spec.cfg",
+   "bytes": 605,
+   "blob": "c9c349cd54456bb71eaa1868dc149fe263178c47",
+   "sha256": "bee2cd4437ab4b198d686b452dfbb7ab82d8447c99851a788ae899a922413836"
+  },
+  {
+   "path": "formal/controllers/dataintegration/workspace/spec.cfg",
+   "bytes": 595,
+   "blob": "303ae5a40bac686279e4525ada734f1997886849",
+   "sha256": "5db76a87b59ab5bdfade61c762aaa0d028055bae290d1b0ff9ae83200baeadde"
+  },
+  {
+   "path": "formal/controllers/datalabelingservice/dataset/spec.cfg",
+   "bytes": 597,
+   "blob": "f686ce372e43a00b475176fce6aed77bf9ec0007",
+   "sha256": "5e8f09c818664f02e63a7d573a31630878ee7f211512451026f3f8c212164900"
+  },
+  {
+   "path": "formal/controllers/datalabelingservicedataplane/annotation/spec.cfg",
+   "bytes": 624,
+   "blob": "9ab9de64ee624c64fb392bcb28e357bc3bcf3548",
+   "sha256": "6ee2cc1557c365a87935cda0e6f9409faceed40e27e375716196f35f62021e49"
+  },
+  {
+   "path": "formal/controllers/datalabelingservicedataplane/record/spec.cfg",
+   "bytes": 612,
+   "blob": "5aeef18c412573d4b1d1dce9d13f80556d25867d",
+   "sha256": "0d25e0995b93b6246891a603ee4abf4bae0eadab26a497b0339cbab2831f0828"
+  },
+  {
+   "path": "formal/controllers/datasafe/alertpolicy/spec.cfg",
+   "bytes": 587,
+   "blob": "6b1d0a873e4920057710a2cc42b832f0ee660993",
+   "sha256": "58101957c79ffdd9e7127d59aba7fb0745f3181c70e4ff4212d4b7a411cdda6e"
+  },
+  {
+   "path": "formal/controllers/datasafe/alertpolicyrule/spec.cfg",
+   "bytes": 601,
+   "blob": "5fc5a4e45cd00c8e9041d439079a401d5336cee5",
+   "sha256": "c30e24bdf9e8aa2e0c7a92e4d125cc644e70a7a11abcea6c55cc1316ae086954"
+  },
+  {
+   "path": "formal/controllers/datasafe/attributeset/spec.cfg",
+   "bytes": 590,
+   "blob": "e8455b98b5bcb3d43680d25e2c32fed184378444",
+   "sha256": "e9193251132c2c89f20a86923bf66a7fef57d98c298d04338808b3fde9b61fb6"
+  },
+  {
+   "path": "formal/controllers/datasafe/auditarchiveretrieval/spec.cfg",
+   "bytes": 617,
+   "blob": "e303a912fdbd4964fc6d097aa6bcc5106031159e",
+   "sha256": "7d4a19e5b5ec1462c003fc64960fc5ea39dbb6c3bd5b2cd77e1ec6bea751239f"
+  },
+  {
+   "path": "formal/controllers/datasafe/auditprofile/spec.cfg",
+   "bytes": 590,
+   "blob": "a070031cd4df9f8f90368b185b958281c1ab00ca",
+   "sha256": "51e092a3f48a65315e0b022e67cc68444b5cba0502f18ca43f306a96a0438e05"
+  },
+  {
+   "path": "formal/controllers/datasafe/datasafeprivateendpoint/spec.cfg",
+   "bytes": 623,
+   "blob": "590687842ddbcd916e1f685ea5c99af7060277c8",
+   "sha256": "6ebc718552653ed6bc208c0bfad483dafacb619a289be4ad64d4f5d554d6da84"
+  },
+  {
+   "path": "formal/controllers/datasafe/librarymaskingformat/spec.cfg",
+   "bytes": 614,
+   "blob": "60554b06ac218e5a3997524184f3c748d7ad4a16",
+   "sha256": "fdb21846808945d70783c7e6fccf0736b1d81cbace0f233acdcd682ec7218aa9"
+  },
+  {
+   "path": "formal/controllers/datasafe/maskingcolumn/spec.cfg",
+   "bytes": 593,
+   "blob": "9fa8eba5f0b93da2481b14cfd98e8de953eebb12",
+   "sha256": "05341588c39cd34c55982bf567dfa8427774d822d815586c2673bdedcbca47af"
+  },
+  {
+   "path": "formal/controllers/datasafe/maskingpolicy/spec.cfg",
+   "bytes": 593,
+   "blob": "371fa8004b7a9a60da13e87c3242652a89cfd18b",
+   "sha256": "67ad28127357059c5ce583bc28f402c1d733310434331b97bdaa088dc6792c65"
+  },
+  {
+   "path": "formal/controllers/datasafe/onpremconnector/spec.cfg",
+   "bytes": 599,
+   "blob": "1e4ad969b77de17dc4255174cd15b8c7b16a3915",
+   "sha256": "e110121b449905a6c9c59c3eab999afe9fc4211141f9de42db74b6cc31a82614"
+  },
+  {
+   "path": "formal/controllers/datasafe/peertargetdatabase/spec.cfg",
+   "bytes": 610,
+   "blob": "7ed8eb1c9242a8e113abf062e2c80e679a021bcc",
+   "sha256": "3db4dfa1104ba0f6b51be476154136f81f2bb9e6b9b3b94f43d0a5bde9a7e84f"
+  },
+  {
+   "path": "formal/controllers/datasafe/reportdefinition/spec.cfg",
+   "bytes": 602,
+   "blob": "3ede2133b80b2e96e257f6a2b0b18b6643f51b5c",
+   "sha256": "2f0e070e0ffccd922b7d4713711597816e4c1cc8fcc0370a9ae883fd88a179fe"
+  },
+  {
+   "path": "formal/controllers/datasafe/sdmmaskingpolicydifference/spec.cfg",
+   "bytes": 632,
+   "blob": "5901f0b9b70dd7327e90381b48ef7ed75c9e6f41",
+   "sha256": "8a619da52373596ce19ab9e089b49482285fbad85beafbec9526ac39553156b3"
+  },
+  {
+   "path": "formal/controllers/datasafe/securityassessment/spec.cfg",
+   "bytes": 608,
+   "blob": "cf60640313ff87f6d3531fe90e5419abc7af1d00",
+   "sha256": "4c1450c47a44d882f77557e051b4fae33e5322f388cce05e053f266f6d2cb12e"
+  },
+  {
+   "path": "formal/controllers/datasafe/securitypolicy/spec.cfg",
+   "bytes": 596,
+   "blob": "ce2e93ef352ac5f3591016faf856129ce3613571",
+   "sha256": "d7743f79bde0441f61f4917e0589644de5c29ac71ec194ccb54c3a22ecd04bae"
+  },
+  {
+   "path": "formal/controllers/datasafe/securitypolicyconfig/spec.cfg",
+   "bytes": 614,
+   "blob": "92bd7107406bd6219b820ca6820c37573569b9d4",
+   "sha256": "ecf3d59857545297baba94814d7796f7790e950e555a1740507a0254dbca08ce"
+  },
+  {
+   "path": "formal/controllers/datasafe/securitypolicydeployment/spec.cfg",
+   "bytes": 626,
+   "blob": "541b0322d75044e4b1011ad2991c6605b3cec089",
+   "sha256": "c9cbf113ddf58cd8e066fc4fcd4c353b998c1c3ca60d9997fc0c9b2c8115f12c"
+  },
+  {
+   "path": "formal/controllers/datasafe/sensitivecolumn/spec.cfg",
+   "bytes": 599,
+   "blob": "eca3cd9d0e3785c98f15a40c9214f8b6c75b193d",
+   "sha256": "faff7210329c704f54230d566705d84e134ec301c1fea7cd07ab47ef074626e8"
+  },
+  {
+   "path": "formal/controllers/datasafe/sensitivedatamodel/spec.cfg",
+   "bytes": 608,
+   "blob": "c0ac21417a76fe09cf4a0380cf54ef37c68705e6",
+   "sha256": "799470b952cf31c18e05e0b24d8f7926a8e224704b484b5ab878c9de20e339f7"
+  },
+  {
+   "path": "formal/controllers/datasafe/sensitivetype/spec.cfg",
+   "bytes": 593,
+   "blob": "11e708a239da1e792a3c7ee0aa96cba0a306c0b2",
+   "sha256": "c241fef42b33995a1c52a31515d5b9bf29e22c03b0497e4840bf08a6c96aaf9c"
+  },
+  {
+   "path": "formal/controllers/datasafe/sensitivetypegroup/spec.cfg",
+   "bytes": 608,
+   "blob": "ca8ed2306271f7e51f51c2c09c071179b59cd2f6",
+   "sha256": "aa198609f5436ded24f10428c7cc24a868a9ff34bffe5497404a4ff4e11fad68"
+  },
+  {
+   "path": "formal/controllers/datasafe/sensitivetypesexport/spec.cfg",
+   "bytes": 614,
+   "blob": "f4bacdac66ad91b5325dd1e41993c8340f2d05d2",
+   "sha256": "1dd44dc9c5d03f766507432dbefc17885d5a9fbcb699e1db8b1a053df63ec06a"
+  },
+  {
+   "path": "formal/controllers/datasafe/sqlcollection/spec.cfg",
+   "bytes": 593,
+   "blob": "96ac86e554cb2d28f0bf3fd32b168cfe937c3aee",
+   "sha256": "e10e23aa59691ae67a0ed7117ead4dad9aebbcfe8b1c8a5e558cb8302f50a07e"
+  },
+  {
+   "path": "formal/controllers/datasafe/targetalertpolicyassociation/spec.cfg",
+   "bytes": 638,
+   "blob": "3d881bc75334e01459ae447d2189af73638d88da",
+   "sha256": "14a6e3823dbdb92331fcf3af2c26b00693b0987ef76cff8795eb88989d1a4136"
+  },
+  {
+   "path": "formal/controllers/datasafe/targetdatabase/spec.cfg",
+   "bytes": 596,
+   "blob": "e61287752b72626bf053c9c7834077020a3110e5",
+   "sha256": "bf43da3b6ccbee4ddb59852d8f5d1623efc2fc511a3d70f8bbf784db64504c26"
+  },
+  {
+   "path": "formal/controllers/datasafe/targetdatabasegroup/spec.cfg",
+   "bytes": 611,
+   "blob": "190018a7a28e3399a5df028b2dd085a3e9ce5e05",
+   "sha256": "048a2f32488ce625d71201d7ae3bfd04dd9a515f684619e38a4ca13b0f57a37e"
+  },
+  {
+   "path": "formal/controllers/datasafe/unifiedauditpolicy/spec.cfg",
+   "bytes": 608,
+   "blob": "b76c2bd774005e0b40dff57c9a9074bdafd52322",
+   "sha256": "a8909df11507476e73a119a8c11160ab8daf5b28ff07df16cff995db4ff34761"
+  },
+  {
+   "path": "formal/controllers/datasafe/userassessment/spec.cfg",
+   "bytes": 596,
+   "blob": "9e7724ebffb0b06712c576d251507beab53635ad",
+   "sha256": "1982301ceac135d7805cfeed3a67ab50acba1ab1197c77c0983e5b61d50126a5"
+  },
+  {
+   "path": "formal/controllers/datascience/project/spec.cfg",
+   "bytes": 559,
+   "blob": "b55debe6768c626f280dd1710852aa9c7914efd3",
+   "sha256": "0520da7cb14aa1afcf82405d8bb2115ca5636509b4be0ee633d0c42b682f7bfd"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/multicloudresourcediscovery/spec.cfg",
+   "bytes": 643,
+   "blob": "f594bb011fff23e4a4eb77d6c032ddd5a3fe12bf",
+   "sha256": "3f57220c36b9e6907f61794e844fe174ad68ecd21f631780e93fbd30692873c6"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbawsidentityconnector/spec.cfg",
+   "bytes": 646,
+   "blob": "95a14202f56f7a5fc410a993c468e1557fe20b84",
+   "sha256": "e655cb7ac01bca83a800db4f482f475ac40d869e79f99ac0ac6de5890fe06f34"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbawskey/spec.cfg",
+   "bytes": 604,
+   "blob": "0000da46e0d8a2331927f55009bd041a8b7f2977",
+   "sha256": "3619a34cf8ec67579664ef3849e17bb4bc8db3b2fd2b2affaf59860efa9f59e3"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbazureblobcontainer/spec.cfg",
+   "bytes": 640,
+   "blob": "22d71cef129e05956791d21349f04acdfdb54fe9",
+   "sha256": "265744e57f37ffeb38a3fc76278554a8a878407c685707878dcb1cd10c4c305c"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbazureblobmount/spec.cfg",
+   "bytes": 628,
+   "blob": "b0941c3ecc7a8fffe6f0774e6f0a558d99401c1f",
+   "sha256": "0a8cec8e4b86d2ede257a7fdaff8c6fa8f83e1a2f7785c3dfcfeed89613e4585"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbazureconnector/spec.cfg",
+   "bytes": 628,
+   "blob": "45e56a737153f17253e3ff574b33e7fbb54919e0",
+   "sha256": "f524deaa85a3d5df8572cbf6458181c23a233367932ab6344b7fb0339c8fadda"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbazurevault/spec.cfg",
+   "bytes": 616,
+   "blob": "a2d6885d025c49e0c6dbe3332cec4d7a86a11db0",
+   "sha256": "330a7b38ca069f2995ff43ca35455dfd36d3b449c141abd1f3551b2d79b36187"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbazurevaultassociation/spec.cfg",
+   "bytes": 649,
+   "blob": "949a73bf31ac5aa323f0178a265e99abb38702a9",
+   "sha256": "7c01c078837f676f11213345266531de0f67771db9e756bbb7181f75cd10028f"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbgcpidentityconnector/spec.cfg",
+   "bytes": 646,
+   "blob": "d0e67e72edce4258750df30a27206a85a8f0394f",
+   "sha256": "39d632b2fd290d905455bc7b0bbbb32492acebd160587c510b2901de53c0559b"
+  },
+  {
+   "path": "formal/controllers/dbmulticloud/oracledbgcpkeyring/spec.cfg",
+   "bytes": 616,
+   "blob": "85bbeb9ad923d62a19ea5f5b68f83fa66b04dafc",
+   "sha256": "252db246b367cff9207aec656670a2aa5946cb49a4a1ced0c5067a5b2e5d6991"
+  },
+  {
+   "path": "formal/controllers/delegateaccesscontrol/delegationcontrol/spec.cfg",
+   "bytes": 631,
+   "blob": "500ca576436f70e5a808839503ca1224b866e44b",
+   "sha256": "de96f94dbffc353c5f0dff7351be5e15dbb456c37e3177ba2b17b91846f91764"
+  },
+  {
+   "path": "formal/controllers/demandsignal/occdemandsignal/spec.cfg",
+   "bytes": 607,
+   "blob": "06b1f8c073b10bd0cd1c4adc021869bf924fd0e2",
+   "sha256": "0c88c3d92a40a4e380751ae7b3de675d5b63eefae445c3efe067c2dbf9483be5"
+  },
+  {
+   "path": "formal/controllers/desktops/desktoppool/spec.cfg",
+   "bytes": 587,
+   "blob": "160cf78184daebbd653273981a2f5aaa16e1deb8",
+   "sha256": "617e3524dd5108c438c329ecfd57098ac3c145f9a066c904166ec1e4e8d851d8"
+  },
+  {
+   "path": "formal/controllers/devops/buildpipeline/spec.cfg",
+   "bytes": 589,
+   "blob": "0baca265ef892b763a2e60d36b2098bad8a823b4",
+   "sha256": "e6006e65f7ad24010ce2f4466b739b7d7ee6a496a1f9e5d3205a59aa31e04243"
+  },
+  {
+   "path": "formal/controllers/devops/deployartifact/spec.cfg",
+   "bytes": 592,
+   "blob": "1f228f8d05c80ad82793e80cf8700db64c1afd47",
+   "sha256": "6a173594a0daea43248bef90d7d520563be420f4d6e4c96b78b59fdd38ecd36e"
+  },
+  {
+   "path": "formal/controllers/devops/deploypipeline/spec.cfg",
+   "bytes": 592,
+   "blob": "a9cfbf7e2ff24ba99c3adedc95fcf1c57e3c9aa5",
+   "sha256": "0834370c03406d41678d8cdfcb55782e019c392c053547d6c79830468c4e3818"
+  },
+  {
+   "path": "formal/controllers/devops/project/spec.cfg",
+   "bytes": 571,
+   "blob": "ef1a6097a217eac835bd44ce1e5e644ff5f452f1",
+   "sha256": "a81f5b91f62a17ac7d1126655012304493d960d8effe51f888b2d49ed011bca2"
+  },
+  {
+   "path": "formal/controllers/devops/repository/spec.cfg",
+   "bytes": 580,
+   "blob": "6e5e6b17f2db81b39781cf35d122bb34e54672ea",
+   "sha256": "a3c6fd06446695bac4bc4cb97d0767bed32f6ec178231d91c9ccc6c26402c7b1"
+  },
+  {
+   "path": "formal/controllers/devops/trigger/spec.cfg",
+   "bytes": 571,
+   "blob": "cbc1664bca0d8cc1b47d3eb6e42ace091ca875b6",
+   "sha256": "7b8cb4ee722782b21d53b510a8f838bc779622668124e0983dc0787586f8b23a"
+  },
+  {
+   "path": "formal/controllers/dif/stack/spec.cfg",
+   "bytes": 559,
+   "blob": "70a42166c1558aee2521c24331f54f164a176765",
+   "sha256": "b44ceed4a4b01bf3db13b8a7b184da2e1600f6db7c9f47a4f517310720a9d7a0"
+  },
+  {
+   "path": "formal/controllers/disasterrecovery/drplan/spec.cfg",
+   "bytes": 590,
+   "blob": "65b5e231a0e0d9daf32ebc99d90e7edcb2c3b39b",
+   "sha256": "b78096b5c6f802ec1381a2525f248daf29576cc7ed96c82a9a7a9db725c77165"
+  },
+  {
+   "path": "formal/controllers/disasterrecovery/drprotectiongroup/spec.cfg",
+   "bytes": 621,
+   "blob": "171417f6ee0eeb4c9617d0e7d9f5a72639f3f1e3",
+   "sha256": "ca836bbfabe872050e000881f4d88768c1097ef13bf217fee61c9b13de318fac"
+  },
+  {
+   "path": "formal/controllers/distributeddatabase/distributeddatabase/spec.cfg",
+   "bytes": 635,
+   "blob": "0b73941530df0fa985af81c362dfba6aa52bec25",
+   "sha256": "6e81c001bbbe1de11a619e17fa833290ae06a5c3d8abcab4f289382a12ee3c11"
+  },
+  {
+   "path": "formal/controllers/distributeddatabase/distributeddatabaseprivateendpoint/spec.cfg",
+   "bytes": 678,
+   "blob": "cf6674c08760a7ceca35c0c885f933d7b30de1fa",
+   "sha256": "d94b15698853c512249d0c86d47ba9688b2a84fa27c7731da4a0a44c13969f1f"
+  },
+  {
+   "path": "formal/controllers/dns/steeringpolicy/spec.cfg",
+   "bytes": 586,
+   "blob": "934aa9dcc9a164b91b41f2fb897190a86cf0d8a7",
+   "sha256": "fe8f014149896b2c77a99cad0db01f6aaa8f072f4b480ac391adcf5dc0400ec0"
+  },
+  {
+   "path": "formal/controllers/dns/steeringpolicyattachment/spec.cfg",
+   "bytes": 607,
+   "blob": "cdcc711df4f03fb7abb1ead0409a76801541ed18",
+   "sha256": "7debd82980e9e811b46e348ba19d64841192b93182c5ffdaf474ab8779cf81eb"
+  },
+  {
+   "path": "formal/controllers/dns/tsigkey/spec.cfg",
+   "bytes": 565,
+   "blob": "6a58bd78511e6b07fddaa26dc7faa30d8443a566",
+   "sha256": "3e5943e7c8a495cce5116d988c01f4a7259b8f63715791148f06b3ccd7c55ce4"
+  },
+  {
+   "path": "formal/controllers/dns/view/spec.cfg",
+   "bytes": 543,
+   "blob": "a7d9becd2baf6b3daf73e711fb160535e4959dc7",
+   "sha256": "321df34876cd7a57b7c4b84579667f44a98ba6ee7868d924a28c72c9ccbc84c4"
+  },
+  {
+   "path": "formal/controllers/dns/zone/spec.cfg",
+   "bytes": 556,
+   "blob": "0efb26eb96c280e40cb613838aece79d1e13fa1f",
+   "sha256": "4eac1e79d51fdb4c0b1da637664bd0306d84758898407084461ea3821076f8f3"
+  },
+  {
+   "path": "formal/controllers/email/dkim/spec.cfg",
+   "bytes": 562,
+   "blob": "72eaccad7c342c0b9950199a5b6260574ccd61ed",
+   "sha256": "722b2c40f6ef6e3df642d6a8da4205137907cda68f51666cf8efa36c1d51ee13"
+  },
+  {
+   "path": "formal/controllers/email/emaildomain/spec.cfg",
+   "bytes": 581,
+   "blob": "33205300d4f4ea28b19a93b6822fc381edaca784",
+   "sha256": "e50ba2315b292f1b50c998d4c82c9804e856eae607e9c20bf9cfb0110d7d484f"
+  },
+  {
+   "path": "formal/controllers/email/sender/spec.cfg",
+   "bytes": 557,
+   "blob": "ae71814c3b2c5cc9f89595654bd9929f8f073532",
+   "sha256": "1b408ce534377876072bf8b09d17605a4fed259a4d6c9147918e78b8ae716d2b"
+  },
+  {
+   "path": "formal/controllers/email/suppression/spec.cfg",
+   "bytes": 583,
+   "blob": "1361608c0b948ddf59ed768967aa68b5388e30ae",
+   "sha256": "97b25a8f9a84949bb5362f2431c78b016d73e14202ff8b0af06f6245d22462b7"
+  },
+  {
+   "path": "formal/controllers/emwarehouse/emwarehouse/spec.cfg",
+   "bytes": 593,
+   "blob": "2198fff8329fd75ee7e1b148fa4f654180152d9e",
+   "sha256": "4c7beccc09e06f494767d0be4d497cc6d6f8a72566f4ef8d8326a1bb0e3fad29"
+  },
+  {
+   "path": "formal/controllers/events/rule/spec.cfg",
+   "bytes": 562,
+   "blob": "bdfe5779c921a3ff6e7d5f29e4acc9627aa649a1",
+   "sha256": "09dfbdc531649765f84b3fb8b515d16485bd55743952cad6791bc148ac69b3fc"
+  },
+  {
+   "path": "formal/controllers/filestorage/export/spec.cfg",
+   "bytes": 569,
+   "blob": "7462fc1f1ad2e7b97ac1b5196e79901f7f9d4973",
+   "sha256": "2dd61cf6c7997e74abec4bf7382ebb4fbd18fdc5d07f51b8559416c5243cb855"
+  },
+  {
+   "path": "formal/controllers/filestorage/filesystem/spec.cfg",
+   "bytes": 590,
+   "blob": "da1cb25ff6accf065cde34f214990a420ad16135",
+   "sha256": "9cb2bf200e9062b2807818b377d2868f74bd0c95b318a420bf8e2d139554bfc2"
+  },
+  {
+   "path": "formal/controllers/filestorage/filesystemsnapshotpolicy/spec.cfg",
+   "bytes": 632,
+   "blob": "640180af54f6dfd58de7a13b851735e6f1e9c35a",
+   "sha256": "336609d9ccbb0ebf3c0aada451d7e3ca06b685da5b1118a18437ec5b8a6c0028"
+  },
+  {
+   "path": "formal/controllers/filestorage/mounttarget/spec.cfg",
+   "bytes": 593,
+   "blob": "1e560a9624153de26f9a2a753ea71c3b008de967",
+   "sha256": "caa0ab5ec873b7fe4f52a8b524028441700d66c4be7bbc8ee8300517097a0bab"
+  },
+  {
+   "path": "formal/controllers/filestorage/outboundconnector/spec.cfg",
+   "bytes": 611,
+   "blob": "0ace6f1f21cd67039dd4ffb8e92334fce4147f85",
+   "sha256": "9670312621d368924139f3ff46be41174ff5002d9ddff3e91dcc26b66a8f6054"
+  },
+  {
+   "path": "formal/controllers/filestorage/quotarule/spec.cfg",
+   "bytes": 567,
+   "blob": "8da046c8e93dd8749dc36eab7c42fdb65f28bc3d",
+   "sha256": "a20fe7c812ac68dbd4f7aaa219e30d50aecda664e30b5427f5dac7a65f7ab75c"
+  },
+  {
+   "path": "formal/controllers/filestorage/replication/spec.cfg",
+   "bytes": 593,
+   "blob": "3c08472398fac7138fab63a2ef3363e1ef39f8d9",
+   "sha256": "0523d4cfd7b6ed7915eaced5dba2dd2e9083b4f58753b689decf36af7f935d2d"
+  },
+  {
+   "path": "formal/controllers/filestorage/snapshot/spec.cfg",
+   "bytes": 584,
+   "blob": "9828245bff19313c2aec839884b81ac918546a95",
+   "sha256": "a0162d87944ca6e96022ff238615aa2b7e6fa0bd51f2b5cb61722c29d074e436"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/catalogitem/spec.cfg",
+   "bytes": 609,
+   "blob": "0b883dd27504be1a257c8d932420f4245277c328",
+   "sha256": "ad2e20c4d982b1f369b5a11a291a5cf9a73bedbfe91123e2fb298ba5e6377e42"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/compliancepolicyrule/spec.cfg",
+   "bytes": 636,
+   "blob": "35551b2a6da48f57b7e17af0e2f6ef0d76f39f16",
+   "sha256": "b1931e860ea7f0013e9dd6dc473df55f122890041b7b68397fb3ed7dec7eab65"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/fleet/spec.cfg",
+   "bytes": 591,
+   "blob": "f697221727aef976a291b69fa6e9be8297126f78",
+   "sha256": "6962570319f1eaff002cff1ce794d176970ce02f9a20a7b1d9c8243f2c55bcb2"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/fleetcredential/spec.cfg",
+   "bytes": 623,
+   "blob": "942d86b9c315d25029047a80a2b20c92fe237686",
+   "sha256": "7bcce0818b33f77a689b75c6f13d2a2a6446dad2adfc2d6186641a4e10da7c51"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/fleetproperty/spec.cfg",
+   "bytes": 617,
+   "blob": "11a93b1654f824e681b64e65c3c29ee3eefece3c",
+   "sha256": "367ba3ab7902b713caac30ea4df0acd7d89db71d40d9cd2af04e2236cb453741"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/fleetresource/spec.cfg",
+   "bytes": 617,
+   "blob": "30e350ba2b87a6ef564da41bc4c2dda7c480f97d",
+   "sha256": "f95ed05c35267b3b1932a9ca4ad28e7c35a60b9c45bf9d782e88e49ac1949aea"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/maintenancewindow/spec.cfg",
+   "bytes": 627,
+   "blob": "d05b8cae67d3fdc1111c495ba6664916651eabb0",
+   "sha256": "69ab73dd6354ffe5eeabb75b162f61b723892d47b5b75cc407eaf558452fa514"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/onboarding/spec.cfg",
+   "bytes": 606,
+   "blob": "8f897d0ee9d8c0c0ee6d5ae31cbedc5f519f6a8f",
+   "sha256": "d6c21611ce672f4c7a5e30f332fd18b4547e53cfe28862b0428d403ddaf964f6"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/patch/spec.cfg",
+   "bytes": 591,
+   "blob": "a15ce586f52c67a1e020e02e4abe4d604d0fdd4c",
+   "sha256": "62e2fcf066f444c79c0ddb0e41b069a62da034c9bdd06883840a099739a009e2"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/platformconfiguration/spec.cfg",
+   "bytes": 639,
+   "blob": "84d8843c5219c3bbb77db295424109be01083d03",
+   "sha256": "d3fa007de44aa4fb820999b48dba983a39206a6759c94a1cb43a7ca630f8f195"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/property/spec.cfg",
+   "bytes": 600,
+   "blob": "dbe0c1e650c6c63253ee76467a806220f93b0b22",
+   "sha256": "d945c65d2a5be4d1d24a756c810688a16de75f6c8b316974931d4a26a773007f"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/provision/spec.cfg",
+   "bytes": 603,
+   "blob": "c07a3fbe22bcdbb3f5760b43b87df2cc07dd6a0d",
+   "sha256": "d8342caef661773a57e491963e36e4de246f8bc3e49894b4835a523296bd560c"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/runbook/spec.cfg",
+   "bytes": 597,
+   "blob": "931b514b767fa5ed41ba9b543e1ea82e2fc15e9f",
+   "sha256": "8d5415645f2f8fa28c936cf1d84f7e30d3f2f1c8445e8b3ee0b910f6868a2603"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/runbookversion/spec.cfg",
+   "bytes": 618,
+   "blob": "cad903ebfeaabce5c5f9fc33519382524250d0df",
+   "sha256": "46befa5250026c2298a28ccf7de01ec5d2d5d7924b7e4b98e5bf05a568941e3f"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/schedulerdefinition/spec.cfg",
+   "bytes": 633,
+   "blob": "172be6557f641db4f3f3d32ad08ebdfee0746c34",
+   "sha256": "8e0e6327c45918586d123b9902aa7844d553409c1b761195f977409ff4036e51"
+  },
+  {
+   "path": "formal/controllers/fleetappsmanagement/taskrecord/spec.cfg",
+   "bytes": 606,
+   "blob": "d577e34d31410e33ba682ac44eec0be1b95d8275",
+   "sha256": "5cf4c76f74966586f6eb1840c5293a9709872d8c09981cbdea326ef877e99495"
+  },
+  {
+   "path": "formal/controllers/fleetsoftwareupdate/fsuaction/spec.cfg",
+   "bytes": 603,
+   "blob": "9f7835e082d563add191e0142d3e45a1bfcf038b",
+   "sha256": "0f97dc0c763de7419eae60ad898ec8d94db2b28b5063075ef9fe17604ad5c7ac"
+  },
+  {
+   "path": "formal/controllers/fleetsoftwareupdate/fsucollection/spec.cfg",
+   "bytes": 615,
+   "blob": "1eb3f9c8ed7d99d7cbf7cc51caff90366848e576",
+   "sha256": "ab9fa1d5edad5c42eac7c1f01d0ac34692d18f8f36b6a6061ff86bf85cacef89"
+  },
+  {
+   "path": "formal/controllers/fleetsoftwareupdate/fsucycle/spec.cfg",
+   "bytes": 600,
+   "blob": "bebca52c52f69622d867c7d5e37566b05f3f8c07",
+   "sha256": "90c9fb48cef6dfb7cd470e6d17669def8d15263203024d6e2b2d28d473538b77"
+  },
+  {
+   "path": "formal/controllers/fleetsoftwareupdate/fsudiscovery/spec.cfg",
+   "bytes": 612,
+   "blob": "de1fbf6a44230aba9be5e6dafb3c0a342e474275",
+   "sha256": "9ac67b933aa50e0d7b1b38e954e0189f2251c0fbbfdd7de05504ec639dec19ce"
+  },
+  {
+   "path": "formal/controllers/fleetsoftwareupdate/fsureadinesscheck/spec.cfg",
+   "bytes": 627,
+   "blob": "c43bf42af1ba65395581e220d20ef1a515670dbb",
+   "sha256": "bce60e952754c8a253ead5bfba2bc634ef0101596471a5a14fc44921d0d16903"
+  },
+  {
+   "path": "formal/controllers/functions/application/spec.cfg",
+   "bytes": 591,
+   "blob": "eed1d5264c83a0c35674a18937a40d8b6319a058",
+   "sha256": "5dfb55c97ac6134bc9087ce7b23a4ac8d1f9e711133aed572c6a017589476cab"
+  },
+  {
+   "path": "formal/controllers/functions/function/spec.cfg",
+   "bytes": 582,
+   "blob": "dd17418fb2cbddbeff75a5dee14c16f3a0aba5a9",
+   "sha256": "ef9172c068d7dc12c785fb1d9e48cd5c448f6110372662b7baa5cd144e722ead"
+  },
+  {
+   "path": "formal/controllers/fusionapps/fusionenvironment/spec.cfg",
+   "bytes": 609,
+   "blob": "ce915c683183bd620e01d435d2d6495b8874b763",
+   "sha256": "c973b0075b058dced01173213c9d9374b921de5ab66837f0a0067f77b9c75336"
+  },
+  {
+   "path": "formal/controllers/fusionapps/fusionenvironmentfamily/spec.cfg",
+   "bytes": 627,
+   "blob": "e27b02b263f5518375209273d4a609c2dc0cb948",
+   "sha256": "f858d6ada2b9bbd41875ae6131ecbf808461886608a5f3346c32c28355de7d17"
+  },
+  {
+   "path": "formal/controllers/fusionapps/refreshactivity/spec.cfg",
+   "bytes": 605,
+   "blob": "2a7b11cd85756a51c6f06bc3bdc889714dbec7e5",
+   "sha256": "f83556122c1d671e6f8e6ffb585a8ccdb43fdd3f13f2eb7bd23dbaab505a8a0e"
+  },
+  {
+   "path": "formal/controllers/gdp/gdppipeline/spec.cfg",
+   "bytes": 577,
+   "blob": "8a76a8661120bb15bd4b463970daac0a74f2d391",
+   "sha256": "692a0c0972c26d9a9a6be02772740ddd25ddfaaf2faf48428e88ff22f04a2376"
+  },
+  {
+   "path": "formal/controllers/generativeai/dedicatedaicluster/spec.cfg",
+   "bytes": 616,
+   "blob": "41531544b4bb0a9dc379022364f11d23895fa501",
+   "sha256": "4e85ba57bbdf423c6a24c3eefe017f37a24194b76a8609446b027c6ad3654dab"
+  },
+  {
+   "path": "formal/controllers/generativeai/endpoint/spec.cfg",
+   "bytes": 586,
+   "blob": "2551233aefa485ece87e347a11112a1ff38b0f2b",
+   "sha256": "5e4a134cb715c5ee067357a92c47eff86425055d4864ff36450ebbca7cb1b775"
+  },
+  {
+   "path": "formal/controllers/generativeai/model/spec.cfg",
+   "bytes": 568,
+   "blob": "37aea57ef8f543939c60634a33a03c171e539e31",
+   "sha256": "52f922d7f9fde73c85a7db19131c0b8653821c29eafd26cbece565643aad4148"
+  },
+  {
+   "path": "formal/controllers/generativeaiagent/agent/spec.cfg",
+   "bytes": 587,
+   "blob": "0b6aee60f7bf170260ba7bb8a42ddb60cbf80bb6",
+   "sha256": "3f0af946f078ace967a33df3ac36694b5b81a3f59fa79baa537c85e7c2934b09"
+  },
+  {
+   "path": "formal/controllers/generativeaiagent/agentendpoint/spec.cfg",
+   "bytes": 613,
+   "blob": "1d5458b06aa0a84c3470f84342757b8d8698024b",
+   "sha256": "caf0e6017be091786c73837a381ae059c05b7177fbd1028c3f09a364275767dc"
+  },
+  {
+   "path": "formal/controllers/generativeaiagent/datasource/spec.cfg",
+   "bytes": 604,
+   "blob": "b25b9ee1737541599d668935fc529200c6b6df76",
+   "sha256": "a37b74e0883eeb4470a56e13c760071af2ef863279052ccb8a4cf6a143d01734"
+  },
+  {
+   "path": "formal/controllers/generativeaiagent/knowledgebase/spec.cfg",
+   "bytes": 611,
+   "blob": "6e51c69688304acf5218b1d0b6d8eccbd4be1f31",
+   "sha256": "e9619f4f9ce31b87a3e47c81e1d4ecca0ced99d867ba18e5c7693c27679998ce"
+  },
+  {
+   "path": "formal/controllers/generativeaiagentruntime/session/spec.cfg",
+   "bytes": 585,
+   "blob": "3127eefe0bcb0a15659a43a0f3486a97fbf575f0",
+   "sha256": "994f88f27951ff8127875b189970d9cb33d5190e587bb6ad68215f78dbefbfba"
+  },
+  {
+   "path": "formal/controllers/generativeaidata/enrichmentjob/spec.cfg",
+   "bytes": 600,
+   "blob": "c53c2bed1300c660731a912efbd59330a665c2d6",
+   "sha256": "7249d61f6e08569ee364982f5a70e9f0936091568656be3efd4ec60a492f3c9b"
+  },
+  {
+   "path": "formal/controllers/genericartifactscontent/genericartifactcontent/spec.cfg",
+   "bytes": 652,
+   "blob": "94b3d618e4237c8bd6cc99aac565cfcaf871b287",
+   "sha256": "5d9299775bbd036be5d3dd70dc5d9b890875b312e7429c1ca4e847f227cc8da1"
+  },
+  {
+   "path": "formal/controllers/genericartifactscontent/genericartifactcontentbypath/spec.cfg",
+   "bytes": 670,
+   "blob": "6e936e87ba99848d30e3d34c1cd2f393204f7729",
+   "sha256": "c354040f3f2efc496c3fd9ef95b6e923d0511577e32b3c97b181f1b62e391ff8"
+  },
+  {
+   "path": "formal/controllers/goldengate/connection/spec.cfg",
+   "bytes": 588,
+   "blob": "d91167910178404e81b8f657d9aac0a3579a6b47",
+   "sha256": "5dad49a807cc4bd24806cdaedde6a449712f2720f1764522c38b1d999fdd4557"
+  },
+  {
+   "path": "formal/controllers/goldengate/databaseregistration/spec.cfg",
+   "bytes": 618,
+   "blob": "cb7f9c27a4b0b737ef90c808482f85deee2c383e",
+   "sha256": "2906be5ffd51d2a1a6e92ce5cd1aadf7f43ba618745caf205db71008a8b2191c"
+  },
+  {
+   "path": "formal/controllers/goldengate/deployment/spec.cfg",
+   "bytes": 588,
+   "blob": "0fa187802521ca1324e91a9e14d0cb754313bd3b",
+   "sha256": "c1f2159a962f158b28962514f40366e31074d59d38bfb71799d2ef92a7e35594"
+  },
+  {
+   "path": "formal/controllers/goldengate/deploymentbackup/spec.cfg",
+   "bytes": 606,
+   "blob": "814a6d1b09ed2d434cc5fddf044fe3f0e86aa363",
+   "sha256": "437085422f7fa7238edcb7451c59676c049e3ad0222be259766ea25cec0a7575"
+  },
+  {
+   "path": "formal/controllers/goldengate/pipeline/spec.cfg",
+   "bytes": 582,
+   "blob": "8717cc80cb94e1b946789c61ae81425b726c38e6",
+   "sha256": "961332bc48bf360680ea420efbd7f2cdb3266ecc6e8f68ed3fff0cfa8e2ff9bf"
+  },
+  {
+   "path": "formal/controllers/governancerulescontrolplane/governancerule/spec.cfg",
+   "bytes": 634,
+   "blob": "f0aada2586666235e4ce370adf355ccbf5f0a54e",
+   "sha256": "b1ddb498024df4966ba410c2e98456f929cca9f241916472b209dc8c537b46bc"
+  },
+  {
+   "path": "formal/controllers/healthchecks/httpmonitor/spec.cfg",
+   "bytes": 576,
+   "blob": "8cc0a45c28eea6eb69ee3a19ea3be01111bcb0e0",
+   "sha256": "65db8c5d4404ef146f10ea440278eb48a8a5e4a985a8b171847d03b37003fee2"
+  },
+  {
+   "path": "formal/controllers/healthchecks/pingmonitor/spec.cfg",
+   "bytes": 573,
+   "blob": "bdbb935fe895669f3b6dff0f050ab3b9fc5f3583",
+   "sha256": "5d6784b84fd88557d72c040ca7a01ef29981f9b29186a2c053286def9339cb16"
+  },
+  {
+   "path": "formal/controllers/identity/compartment/spec.cfg",
+   "bytes": 556,
+   "blob": "ee028eb79beb84a0d207e7a91ab74e530363c673",
+   "sha256": "35de0da82cb8d2633791abcea52914c471b05f7844f86653bc4b031537e1f282"
+  },
+  {
+   "path": "formal/controllers/integration/integrationinstance/spec.cfg",
+   "bytes": 617,
+   "blob": "2705c921cf385a957c8dc2a06f80e164b941d431",
+   "sha256": "1769e4a9eecef6882e98105ef6138610c19c49a4f8498f24e43017adac1f4235"
+  },
+  {
+   "path": "formal/controllers/iot/digitaltwinadapter/spec.cfg",
+   "bytes": 600,
+   "blob": "40d0a640b0f42c89098f6b2d8dcb8da912e1bb07",
+   "sha256": "f43f535f46b941c3877449fdd189f5a6e8f793a745d7a41880f4d88022ad9e07"
+  },
+  {
+   "path": "formal/controllers/iot/digitaltwininstance/spec.cfg",
+   "bytes": 581,
+   "blob": "569c6aa51d0c414fa4d73c434c9161bff4da3d40",
+   "sha256": "ec2f58124c36fef6eb593ff85eb6582728ed2782c175e2050e58b2f81a45fbef"
+  },
+  {
+   "path": "formal/controllers/iot/digitaltwinmodel/spec.cfg",
+   "bytes": 594,
+   "blob": "2e5a1e3b8c18a6163ab69572570eec98177db0fb",
+   "sha256": "655b9b15b44e7dd9fe6bb24e43eadbdb29e1550cc3674573f27884b43281a9dc"
+  },
+  {
+   "path": "formal/controllers/iot/digitaltwinrelationship/spec.cfg",
+   "bytes": 593,
+   "blob": "5ffe7e66295e1e3fb07fc5519965f27a552285ae",
+   "sha256": "9314a344bc3ea27ad09af72195e9d9016c842fefb4d5b32e9700083e8437c95c"
+  },
+  {
+   "path": "formal/controllers/iot/iotdomain/spec.cfg",
+   "bytes": 571,
+   "blob": "ece961c17ffd60f16d4477add4563aaf92e2826b",
+   "sha256": "dc417d1a20f6b964257c3747765e71ef3c9798b7982bce37c877c1d31d91af20"
+  },
+  {
+   "path": "formal/controllers/iot/iotdomaingroup/spec.cfg",
+   "bytes": 588,
+   "blob": "8b78b3564360710d7e1f404f4ec1b790a0d5b4c1",
+   "sha256": "9d802137163d138adf886c87f6f31d88ce697e357cab81b4db27513ab49ddddd"
+  },
+  {
+   "path": "formal/controllers/jms/fleet/spec.cfg",
+   "bytes": 559,
+   "blob": "31527e9d949d3976c033d924793b80fd0b5cc22f",
+   "sha256": "fd16e207fbd0d0c356e43d0d9a816a92f51d57d63ece03320e2ec9d2b547e187"
+  },
+  {
+   "path": "formal/controllers/jms/jmsplugin/spec.cfg",
+   "bytes": 551,
+   "blob": "b8cbf968b30402d4a8c66d348ac003ed0e9c4dc1",
+   "sha256": "8bb3027f653e61fdb40d6e222b82aee382ae0b025c8c17f25efa892631fff41c"
+  },
+  {
+   "path": "formal/controllers/jmsjavadownloads/javadownloadtoken/spec.cfg",
+   "bytes": 621,
+   "blob": "5c420aeb115a9e2e0cb9aac1dbbe611fbe90bc21",
+   "sha256": "4c8fb5bb7d229e9e3f5e9da21bdeb86ed9391e244be6141428b5af8f8fb3fbaf"
+  },
+  {
+   "path": "formal/controllers/jmsutils/analyzeapplicationsconfiguration/spec.cfg",
+   "bytes": 652,
+   "blob": "59f002a632185bcde8bfea323efd910a166f424a",
+   "sha256": "78eb22b15b1450015dc2aa4297f710cbece0008e75ffe645b95d47bae7b70674"
+  },
+  {
+   "path": "formal/controllers/jmsutils/javamigrationanalysis/spec.cfg",
+   "bytes": 619,
+   "blob": "aac138acf6dacf90a2c7f54ae79c311582eb240c",
+   "sha256": "cea6419fe9e179da5f010a664bb4268852570d0d8681b8c17add45bcaaa5cea3"
+  },
+  {
+   "path": "formal/controllers/jmsutils/performancetuninganalysis/spec.cfg",
+   "bytes": 631,
+   "blob": "12f2f779d62c8c914192757e26e7cdcecbeac132",
+   "sha256": "0df6ef4d648c3db78168c999c71b8cc74963c5882a64a90dbb93bb159e2787ea"
+  },
+  {
+   "path": "formal/controllers/jmsutils/subscriptionacknowledgmentconfiguration/spec.cfg",
+   "bytes": 673,
+   "blob": "28f5f78a6ca899575b6d7a0c5f41295eed21d6e1",
+   "sha256": "5bc251001befce71c436e9e8982458643ddcb5eac294aa2730cd74716408bbe4"
+  },
+  {
+   "path": "formal/controllers/jmsutils/workitem/spec.cfg",
+   "bytes": 580,
+   "blob": "7a7ee3f2fd7288351d149ad13c91699d8f32c450",
+   "sha256": "fab00ae6f5de7c832a8205ee3ab8e0386d40d5e24b00aa3e93a519927255115f"
+  },
+  {
+   "path": "formal/controllers/keymanagement/ekmsprivateendpoint/spec.cfg",
+   "bytes": 612,
+   "blob": "a397dfc7bfc09623f1fd553c82c01d1d3f53a6f1",
+   "sha256": "3ffcd9038585c3d68f46e5e84dca74180da934976f24d2d19e039bdb5aba1d4f"
+  },
+  {
+   "path": "formal/controllers/keymanagement/vault/spec.cfg",
+   "bytes": 581,
+   "blob": "97c0bdaa59d9df768170ea7825989c26f10f1049",
+   "sha256": "dee1264d6599bdf664f473e5957eafe2cffc9a919f3f13abc80b412870dec187"
+  },
+  {
+   "path": "formal/controllers/licensemanager/licenserecord/spec.cfg",
+   "bytes": 583,
+   "blob": "9779171e5451eb80ac000bdfef71337c3f25c219",
+   "sha256": "58662367cf7b353c9dfefbd2531184d2b0d9682a62224b2f0fb6058f2c1a760b"
+  },
+  {
+   "path": "formal/controllers/licensemanager/productlicense/spec.cfg",
+   "bytes": 586,
+   "blob": "725cd6887cb3994372f74a7ab3c1260d823d5f0b",
+   "sha256": "12ae7b9916404c45993eba96f308016e4dbd900d4a0555f1beca344a7424d4c6"
+  },
+  {
+   "path": "formal/controllers/limits/quota/spec.cfg",
+   "bytes": 543,
+   "blob": "fa33add81b88a78be5c06ea0bec1f84f99a54d07",
+   "sha256": "8dfbdfa62cfa74aebfe5b239d95cb52d6521a245f9a227a6337915f2757a5648"
+  },
+  {
+   "path": "formal/controllers/limitsincrease/limitsincreaserequest/spec.cfg",
+   "bytes": 622,
+   "blob": "8e693c0444f7cc9d8f3ddf366bbc3c3dfc7c944b",
+   "sha256": "9f7ad03dd94c5dd0f1e1563a0246ab7fbb89e05ea111a85c721dffb697bae344"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/backend/spec.cfg",
+   "bytes": 583,
+   "blob": "71a2f5b27a8568b402d27578136ad8b2ac4efa2c",
+   "sha256": "ef6471b5f2421be19db8c2d6544419833ae3dfb0c2b1cbe74e4e5f57e4ca2a5d"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/backendset/spec.cfg",
+   "bytes": 592,
+   "blob": "253d8739f14e5daa9f32dd05a7a3d9876ea7fa3b",
+   "sha256": "d1a12e71b3dcc91ec2e0acdc353905a24f3d57de33743d1f8fc01d961c476101"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/certificate/spec.cfg",
+   "bytes": 597,
+   "blob": "5ab18240e2986e91fb6276f9cf2a57af3fa8719b",
+   "sha256": "8d9d4af4452b1f9a692a6105572413983a21c1a41a2b2255bb4d40c685a59857"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/hostname/spec.cfg",
+   "bytes": 588,
+   "blob": "e55e33fbaf1eef7b459ab79ec08a9799923836e8",
+   "sha256": "d2033af3d894b8281ae0377c45244d56394a7b9accfde88530c9d6ed45ce2461"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/listener/spec.cfg",
+   "bytes": 586,
+   "blob": "59c9935efa4080b11f4f129718fce0934551e75f",
+   "sha256": "43a9ae0c724526151d7ecd733f07e2f643162e42770ef6d0dca99cb3066f46dd"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/loadbalancer/spec.cfg",
+   "bytes": 589,
+   "blob": "37f27d28998c6b2e7402c9778e8cf36baaf62542",
+   "sha256": "b6a330eafc06823dec45f2425b3774e9987566d02276a2589e21a37c89f84329"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/pathrouteset/spec.cfg",
+   "bytes": 600,
+   "blob": "30bda84e18c8c88af7fa1b13d3725a448caabc53",
+   "sha256": "af8d5748a18da718c070ceb05ed93d71f308f276eae8ec89c1433d8d43e05c93"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/routingpolicy/spec.cfg",
+   "bytes": 603,
+   "blob": "a1914dfc6661f0b500989b3192ab2f32003054ba",
+   "sha256": "9c04e7695d17db086ead270c00e48f09c192b41f625141d39ea176a8c34e1780"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/ruleset/spec.cfg",
+   "bytes": 585,
+   "blob": "50ce2dff1621418cd6b9caf6b66f83549c251d01",
+   "sha256": "eef52c84742e9a6344bdd2faf7cb408c46e0ab6799405ac4f7551a8bcd7eaa4f"
+  },
+  {
+   "path": "formal/controllers/loadbalancer/sslciphersuite/spec.cfg",
+   "bytes": 606,
+   "blob": "415331a5b4b94f36f4704f0acc78260114672d4e",
+   "sha256": "ca98fdeeb1e4663c3d1eedf1b317eb8f8a84d99da5fc531df683c7a37e3bfdcc"
+  },
+  {
+   "path": "formal/controllers/lockbox/approvaltemplate/spec.cfg",
+   "bytes": 602,
+   "blob": "04d7f9f911e713d9f592c6f338fedb7e90ce0300",
+   "sha256": "7fb5d2ece575eddc3c253123bc96e23480774f0ae1e842ae789455eff94c2385"
+  },
+  {
+   "path": "formal/controllers/lockbox/lockbox/spec.cfg",
+   "bytes": 575,
+   "blob": "d60b004793b18451b0be41a446dbc2e42a3906b2",
+   "sha256": "b759f9c8218c2cba6b508c61fdfb375a72d0aa5b0bf8512ffb18dea7ab48b45a"
+  },
+  {
+   "path": "formal/controllers/loganalytics/ingesttimerule/spec.cfg",
+   "bytes": 582,
+   "blob": "1bac5afd7c8b556bdd86fc563a52db28395a1ba4",
+   "sha256": "aa84c763449223410ea508db1d2b5bca43269a80be97b2f198f85d90b1669733"
+  },
+  {
+   "path": "formal/controllers/loganalytics/loganalyticsembridge/spec.cfg",
+   "bytes": 624,
+   "blob": "24723f8246494d238b9c84d7dcb3789b155ee8e2",
+   "sha256": "b0cf70b65b62e4e08ee6330fe690012ff1a337aaea215e1b6a6cdece3ecd6eb1"
+  },
+  {
+   "path": "formal/controllers/loganalytics/loganalyticsentity/spec.cfg",
+   "bytes": 594,
+   "blob": "d2a059ae8a1a72dfbae199c3928641589d56aa24",
+   "sha256": "6663c5d7fe78715d1249214ac8e3c38b435e30704eac711a9f4229d6ebdba94d"
+  },
+  {
+   "path": "formal/controllers/loganalytics/loganalyticsentitytype/spec.cfg",
+   "bytes": 606,
+   "blob": "65c754ad82a9cd63f8ad54488e1b3a496e77b520",
+   "sha256": "6c74d7b7b3c9294abc1e85c2d9da82b558dff0e0e708467983646293f980ac08"
+  },
+  {
+   "path": "formal/controllers/loganalytics/loganalyticsloggroup/spec.cfg",
+   "bytes": 600,
+   "blob": "ca14132275c9929a81d93117ccd3cbd85bd98354",
+   "sha256": "cc40c3810f1b13c1e27d35c2cbed3ab030e2c1d1119e20fd8c033a7f47b6c535"
+  },
+  {
+   "path": "formal/controllers/loganalytics/loganalyticsobjectcollectionrule/spec.cfg",
+   "bytes": 660,
+   "blob": "f37f68e3cf92c507402def9fd6a5c290390e03dc",
+   "sha256": "c7a40d203575e68357162915ee8491f74850358294e4ed53a27cc14b1a60723d"
+  },
+  {
+   "path": "formal/controllers/loganalytics/scheduledtask/spec.cfg",
+   "bytes": 603,
+   "blob": "a1e760946a22f910cb1faf9ef6ce4081c310fd63",
+   "sha256": "0b9655b213a7fc11a7c3aa50ceb77bd5da3d790656bb951eecff3d3f67d2b299"
+  },
+  {
+   "path": "formal/controllers/logging/log/spec.cfg",
+   "bytes": 561,
+   "blob": "570374e897471ae65e5f14b4f8c18a9849caf230",
+   "sha256": "9ee349236a72377e607b6aadbbfa1ae0812b22ba77cdab9469b0f82e5a236492"
+  },
+  {
+   "path": "formal/controllers/logging/loggroup/spec.cfg",
+   "bytes": 578,
+   "blob": "c42e74221abada976cfc1eeb3ed2448ad84185df",
+   "sha256": "c13d3cd9395162c318eff4dce8c54cecdaaf84dbf855cd929d22c3b084b93fc4"
+  },
+  {
+   "path": "formal/controllers/logging/logsavedsearch/spec.cfg",
+   "bytes": 596,
+   "blob": "bca923923af8ed5f40cd43e0341c5531d4da79f5",
+   "sha256": "2acc78d4b24513a1e66211035c79a9b85d9922eca90868ad5759af976b961130"
+  },
+  {
+   "path": "formal/controllers/logging/unifiedagentconfiguration/spec.cfg",
+   "bytes": 629,
+   "blob": "cf4d5f45d9c94f84fe98129afe08a41ed01afaf5",
+   "sha256": "6a0998f45fb6bffea8a2ad8aa8b11e22f636da0d9dc992eb439561e6de391fa1"
+  },
+  {
+   "path": "formal/controllers/lustrefilestorage/lustrefilesystem/spec.cfg",
+   "bytes": 620,
+   "blob": "42806f6dfbbf1b5c93867acc7a78de8af88cfb28",
+   "sha256": "6b65eceaaac49f384d8b3595d0dd07184a334ddcd52347bc0b688ce66506f2ef"
+  },
+  {
+   "path": "formal/controllers/lustrefilestorage/objectstoragelink/spec.cfg",
+   "bytes": 614,
+   "blob": "9d7fd00643c243344c9acd18f7439ef836d54f10",
+   "sha256": "80ce5941806b00f9d4265701608fd635564e7c01661b29f0988663981482d674"
+  },
+  {
+   "path": "formal/controllers/managedkafka/kafkacluster/spec.cfg",
+   "bytes": 598,
+   "blob": "53d49cd64ec9f010acc3e9a7a7d8b1bd4e1cf4ec",
+   "sha256": "5bd74799da39e5ae78ebab39766df1fa6347906ba5cbd6236d66b84e3a9b59c0"
+  },
+  {
+   "path": "formal/controllers/managedkafka/kafkaclusterconfig/spec.cfg",
+   "bytes": 616,
+   "blob": "ab391951dec06c7bb125b068aad38515cb8bf3dd",
+   "sha256": "924d62308e09b45e6c9d48c8fbdf9db704643b4e76ec02680149909bffa83ef2"
+  },
+  {
+   "path": "formal/controllers/managementagent/datasource/spec.cfg",
+   "bytes": 598,
+   "blob": "4c82b82da9396546ce95a256f38951c1c6bb9e29",
+   "sha256": "f323db7cf368504ec63b739f36b72e816ed1c84d401f2b184836d61aab17f26d"
+  },
+  {
+   "path": "formal/controllers/managementagent/managementagentinstallkey/spec.cfg",
+   "bytes": 643,
+   "blob": "84c29cec77bd5351ef17d204316405d88f3f271a",
+   "sha256": "3b1ca4f50def4c059842798508ccc5274b05e5fe60c2c3b67eeb444caa0c5a7b"
+  },
+  {
+   "path": "formal/controllers/managementagent/namedcredential/spec.cfg",
+   "bytes": 613,
+   "blob": "31e5cd98ff51a6dadbf492703844fb88869acebb",
+   "sha256": "230bfca3af88fb47d761cbc61a63b44268dd8eaff807966d4e8e166b95fa93d1"
+  },
+  {
+   "path": "formal/controllers/managementdashboard/managementdashboard/spec.cfg",
+   "bytes": 635,
+   "blob": "e23c9496262eb34b44373a869cda0e02f4d64608",
+   "sha256": "a1b52bc4603e488e5c0e236c30b06edff783d45edcb62e71254676f1a282c941"
+  },
+  {
+   "path": "formal/controllers/managementdashboard/managementsavedsearch/spec.cfg",
+   "bytes": 641,
+   "blob": "d09be894895004a34a8cd57733fadf051b4ebf74",
+   "sha256": "baff37d806a398249e0eb52cde8065b24798ad8c8ec6ff2c753657664433eb73"
+  },
+  {
+   "path": "formal/controllers/marketplace/acceptedagreement/spec.cfg",
+   "bytes": 589,
+   "blob": "c29fff3218656172f2a1a2a0f6012aefa4f3583d",
+   "sha256": "3f04764da001acec5db78d1b4750e7e3a6cf5efb3f62a8e67e6cf8625fb22e67"
+  },
+  {
+   "path": "formal/controllers/marketplace/publication/spec.cfg",
+   "bytes": 595,
+   "blob": "085a535cf8dbf10b989d0195daca05998bbb526f",
+   "sha256": "0efef11579be937283802e9b75841198cf7f04ba5f430d290b5d762c447b700d"
+  },
+  {
+   "path": "formal/controllers/marketplaceprivateoffer/offer/spec.cfg",
+   "bytes": 601,
+   "blob": "ac92a8301be6f9c5ebd0f872db72eb8264356199",
+   "sha256": "931d2b7290050da4dc67d0d417369a249883c28015f2689e79e6f76192866807"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/artifact/spec.cfg",
+   "bytes": 602,
+   "blob": "46969720c25fcf9fdd80f24fe2df397d76efd8cf",
+   "sha256": "4abe494a6c77be8da810663fbd30b8a8a19b558a6e6a4115e35e22ca9178c5de"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/listing/spec.cfg",
+   "bytes": 601,
+   "blob": "1fc2d3f605b45f2ccc7826ed0b955c4497a358f4",
+   "sha256": "8cac0adb93b5e68b2f2f86e555c8f7d840d3d1d18db57791273d971d40b203d4"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/listingrevision/spec.cfg",
+   "bytes": 625,
+   "blob": "865935e3a51c934d4eaf35f20f8053a905c88a29",
+   "sha256": "9109b9dcf2b4072fd539fb95099eb39d838812a2a74149874814db2de721e255"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/listingrevisionattachment/spec.cfg",
+   "bytes": 633,
+   "blob": "13b76b8e2180f934cd5dcc80cffcd1f1ec407293",
+   "sha256": "79e59eaa7f498d9dc767301edc052874e7fcf41351b1c8b0528d316b2d1ca84b"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/listingrevisionnote/spec.cfg",
+   "bytes": 615,
+   "blob": "87ea0c7ed4dbfef3d1fd2f50c7d8e51db012dd7a",
+   "sha256": "0a6649ce17a13a1bbcffbe9c052e03f2887c2aba1abf77aea0072673cd8466ec"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/listingrevisionpackage/spec.cfg",
+   "bytes": 646,
+   "blob": "6478f3e13b85723faedb51d93c4a07c9feca3813",
+   "sha256": "ca6c982f981d7b4a2ba578b3ebc393df3a6d8a68a65678c86c7f1173c8aa1fe7"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/term/spec.cfg",
+   "bytes": 570,
+   "blob": "1cff528dd8c62c751164134b2b810afaf338d23a",
+   "sha256": "3a313f6b6be92245c3fa1cfc019813a877f447877bc6a201240a709a7a99084b"
+  },
+  {
+   "path": "formal/controllers/marketplacepublisher/termversion/spec.cfg",
+   "bytes": 591,
+   "blob": "459cc0149cccbda0792ec1fc7f74a16b4e95bc53",
+   "sha256": "c5ab5df77adb9be4ed25d0dc0f5563d8660511db84e8c15ac799feea53b200a1"
+  },
+  {
+   "path": "formal/controllers/mediaservices/mediaasset/spec.cfg",
+   "bytes": 594,
+   "blob": "00348105a00c2612c735591d8400a4e833279843",
+   "sha256": "a5e156565b3a2d13377420ab1642c0ffef3671b350423e5da030bda6bf6aea50"
+  },
+  {
+   "path": "formal/controllers/mediaservices/mediaworkflow/spec.cfg",
+   "bytes": 581,
+   "blob": "1abf95552c50b57d184687b504e2b777a6e2d602",
+   "sha256": "ca360daab4568434bf5e3d3e778895c9e14073834e0b8ca04f56cd01c1909ac2"
+  },
+  {
+   "path": "formal/controllers/mediaservices/mediaworkflowconfiguration/spec.cfg",
+   "bytes": 622,
+   "blob": "b12bdc881d9c57f740c988d48414853adfcdd4e0",
+   "sha256": "57892bf2ba7cef93518e49aaf2ffe0571d0da68c1ca0eb9aab73ae2e7fac1d42"
+  },
+  {
+   "path": "formal/controllers/mngdmac/macdevice/spec.cfg",
+   "bytes": 570,
+   "blob": "f5409046d5d95a40b7cbc6402ee6a23b6bf980f5",
+   "sha256": "bce0f3b1737226ab29d3060ed750532f98fea3815774df548d7f7535b7116d80"
+  },
+  {
+   "path": "formal/controllers/mngdmac/macorder/spec.cfg",
+   "bytes": 576,
+   "blob": "bd8ed127a11e64a352c26903c1ffb6c2f21413c6",
+   "sha256": "ae49e94920557e488eb550a9a3a663ec6f762f57f1f0ef4c7ed9c38f021ff2ed"
+  },
+  {
+   "path": "formal/controllers/monitoring/alarm/spec.cfg",
+   "bytes": 551,
+   "blob": "c2682c652b1a84b71c427282a7ec7556972c9be0",
+   "sha256": "ac0f8e963ba8a62347904a0207b199b4646c6c1338f939598f75419697ec7857"
+  },
+  {
+   "path": "formal/controllers/monitoring/alarmsuppression/spec.cfg",
+   "bytes": 608,
+   "blob": "772db682e16684c74fb46006506870062a5947c2",
+   "sha256": "30230b08649e17bb16fb14044cf24068d8313c14d72ecc827a00c738e87c3e2d"
+  },
+  {
+   "path": "formal/controllers/multicloud/externallocationdetailsmetadata/spec.cfg",
+   "bytes": 653,
+   "blob": "38fa712d088215b89f367b51ab22095b40ef2310",
+   "sha256": "5f323d2a3f43d0949f72efc7d6befc58f6d409283ee029c68dff97e13c5a8248"
+  },
+  {
+   "path": "formal/controllers/multicloud/externallocationmappingmetadata/spec.cfg",
+   "bytes": 653,
+   "blob": "e55fee506942148c6c2ab5b64a36f794e19892f7",
+   "sha256": "86516c5f55e86bbbc58342fff11fda85417ad5a032eba2599e297b97db2bdc1f"
+  },
+  {
+   "path": "formal/controllers/multicloud/externallocationsummariesmetadata/spec.cfg",
+   "bytes": 659,
+   "blob": "70fe2ae671462534d9ef37167108dc4da01676be",
+   "sha256": "248337b50064f76951a74044f12ffcdfef92abb574ebf313041aa489f7d938fc"
+  },
+  {
+   "path": "formal/controllers/multicloud/multicloudmetadata/spec.cfg",
+   "bytes": 614,
+   "blob": "3c092ccd82883d1f3ee28c53931f596e90ebf8c7",
+   "sha256": "93ad33e6880c1967b07326a716723f7d14afc7adc037fc1913f75350adfcb676"
+  },
+  {
+   "path": "formal/controllers/multicloud/multicloudresource/spec.cfg",
+   "bytes": 614,
+   "blob": "128b474beffd075cd3a489d5061734996db2f0d8",
+   "sha256": "d2a11996732be9384d7b48da10c2a461a480965dbfef5f536e318e165b823dc6"
+  },
+  {
+   "path": "formal/controllers/multicloud/multicloudsubscription/spec.cfg",
+   "bytes": 626,
+   "blob": "5b47eb1940b41c860547cfaed282eb7acce842b0",
+   "sha256": "c73b36c92442e65a3ea85b2fe619be2bc269f6727fe6f40f1766e23251735814"
+  },
+  {
+   "path": "formal/controllers/multicloud/networkanchor/spec.cfg",
+   "bytes": 599,
+   "blob": "25fecd092b90eaf605b9c257ab188ef7d74e35c2",
+   "sha256": "082d660595a84bc9e5667f719bd7ccee2652fada969dc1dd811229c54c45e2ab"
+  },
+  {
+   "path": "formal/controllers/multicloud/resourceanchor/spec.cfg",
+   "bytes": 602,
+   "blob": "cd31de9ea749b1b98e0de509c22062381491a45b",
+   "sha256": "5f4438c9d36931d552897af31b03f10ba0deb4f889b59113f6f88bcf4ca54986"
+  },
+  {
+   "path": "formal/controllers/mysql/dbsystem/spec.cfg",
+   "bytes": 572,
+   "blob": "cf292db1fc0544a473dcebe92a4bfef930802dac",
+   "sha256": "4c06159631802b8a26e6d27c0f5f82690f56fc87e77b4ec47ba0abeac34b6132"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/addresslist/spec.cfg",
+   "bytes": 579,
+   "blob": "a9bcfc4edcbe9d12e30e9326c5594e1c39f2c0cc",
+   "sha256": "cd0c45602464bd8a14f49c1d855ec3048e160a6931a57d6ee84721fe58174382"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/application/spec.cfg",
+   "bytes": 579,
+   "blob": "a5326a3a0f97ac972a06e578cc94afa9816b89a6",
+   "sha256": "0e8b546896e3eae32368cbab4b35775a1ead8933bb9a10597011d5ed59f03134"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/applicationgroup/spec.cfg",
+   "bytes": 594,
+   "blob": "84fb0f1c75ab1723c867f0725277118a6841c182",
+   "sha256": "63aa6abffbd7cb4f8c7eb5d886625baa1c6888ef498fc460fa9dad7ecae7cce6"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/decryptionprofile/spec.cfg",
+   "bytes": 597,
+   "blob": "feedc70e17417371ca4068bf0cfc224b8efb9d01",
+   "sha256": "8a7ee7c77ba7a7478b6c43b36b4b6bcacfbda0a654651e44c74bed5537de9be5"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/decryptionrule/spec.cfg",
+   "bytes": 588,
+   "blob": "50f70f8f0f369016400596d7e13057429f22357a",
+   "sha256": "31f1c696ceb259617a1bd841e62e1725872f4add44346087b0a3c33a3bf2c316"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/mappedsecret/spec.cfg",
+   "bytes": 606,
+   "blob": "6a43f74bd94c77805156ed506089afc3fa8819ee",
+   "sha256": "46334294add0198393abe237790cbbec53dcd7e365991cda2dc140cdec7c8f7d"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/natrule/spec.cfg",
+   "bytes": 567,
+   "blob": "ba91cb931262efa9a730e95583d37dd990e3ec65",
+   "sha256": "d3a0bfd76f174fe8eba63df7ec66c5384609f40b8eb4532edc46f3331264d7fc"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/networkfirewall/spec.cfg",
+   "bytes": 613,
+   "blob": "c3e715e0643d559b6199d4919a070b3b558c1813",
+   "sha256": "d38f2a9ba3b5a14f8d465e3495180a4a0af100a6303a6885b25004e9c7e50dd4"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/networkfirewallpolicy/spec.cfg",
+   "bytes": 631,
+   "blob": "62ddf5acacf869f21e9f36ed9ba76375fcbfc7e7",
+   "sha256": "944100a88b4ff5b86f316c7f5962f4a556563d5bbca256caf3fa8896210e2d6f"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/securityrule/spec.cfg",
+   "bytes": 582,
+   "blob": "0b9da1765f4dca841cd382d6b7c73640ecf8da7b",
+   "sha256": "627829c69022c0def8fc4beec51e5c3af33cf72b10a04a0b8f3bc7d9769c7b55"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/service/spec.cfg",
+   "bytes": 567,
+   "blob": "e358a710164918a460acd5676da9af9fd08f9dd5",
+   "sha256": "61c04b6f44ff983ad919dcb6194e6dee3449c73fa92e59cc774c6946192735a8"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/servicelist/spec.cfg",
+   "bytes": 579,
+   "blob": "8f01b8e1204bf4120c85eeca1121ad4a80a4afc9",
+   "sha256": "a6d3e929e27f6032eb96cdd66e4f58ffe395202fd5265784f9108dffa4c5e3ab"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/tunnelinspectionrule/spec.cfg",
+   "bytes": 606,
+   "blob": "044ca134975c26d6c8654b68aec27d32afe484df",
+   "sha256": "7461ba3613bee545701a32a514caa867311917a1854b18e5ac68a5b0970faa87"
+  },
+  {
+   "path": "formal/controllers/networkfirewall/urllist/spec.cfg",
+   "bytes": 567,
+   "blob": "2bbd897b496167b0500397f9fe7d210730d36510",
+   "sha256": "e1ca44e1f52a6abecce8b37581791993735dd1dd5711a6f3e73b2b6f63e4151b"
+  },
+  {
+   "path": "formal/controllers/networkloadbalancer/backend/spec.cfg",
+   "bytes": 597,
+   "blob": "007aca52c0c0dd25a34eef06e87443a98d951788",
+   "sha256": "53a55d4011c0c487a965b81fbd59d3b307c1a586627b948a1e5e6211d31ab012"
+  },
+  {
+   "path": "formal/controllers/networkloadbalancer/backendset/spec.cfg",
+   "bytes": 606,
+   "blob": "c96191cf8241eb389678159f971ed552e9cb502f",
+   "sha256": "58a4e061e0e5d3c98ed7ca4a9977e642eaa8e300895833692bedce5ab36cf172"
+  },
+  {
+   "path": "formal/controllers/networkloadbalancer/listener/spec.cfg",
+   "bytes": 600,
+   "blob": "4b7f6318a68f6750ffd9864902723f388f89aaf7",
+   "sha256": "55a2d99602b15fb45e7de71cba6b0e5d89237a5c3fcb86df0a25eab499287b47"
+  },
+  {
+   "path": "formal/controllers/networkloadbalancer/networkloadbalancer/spec.cfg",
+   "bytes": 633,
+   "blob": "db7ee19cf79618aa2276053bc47b9a7271bde454",
+   "sha256": "79a410a383363fc539167f79d131d91672fb6be293fb0c60cda451baa9daf675"
+  },
+  {
+   "path": "formal/controllers/nosql/table/spec.cfg",
+   "bytes": 563,
+   "blob": "67f559f9dac684577fe47cf15326a58debce2fca",
+   "sha256": "49da4f08d15eb0dc42f1fc2663927e5b12c6aa89ebe2ccd944d90d9487eedfbf"
+  },
+  {
+   "path": "formal/controllers/objectstorage/objectstoragebucket/spec.cfg",
+   "bytes": 595,
+   "blob": "69f8f2077a3ba4d82d498b35acaad0890e113252",
+   "sha256": "733a7ede134f22543c603d292060a8cfd6f46bd0509e20828fe21527797cd12e"
+  },
+  {
+   "path": "formal/controllers/oce/oceinstance/spec.cfg",
+   "bytes": 577,
+   "blob": "1d8ca6ed5b519681e842e201d0a6b21db5237fd5",
+   "sha256": "c8e6d21bff86887b15255aa8d78bd3d919d576287f5a268a4157a57b989ed80e"
+  },
+  {
+   "path": "formal/controllers/ocicontrolcenter/metricproperty/spec.cfg",
+   "bytes": 614,
+   "blob": "512418c8587d73875ecc5821e359f24ed6a314c1",
+   "sha256": "a79ed27402a1de255975df8093ed28b378c75d998447bc89cc231de5db193d06"
+  },
+  {
+   "path": "formal/controllers/ocicontrolcenter/namespace/spec.cfg",
+   "bytes": 599,
+   "blob": "524799287c228934abe23a0a9b26825af352610c",
+   "sha256": "aff644665649b8f7cc893e0afb077e7df18eff550bed4777dabfcf127cc6cddb"
+  },
+  {
+   "path": "formal/controllers/ocvp/cluster/spec.cfg",
+   "bytes": 567,
+   "blob": "32412b1e522541fbde62a88074cc0f6e37bd54e9",
+   "sha256": "7126c32c101044ea1751bb977a2c4d83dca431b36a6abfe8fbd3b711199c102d"
+  },
+  {
+   "path": "formal/controllers/ocvp/esxihost/spec.cfg",
+   "bytes": 572,
+   "blob": "d7e5af7f5c317b9af91921e27ad3a778fbbec965",
+   "sha256": "40fc1a90ab1f07c44fd7551fdd687a1d9bb1bea6d55fd4aba2e3c23ce3cab493"
+  },
+  {
+   "path": "formal/controllers/ocvp/sddc/spec.cfg",
+   "bytes": 558,
+   "blob": "2840d2cddd09bd0ccc5c7a6f484596066323f801",
+   "sha256": "d81b13317a3e2f8a1c6221a980b207ab03ce981c59aa14b5b396b8a2ad31a7c9"
+  },
+  {
+   "path": "formal/controllers/oda/authenticationprovider/spec.cfg",
+   "bytes": 612,
+   "blob": "08bab891b2bfcbb75c08f9ecece0dd4d60540000",
+   "sha256": "66fb708e86e02646ee596638b7f451937dc843dffdd77feea09cc1fcf350f880"
+  },
+  {
+   "path": "formal/controllers/oda/channel/spec.cfg",
+   "bytes": 567,
+   "blob": "ecebd908ad2fbb0d566bc4147d5e78805eb3c285",
+   "sha256": "2533477dab51db439ae46f3add68bbc90d7e2835619f2f9aae574571af491ad2"
+  },
+  {
+   "path": "formal/controllers/oda/digitalassistant/spec.cfg",
+   "bytes": 594,
+   "blob": "4adf88c4d3e994789b8f7de91cef2c1928b13052",
+   "sha256": "ef3d07e48351caa1c18aaf5d99fe61b94398d9a791dd68e74e6360deb8e12572"
+  },
+  {
+   "path": "formal/controllers/oda/importedpackage/spec.cfg",
+   "bytes": 591,
+   "blob": "11c83b925cce7ac4d5d3dba042aaae2dc9e22ba5",
+   "sha256": "9d89c38094775eecd62a5ceec85bf1dab8dda60534ae1c8854a42dc19235e754"
+  },
+  {
+   "path": "formal/controllers/oda/odainstance/spec.cfg",
+   "bytes": 579,
+   "blob": "edead91c5b949e99cd89a384b353f78d3b4e025a",
+   "sha256": "d3f31cdd9feff548d137c2d4eeb1bc8836a1051c79811c47d26b888b07adf645"
+  },
+  {
+   "path": "formal/controllers/oda/odainstanceattachment/spec.cfg",
+   "bytes": 609,
+   "blob": "f8e20754255b11c026d3f82f44109d801c235996",
+   "sha256": "541f20f647ec3ff14b949495152b09958af4e146d1e82582bf880c01bb8ba7f8"
+  },
+  {
+   "path": "formal/controllers/oda/odaprivateendpoint/spec.cfg",
+   "bytes": 600,
+   "blob": "b778716dd28a00f9598352f14718e9bb6633ed9c",
+   "sha256": "fbdca74781fb3d7a00952255113534a25c0dc4cd89a6798462dd4ea8efaf1ba6"
+  },
+  {
+   "path": "formal/controllers/oda/odaprivateendpointattachment/spec.cfg",
+   "bytes": 630,
+   "blob": "47407a57ebfc993cc5c3cf270ef1d106fff9a4aa",
+   "sha256": "6c53123963e689bb6e95f3bfd3e5590df566ade8406fdcfee659383f57795365"
+  },
+  {
+   "path": "formal/controllers/oda/odaprivateendpointscanproxy/spec.cfg",
+   "bytes": 627,
+   "blob": "b4609fa6d2095e956a56451b7b37172473647016",
+   "sha256": "96a5e17a810c847a8a5eedf76fa0dce05411b78a009aad63c9b9c56a5d23ebdc"
+  },
+  {
+   "path": "formal/controllers/oda/skill/spec.cfg",
+   "bytes": 561,
+   "blob": "ea0f25796f8ca262fbbaf4b85536af440d456121",
+   "sha256": "ac26d005d35165c39de24e763128c964d19f1ab0f5a3a16e359c353327f42c4f"
+  },
+  {
+   "path": "formal/controllers/oda/skillparameter/spec.cfg",
+   "bytes": 588,
+   "blob": "6a62cd22e6cfe0127480ae57c169a8e67dec4a02",
+   "sha256": "9e77816d7c4b6f6496836f3bda699e2c9672d78f8a4b8f876c96ae3124767c70"
+  },
+  {
+   "path": "formal/controllers/oda/translator/spec.cfg",
+   "bytes": 576,
+   "blob": "ff716ee768cae69344713c935f30d49baefa3f64",
+   "sha256": "62129820c78119184f0d8aed5aad51953d4550ae4b4833648c2096ccaf033777"
+  },
+  {
+   "path": "formal/controllers/onesubscription/subscription/spec.cfg",
+   "bytes": 570,
+   "blob": "03e8e9d0c0554d9c0737d9a3e4edbb3befe1fc74",
+   "sha256": "60e2143a800e172e323fdf551377cd18fee7913fd8c92c29177b49ec99b1c715"
+  },
+  {
+   "path": "formal/controllers/ons/subscription/spec.cfg",
+   "bytes": 571,
+   "blob": "be67ecf3c7f4f73b365f0f73947836f4d8f252a7",
+   "sha256": "4686adbb395cf73a579104387e9fbf22bcee53af1634605e8fb85b7851fadd0d"
+  },
+  {
+   "path": "formal/controllers/ons/topic/spec.cfg",
+   "bytes": 550,
+   "blob": "aae82dc3cf752bd0417be44097a42ca993bc3b3a",
+   "sha256": "f2fc2814471f409a50290dbd79a8a3fa3c1b219bea7d4951ac24be98396ec6b4"
+  },
+  {
+   "path": "formal/controllers/opa/opainstance/spec.cfg",
+   "bytes": 577,
+   "blob": "c35d8317d1bf708d6c7678fec78a319e136bde1c",
+   "sha256": "8cc1fcbf6268cbbd1ffed94f9cdf83d4973d0a06f28c25e2256eba108cb330ee"
+  },
+  {
+   "path": "formal/controllers/opensearch/opensearchopensearchcluster/spec.cfg",
+   "bytes": 629,
+   "blob": "4d31e24b5c8dd1fd6a3f38488c64e8cb5de2f292",
+   "sha256": "04067bc5ce77d47f443e2c5a10c789b0f1eb9dc948de5a77947b1908e34b7091"
+  },
+  {
+   "path": "formal/controllers/operatoraccesscontrol/operatorcontrol/spec.cfg",
+   "bytes": 603,
+   "blob": "fdf5651bc813b324e3e1c8d19a413164d2bc9246",
+   "sha256": "f020709b6c200f37832fbc50aabfd43d39358e65abf0f813ad25f9f49f891808"
+  },
+  {
+   "path": "formal/controllers/operatoraccesscontrol/operatorcontrolassignment/spec.cfg",
+   "bytes": 655,
+   "blob": "936c341b50182a56cec964dae0f0bd3c81f2f708",
+   "sha256": "9e5f90657c632bca6bb2b7992ad1ea9b72473cd89f418def4fc75f84cd269784"
+  },
+  {
+   "path": "formal/controllers/opsi/awrhub/spec.cfg",
+   "bytes": 564,
+   "blob": "53bde67ac9b3f9d6239fec8207b3ad4d256f6320",
+   "sha256": "3ff189227cc7f7460de578ad3b3540da6e98bc4ac4fcee51f91fbb21abec5075"
+  },
+  {
+   "path": "formal/controllers/opsi/awrhubsource/spec.cfg",
+   "bytes": 582,
+   "blob": "c8b03ce48c2574df24e717a6cd6019190b4b5b54",
+   "sha256": "d7ae06620b66eea101e349949171a5f7477e656ea7c3806c4c397db946bf033e"
+  },
+  {
+   "path": "formal/controllers/opsi/chargebackplan/spec.cfg",
+   "bytes": 590,
+   "blob": "c31571939ff08bfaeb4b92602046f0c5c310319c",
+   "sha256": "e97c4e0d13f14321ce37216cffdf2ec289cf6b2edbb1800af914be47cb8d7cb6"
+  },
+  {
+   "path": "formal/controllers/opsi/chargebackplanreport/spec.cfg",
+   "bytes": 606,
+   "blob": "34750301a094276e3c67b0437eed20d5cfd615ba",
+   "sha256": "d5dbf23392708ca6e0193e3608ae72cc54a578770a3439da408f954560234a83"
+  },
+  {
+   "path": "formal/controllers/opsi/databaseinsight/spec.cfg",
+   "bytes": 591,
+   "blob": "c6d0b8880d8d993df7cb74efa9443d9d931fd35d",
+   "sha256": "7d5f1710b0071717f84deb0e59cd22f71083ec2fa3a018bbf71eeaa5daac84bb"
+  },
+  {
+   "path": "formal/controllers/opsi/enterprisemanagerbridge/spec.cfg",
+   "bytes": 615,
+   "blob": "2910cb39d24c449633b8ab6cb8864c1db8e7ebfa",
+   "sha256": "8ec52ed4ccc0ed67cc3625a4ac7d879b411bc38b21bcd6e165ce9f5115d5cf17"
+  },
+  {
+   "path": "formal/controllers/opsi/exadatainsight/spec.cfg",
+   "bytes": 588,
+   "blob": "a14d90750681766969c216eaa452c80d70227d62",
+   "sha256": "eab8482be1d17a1649108730a1b6f82238a0881a6a96bd56eea8d27d9c15e94a"
+  },
+  {
+   "path": "formal/controllers/opsi/hostinsight/spec.cfg",
+   "bytes": 579,
+   "blob": "0de04bd51d8510c6be19b6c9e08a15e6f297737c",
+   "sha256": "9f97f4e805554544f4ecf4c6101801c79dbb9e3e7f3ae037e4592bb3106598ed"
+  },
+  {
+   "path": "formal/controllers/opsi/newsreport/spec.cfg",
+   "bytes": 576,
+   "blob": "f6da953367315b442dcddd7cf659e877995d272a",
+   "sha256": "b6dad8a46ff20559aedab669dfb64020e501af94e6d4c31342e38cf080375b9e"
+  },
+  {
+   "path": "formal/controllers/opsi/operationsinsightsprivateendpoint/spec.cfg",
+   "bytes": 645,
+   "blob": "1c5d66842e0d9d55c82d4fcdb0e4de6a2a91ebef",
+   "sha256": "2864879d33c78484c6350800f40732a211a0ac8439354a6d6767482b3aef2fb3"
+  },
+  {
+   "path": "formal/controllers/opsi/operationsinsightswarehouse/spec.cfg",
+   "bytes": 627,
+   "blob": "acb28426c642906042d1bc592a9ac73f2b31ee2f",
+   "sha256": "56ad9d07009c3a58d58e8a96a58dabab88c0c582731898dc7d36a34e8bd69341"
+  },
+  {
+   "path": "formal/controllers/opsi/operationsinsightswarehouseuser/spec.cfg",
+   "bytes": 639,
+   "blob": "54abe137e2991121a7fb90a547e855fec80eea36",
+   "sha256": "f8a5814923f9af9a0bf9219426be77668c538e0658af4edb54684f4bc5a6814b"
+  },
+  {
+   "path": "formal/controllers/opsi/opsiconfiguration/spec.cfg",
+   "bytes": 597,
+   "blob": "da82df85c0099235a6d3ecb764bb85bdce136bca",
+   "sha256": "acf38e331ffa7f2730a238945f832d236524796c473949477180eaa8fa8d8488"
+  },
+  {
+   "path": "formal/controllers/optimizer/profile/spec.cfg",
+   "bytes": 577,
+   "blob": "3e8f5841ceed0542730105f5068afa8377dba7ad",
+   "sha256": "0cd47d13a17aa3adaf28888459b421ce158af1e28c2600a7ae53985cd5e353c9"
+  },
+  {
+   "path": "formal/controllers/osmanagementhub/lifecycleenvironment/spec.cfg",
+   "bytes": 628,
+   "blob": "5a28415ba498840f0372ddc4bff9fc8e5dcb1fd0",
+   "sha256": "3128da7b423cf4da3aec70bcac67f06fb630e3a3aae3a8581e529a8e66299254"
+  },
+  {
+   "path": "formal/controllers/osmanagementhub/managedinstancegroup/spec.cfg",
+   "bytes": 628,
+   "blob": "d13c2f5555ff93188cc34fed061df45e9509eeab",
+   "sha256": "52ca176b8603dd328f9941511ba54c99c4a3f7f3cce7423cffd45277192dcc4c"
+  },
+  {
+   "path": "formal/controllers/osmanagementhub/managementstation/spec.cfg",
+   "bytes": 619,
+   "blob": "619a360f850b60f32ef4a0648cfea3546019fcfa",
+   "sha256": "9c2704d049e16530eb5e1a779941c5db2efbabf0db724161395faf58a08fb660"
+  },
+  {
+   "path": "formal/controllers/osmanagementhub/profile/spec.cfg",
+   "bytes": 589,
+   "blob": "18659097d443e461bc076d06b053e3a5f853ad22",
+   "sha256": "2fb8038753bd57475d5ddc2474fc2c89b4848d73e2f4af8e657ebdb97517e3d8"
+  },
+  {
+   "path": "formal/controllers/osmanagementhub/scheduledjob/spec.cfg",
+   "bytes": 604,
+   "blob": "ee0fd06dda7b3528a9b166a5eff3b267226146a8",
+   "sha256": "ffecc850c7db23e9cd0943b827023994235b6a17e6741e55f7fe624bb63c6418"
+  },
+  {
+   "path": "formal/controllers/osmanagementhub/softwaresource/spec.cfg",
+   "bytes": 610,
+   "blob": "cecd946b4d9167513ff5772938674779a7f1ca67",
+   "sha256": "9ce2b19e956002dfd05025995452fa865db23a52e06d45629c49a172d31555f9"
+  },
+  {
+   "path": "formal/controllers/osubbillingschedule/billingschedule/spec.cfg",
+   "bytes": 623,
+   "blob": "c364ea5e50f717e13ca1cbd85e15d9aa3e7f061f",
+   "sha256": "e00731dcebb4deb46f41280da50a9aad01f4613dc39079f6cfaa2b1e9ae0e8eb"
+  },
+  {
+   "path": "formal/controllers/osuborganizationsubscription/organizationsubscription/spec.cfg",
+   "bytes": 668,
+   "blob": "38d31a38aa287755522008efd0afed891c38607a",
+   "sha256": "9814c998747468b3afd1099da7f59c365812b59e78233413b13a4511f87281a9"
+  },
+  {
+   "path": "formal/controllers/osubsubscription/subscription/spec.cfg",
+   "bytes": 559,
+   "blob": "c044e67dc7df019e858cf63c98ac3961ade8d787",
+   "sha256": "8a28d421193a1521fdda08786ddf6605b13b732c3a3564e2e6a7f6b46dcd7d10"
+  },
+  {
+   "path": "formal/controllers/psa/privateserviceaccess/spec.cfg",
+   "bytes": 604,
+   "blob": "afbb1132b3d109860bc81ac5413f94a91a5ceb5c",
+   "sha256": "e79ef1beea538b4f01eb56e578eb78b2c98b43f05ea508e19da6bcba2372f050"
+  },
+  {
+   "path": "formal/controllers/psql/dbsystem/spec.cfg",
+   "bytes": 570,
+   "blob": "5b8a0e18b778a5c280cd54bf10f5086cb0f7b617",
+   "sha256": "d3bdcec2cac71d616a64809ca4ae97533e3bbf904db6c8c400cfbeb5f3504d68"
+  },
+  {
+   "path": "formal/controllers/queue/queue/spec.cfg",
+   "bytes": 569,
+   "blob": "2c93c5cbbd15041e0814fe647be78984c7109581",
+   "sha256": "28a655850b2b411587ed45ccc6e0ba589a8a477917e90c4d6cfb58a8dba8defd"
+  },
+  {
+   "path": "formal/controllers/recovery/protecteddatabase/spec.cfg",
+   "bytes": 611,
+   "blob": "e903674b9af345c7294dff174d3aba13d0f20d68",
+   "sha256": "170156dfb56a0130d7e816f76c455b8c70aced9cc49e1ce932afaef8bcc912c1"
+  },
+  {
+   "path": "formal/controllers/recovery/protectionpolicy/spec.cfg",
+   "bytes": 602,
+   "blob": "451f2e2583a62cd592cf184df836aa11ed3c228d",
+   "sha256": "f1ffbe9e25ed94f5c322ff1cee41b129c62d164c32ba7dafb6b140dd1362d285"
+  },
+  {
+   "path": "formal/controllers/recovery/recoveryservicesubnet/spec.cfg",
+   "bytes": 617,
+   "blob": "0efd23d11dd680fb17b59f5a86d62e3064fa5c19",
+   "sha256": "2321f4aa447c700f0aa42fb53ebb8f64724f42ff4ff3abf825669337e8b4d534"
+  },
+  {
+   "path": "formal/controllers/redis/rediscluster/spec.cfg",
+   "bytes": 584,
+   "blob": "de8eee6556a0680fa9f4b89741c6dc78dc389c76",
+   "sha256": "7d3600733279b1f5deeba67623e8c43251fa3e4266b99086a126a9ae67f1b78e"
+  },
+  {
+   "path": "formal/controllers/resourceanalytics/resourceanalyticsinstance/spec.cfg",
+   "bytes": 647,
+   "blob": "090ba7f4733a76d6925be21469c5701b842a26e8",
+   "sha256": "68744ae4c00112b7ac73ff807fd7a6bb1067d7f75f0edf9694ea0e063a90874d"
+  },
+  {
+   "path": "formal/controllers/resourceanalytics/tenancyattachment/spec.cfg",
+   "bytes": 623,
+   "blob": "b1126b9e9ca9d2c764cb0407aff2f0c325d8dab8",
+   "sha256": "7243c8df7cb2ea4aaa4a795edeb6e0187d970938c66b3db82302899f4e3be299"
+  },
+  {
+   "path": "formal/controllers/resourcemanager/configurationsourceprovider/spec.cfg",
+   "bytes": 649,
+   "blob": "6a92b4e4564e78d48494edf30d7df0a112de843a",
+   "sha256": "f1d793d102d4fb9083697468cdd612d9437e801217c0ea940bb92e96b0ba2593"
+  },
+  {
+   "path": "formal/controllers/resourcemanager/privateendpoint/spec.cfg",
+   "bytes": 613,
+   "blob": "bd985507c2e8c7246f48f21632e64e5d5778011c",
+   "sha256": "fb42ee20542b4d12d0205598f4f31cf24bd47daa866cd4507a3d7ab23080f875"
+  },
+  {
+   "path": "formal/controllers/resourcemanager/stack/spec.cfg",
+   "bytes": 585,
+   "blob": "fa98b8a390aedad01e2fd3470c564958f67c852b",
+   "sha256": "d09faae33a8a8778b03a19f4e56ba6fb940612ceb0831bc7b3d8e2459bbfb90e"
+  },
+  {
+   "path": "formal/controllers/resourcescheduler/schedule/spec.cfg",
+   "bytes": 596,
+   "blob": "602d6502e11b4da8164defd996336636d306f303",
+   "sha256": "97f8bbe1c3569bdbf243445eae70941c46fa0d7366fb6fc2081113c629cdd188"
+  },
+  {
+   "path": "formal/controllers/rover/rovercluster/spec.cfg",
+   "bytes": 584,
+   "blob": "223a1589d1e7638fb26aeab92c907d940dc7fb9b",
+   "sha256": "6290fde6b35d46814d10809c51e47e28cbeb8d353706e8396b6050def1e6dc61"
+  },
+  {
+   "path": "formal/controllers/rover/rovernode/spec.cfg",
+   "bytes": 575,
+   "blob": "b8fa9152a3e42eb6bdfc2d99722b93b10e27f146",
+   "sha256": "f2a09167880479650d55d7b89176e6e055f3471e1cf35bc6f061f93baf8b70a2"
+  },
+  {
+   "path": "formal/controllers/sch/serviceconnector/spec.cfg",
+   "bytes": 592,
+   "blob": "7efcbd5591e32de65bfcb962cf01874b53cc03fc",
+   "sha256": "a1d83ce0a84ac5bb64059ef2b95a7d66b3426d13884a551c8ae4c65323e92ff6"
+  },
+  {
+   "path": "formal/controllers/securityattribute/securityattribute/spec.cfg",
+   "bytes": 625,
+   "blob": "4458dc8f1ac2dbb49f40bd2b18cd70db9ec985ad",
+   "sha256": "642dc0c6c970079cb65f5b5e6ea12fcf9248d5054cc7e43968f3a16bbf6983a8"
+  },
+  {
+   "path": "formal/controllers/securityattribute/securityattributenamespace/spec.cfg",
+   "bytes": 628,
+   "blob": "b5d481d56e8131ebbb80787f1dce6292c23f9ca4",
+   "sha256": "48da8d9ca6917fd948c6250d9db5e0e089113621093e85b58a9b1a32a4ea1823"
+  },
+  {
+   "path": "formal/controllers/self/subscription/spec.cfg",
+   "bytes": 582,
+   "blob": "73d4e75ea9a3d9f6e15a25b9496b72f64936d096",
+   "sha256": "f5fb2680e99b7196fb317aa70fadd13bb85e86c4c1c7b9d78f2563df02a4f3fe"
+  },
+  {
+   "path": "formal/controllers/servicecatalog/privateapplication/spec.cfg",
+   "bytes": 620,
+   "blob": "8e7316524ae6a82a4f6cbd14d4a9a0d756a609da",
+   "sha256": "36c3dbaf7c874ec0b36ef11b84b26799d7f566305b5dd6c0d8ee6d24b9708073"
+  },
+  {
+   "path": "formal/controllers/servicecatalog/servicecatalog/spec.cfg",
+   "bytes": 586,
+   "blob": "f2b8a3a26cd616b8c7d23e472adc6ffcb5f2f549",
+   "sha256": "161de44e046e692f7b201e1da343d1f91e5da28c8bab99ca8535461a43da5aac"
+  },
+  {
+   "path": "formal/controllers/servicemanagerproxy/serviceenvironment/spec.cfg",
+   "bytes": 596,
+   "blob": "7f5974f14cb2324c488021f5e8ddf74f70cc6a1a",
+   "sha256": "1a932a73d9c8a3a50f30e7b683a5b25a6773558860261dd210a5e2f592e3d758"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/alarmcondition/spec.cfg",
+   "bytes": 612,
+   "blob": "bad5b9339310e91f07119a987ea186ed5098bdeb",
+   "sha256": "8df465aed56da169f16aa8bd985c3ba984ab7c94145dbe533b4f1ce5c99adcfd"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/baselineablemetric/spec.cfg",
+   "bytes": 600,
+   "blob": "16458b4f106f8e0584634808f197b802a376df9e",
+   "sha256": "02bc16d4d838af90107ffd99a16b84b4736d5b153c1f9befbaaf260569572035"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/config/spec.cfg",
+   "bytes": 586,
+   "blob": "3e3af6e0f742dcf6b1b316cc43fe9cbf301311f7",
+   "sha256": "aa7e59943a21b157ce3c89e4087f97afb0cb3644cc229be5d931b99c8068c92c"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/maintenancewindow/spec.cfg",
+   "bytes": 619,
+   "blob": "06731ae25bc2540073480b224351b8ff7c31fe1a",
+   "sha256": "ff10684236b7f4cf862398eb406f20b6ce9388ed2fb3e0de451fd26fd5d08c5f"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/metricextension/spec.cfg",
+   "bytes": 591,
+   "blob": "2c4dc510413f4cc58d1e275cf25571770795658e",
+   "sha256": "48305e31ef475857bf4ef1c55478eda20e60e89c83b5365ae1cbca24fed25e22"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/monitoredresource/spec.cfg",
+   "bytes": 619,
+   "blob": "5e835749bf2176137666ef06797deb3de222e2e9",
+   "sha256": "581028d3e55bb1f4fe9f18d5a1b195c3374c20f4c3bed344dc6fd43083dd6a01"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/monitoredresourcetype/spec.cfg",
+   "bytes": 631,
+   "blob": "ef48448af673e88126bcdbd4591b7bf1bd3f6490",
+   "sha256": "f25438d79d9372076d92eaa8f73c195260b4491e8bef06de514247d7795b83c6"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/monitoringtemplate/spec.cfg",
+   "bytes": 622,
+   "blob": "dbddc965d66d4bbae20868862645c75ba554ebf1",
+   "sha256": "873fbdbe181eb0c1e1616f2e52643f6eab80a64fca53e4d5ec25b4df221be18f"
+  },
+  {
+   "path": "formal/controllers/stackmonitoring/processset/spec.cfg",
+   "bytes": 598,
+   "blob": "cc19440af2f8dd0dd65971c60214c94db8a1bb6a",
+   "sha256": "83a8d96cb80ff2e211535fe615628fcfaf5b00f437b77b44e1472006bdc58b9a"
+  },
+  {
+   "path": "formal/controllers/streaming/stream/spec.cfg",
+   "bytes": 558,
+   "blob": "d11cef820d8d85205a047e548af063b1b3a42cc7",
+   "sha256": "e6ffe03ab2ea22e320e5ee9bad3057597554a9b7cc853164785fcdf058d782a7"
+  },
+  {
+   "path": "formal/controllers/template/spec.cfg",
+   "bytes": 580,
+   "blob": "5c50ec48a8d805db1107b428903214942d646c0d",
+   "sha256": "69de6bc66a73d2b0ef05f84cbd806e07876613f882fca770196cb260020f772a"
+  },
+  {
+   "path": "formal/controllers/tenantmanagercontrolplane/domain/spec.cfg",
+   "bytes": 597,
+   "blob": "abf2162c58deab57a35a2760b50cb72eeef73dfa",
+   "sha256": "7effa1a7d13686dc0573d4b848d218f27a7e756a96dac9991ceb67cec3f01507"
+  },
+  {
+   "path": "formal/controllers/tenantmanagercontrolplane/domaingovernance/spec.cfg",
+   "bytes": 638,
+   "blob": "c145acd24cdf05e1d8955736c31570c240c9673e",
+   "sha256": "fac67d5f5e6eff8f0a7f506ed7231c1f6c76fdc7bc035f2b513117131c86a42d"
+  },
+  {
+   "path": "formal/controllers/tenantmanagercontrolplane/organization/spec.cfg",
+   "bytes": 602,
+   "blob": "5eb2f9ca68c35db52a25779c2d55937ee3bed7de",
+   "sha256": "ff95254b2e0370328345ad72843014d8470328e6a27f7571fdbd0e8f92e93229"
+  },
+  {
+   "path": "formal/controllers/usageapi/customtable/spec.cfg",
+   "bytes": 565,
+   "blob": "11ce830546b1d69ec6feb250a0ab6bffa7fe8974",
+   "sha256": "6997f4f6d456617645a292006b3feebbcc89626fb9dd6474207d8bea3581517a"
+  },
+  {
+   "path": "formal/controllers/usageapi/query/spec.cfg",
+   "bytes": 547,
+   "blob": "d9e2349b870919805835f79c1e4f9c1aa50b2c81",
+   "sha256": "fedfd3406eed181d7cf213074a7824a93e907229fd28766b64fecad0e3df67ea"
+  },
+  {
+   "path": "formal/controllers/usageapi/schedule/spec.cfg",
+   "bytes": 556,
+   "blob": "5642e20e893701c7bde611f92e7781e06d65cd5a",
+   "sha256": "dc2cd54fd835ff1da618bf7886218893e5474426e3d892413c76577eb7a785d6"
+  },
+  {
+   "path": "formal/controllers/usageapi/usagecarbonemissionsquery/spec.cfg",
+   "bytes": 607,
+   "blob": "9a120d10cd36cea43010c2b0d179dfe55dbe42eb",
+   "sha256": "7ae14499b0a63295cec73c9991f979f39daf00346d193ea92e6846178fd65815"
+  },
+  {
+   "path": "formal/controllers/vbsinst/vbsinstance/spec.cfg",
+   "bytes": 585,
+   "blob": "04e88492e348e118cd3afc7680817ec2c0f391bd",
+   "sha256": "0b493e872d2d3bc86aee12129982cefefd9eb515a77544c5974b6b7d608c74ee"
+  },
+  {
+   "path": "formal/controllers/visualbuilder/vbinstance/spec.cfg",
+   "bytes": 594,
+   "blob": "2c029c5b5d7e0588f8f96f143841c7843e69cb52",
+   "sha256": "60470dc00bcd31df573b8217358c8ed5050141ebc34645720d24d593f60060de"
+  },
+  {
+   "path": "formal/controllers/vnmonitoring/pathanalyzertest/spec.cfg",
+   "bytes": 588,
+   "blob": "0a6c70bc5d2b848f369d9d5feeb7561bcbc45300",
+   "sha256": "42541759dc42f248829202c54c9cb0bf5b945e7f2d5a70336ce2afde61022c48"
+  },
+  {
+   "path": "formal/controllers/vulnerabilityscanning/containerscanrecipe/spec.cfg",
+   "bytes": 637,
+   "blob": "3f7602dca6c2a448d07a24b0d3079a27c6f90d7f",
+   "sha256": "1f7834b5f8b47a7a6eddd6da5b8c2427788586845d0dfeaf3eebc13e92c4707e"
+  },
+  {
+   "path": "formal/controllers/vulnerabilityscanning/containerscantarget/spec.cfg",
+   "bytes": 637,
+   "blob": "3476d854742910dced14d58df66e474914e26726",
+   "sha256": "da5d8aa58244b2321e3def9ae9546928c3a35369c27beb72742840fbf015fb09"
+  },
+  {
+   "path": "formal/controllers/vulnerabilityscanning/hostscanrecipe/spec.cfg",
+   "bytes": 622,
+   "blob": "f3dcdd91a3a8ccbb3c4c1c5349371e7b9e8ca6e4",
+   "sha256": "42b8f5175534c22b9b08349cccc3e9a60c26beca222e74bd93e8d3b0b328639e"
+  },
+  {
+   "path": "formal/controllers/vulnerabilityscanning/hostscantarget/spec.cfg",
+   "bytes": 622,
+   "blob": "04ed6d1c411c6f7f00069fd0222d0f4ed7eb0bdd",
+   "sha256": "2c9746eb385b555e99ac112c9aa662f432f744b168ee0fca19b5aa7f242d8bb1"
+  },
+  {
+   "path": "formal/controllers/waa/webappacceleration/spec.cfg",
+   "bytes": 598,
+   "blob": "fb5cf4ec6d471a45ac5406a3db2d01d48db78c05",
+   "sha256": "90392c0a7893e9e46cc2c3464714ae9062028daa1dbf40e79213481db67403a7"
+  },
+  {
+   "path": "formal/controllers/waa/webappaccelerationpolicy/spec.cfg",
+   "bytes": 616,
+   "blob": "b4c3f1807ecd67391f19562c2dc526725b6fc987",
+   "sha256": "9215426c13f52c0467dc92a73ddeea901d8dad072ba839f7bf11ebc4d20acb1f"
+  },
+  {
+   "path": "formal/controllers/waas/addresslist/spec.cfg",
+   "bytes": 579,
+   "blob": "e1101a0776263efc221da402e027010904ee69b7",
+   "sha256": "2543640f85c954f36ff8a4b55ef3b291f104affd3c7e8d9684f73b8e06b3f21a"
+  },
+  {
+   "path": "formal/controllers/waas/certificate/spec.cfg",
+   "bytes": 579,
+   "blob": "a0d5c8d0714a179cd178efddbb03c38517f16bbd",
+   "sha256": "2217c5cd6679dce7542f09014dea8cad7845de99b3ad228f2559dc4037fbda95"
+  },
+  {
+   "path": "formal/controllers/waas/customprotectionrule/spec.cfg",
+   "bytes": 606,
+   "blob": "0cf464d41ebf89a7744e2cddc9fb61942ab87dc3",
+   "sha256": "19e8d4122eb6ea4b3290203496a6b867acf09efa1db1e54655df12522a230b73"
+  },
+  {
+   "path": "formal/controllers/waas/httpredirect/spec.cfg",
+   "bytes": 582,
+   "blob": "22f45f3d71a69e28f03abe628213034390fda87d",
+   "sha256": "de2f3177f7da2991c7fab9bc07d4b1d08a13e3bb2138bd8f13fabf08322792ee"
+  },
+  {
+   "path": "formal/controllers/waas/waaspolicy/spec.cfg",
+   "bytes": 576,
+   "blob": "3a08d9f9e0621b985f496a678cfd77126b4c60bc",
+   "sha256": "b3da83ec626ad42b56f1f11c51b33105fa25ab0b26b5022dbe7eb1d9fa08c85d"
+  },
+  {
+   "path": "formal/controllers/waf/networkaddresslist/spec.cfg",
+   "bytes": 598,
+   "blob": "753c348131c9003bd5f630d6e1d2336a41fa7bc2",
+   "sha256": "71194d6c4e0906ed5a55677e4935917c86d075c4001c666831f2aad2234be7b5"
+  },
+  {
+   "path": "formal/controllers/waf/webappfirewall/spec.cfg",
+   "bytes": 586,
+   "blob": "d1a58f1e2905eb1ab5c217a71c572961efe5accf",
+   "sha256": "358d396d14e8b367f188559a2f0b039dd73a634c23210290fa5d7072bd584942"
+  },
+  {
+   "path": "formal/controllers/waf/webappfirewallpolicy/spec.cfg",
+   "bytes": 604,
+   "blob": "4fd8c247d78b2bb047c8500e1dc9ae4ab9488604",
+   "sha256": "b48d2b21f6cd945a675ffc30a67fa2368dd0e78d5ae7c3329652ec5e5f482cf1"
+  },
+  {
+   "path": "formal/controllers/wlms/managedinstance/spec.cfg",
+   "bytes": 544,
+   "blob": "8fdd09af70741a3501aef496ab996ac2f42059dd",
+   "sha256": "af32dae74c0bfc30ea2f203e51751fbb6e8375fb4c61ac67539d42b61846d5ae"
+  },
+  {
+   "path": "formal/controllers/wlms/wlsdomain/spec.cfg",
+   "bytes": 573,
+   "blob": "025d99d329edb22682ddd67dbaec6c2b88b57f1f",
+   "sha256": "e7405bb37a276cff74012e1f257716cde66eff34edffbb6fb1c14665aefb1b7f"
+  },
+  {
+   "path": "formal/controllers/zpr/configuration/spec.cfg",
+   "bytes": 549,
+   "blob": "47e50ed3b5625fa6a9731a63a7701a3cf173f4ed",
+   "sha256": "3e70a8bef40d47ed0720605634bdb216dce85da45ed3ac338e6500a6cd5882fd"
+  },
+  {
+   "path": "formal/controllers/zpr/zprpolicy/spec.cfg",
+   "bytes": 571,
+   "blob": "184c7a74176f05258ceed6284bfb61c0b05eee26",
+   "sha256": "cb29b41a5b8ef01a213f9e658567d85654ba3a66255d5f3e9f42adb49d60f9fe"
+  },
+  {
+   "path": "formal/shared/BaseReconcilerContract.tla",
+   "bytes": 1671,
+   "blob": "f9ee8d41af08183d0edefaf3a43613326267044d",
+   "sha256": "357387c257d696977d7faa91d9555f6733c705e60e724991abb99b6d4d6eca96"
+  },
+  {
+   "path": "formal/shared/ControllerLifecycleSpec.tla",
+   "bytes": 395,
+   "blob": "fbd98f2437b66317786232b743d6c77d5409652d",
+   "sha256": "88b8e28912400700fa22ab27150f44845feec17275edc5b2ba17f0c19f98dc13"
+  },
+  {
+   "path": "formal/shared/OSOKServiceManagerContract.tla",
+   "bytes": 1455,
+   "blob": "3f24270215e553ce939d43df6df6346b919f5f41",
+   "sha256": "fc9b69f7a7c1f407fde985648777487ea6f43677afdc618b1e5d2c3eb60be711"
+  },
+  {
+   "path": "formal/shared/SecretSideEffectsContract.tla",
+   "bytes": 361,
+   "blob": "abd6e4d12196a5652eb2c04dc55c7a1e88aedc09",
+   "sha256": "d629bae27ff68d7c163bc0eec23051d8d9938a696c0dfdb4aa131e9821afdbfe"
+  }
+ ]
+}

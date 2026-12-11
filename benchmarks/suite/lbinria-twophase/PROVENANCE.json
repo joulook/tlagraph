@@ -1,0 +1,62 @@
+{
+ "id": "lbinria-twophase",
+ "upstream": "https://github.com/lbinria/TwoPhase",
+ "commit": "e1467e24f42d6468ec99d3489b30d3665289761c",
+ "root": "spec/",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 26029,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1064,
+   "blob": "5da32cfd9abea3f356879e9efdb6b829bbc8240a",
+   "sha256": "98ffc2c327d7df41154e81516df3cf6b1615b6d07185b7a23e76ccf1316ffaa3"
+  },
+  {
+   "path": "spec/TCommit.tla",
+   "bytes": 4897,
+   "blob": "3d1e109bb475e381f2dd5f5979fd3adc0e0500ba",
+   "sha256": "93de34576250a9909e7f72942da3e6d679fe044971f3058e704a0545e3bc4675"
+  },
+  {
+   "path": "spec/TVOperators.tla",
+   "bytes": 3199,
+   "blob": "abb62dad9edf32461ab104c0ba08856411cfae9f",
+   "sha256": "6ed7af90f17aafe2f58dc3fc9048a167be6985c57589e9c7998ecafeef7020a5"
+  },
+  {
+   "path": "spec/TraceSpec.tla",
+   "bytes": 2944,
+   "blob": "6a6cd2110aab9458e344cdf3edf3dbb365e66375",
+   "sha256": "3e404f6f6b809a349b194fce1346b1cd5808511bd396ce407922dd75c58726c0"
+  },
+  {
+   "path": "spec/TwoPhase.cfg",
+   "bytes": 97,
+   "blob": "bf23376de5705da2f23a3ad291f7c8f85076a755",
+   "sha256": "3338394daa16b9b8c693e02e6460c22817e81b7f68038578a5d493502c430afe"
+  },
+  {
+   "path": "spec/TwoPhase.tla",
+   "bytes": 9746,
+   "blob": "e21191f13f621be8d66a2519a93248b154f2516a",
+   "sha256": "48b7e466526fa6b1553b521f6f3865b9e47164cce90761edc8534a4050abfbe6"
+  },
+  {
+   "path": "spec/TwoPhaseTrace.cfg",
+   "bytes": 560,
+   "blob": "6cc3aad60300beb56c97f4d2cdefe3ce19b09d08",
+   "sha256": "5dffe877a12df00423ce913348fa54e5ddf695d1b6b5c1bf4c6a9fdc9b20da75"
+  },
+  {
+   "path": "spec/TwoPhaseTrace.tla",
+   "bytes": 3522,
+   "blob": "8ccbc049c34c130eb535ffaebe9a38bd40b59142",
+   "sha256": "9cdb0e35fbac57460aa082c560c4038a44d5d96e6876fe9838b7cb3fc540c3bc"
+  }
+ ]
+}

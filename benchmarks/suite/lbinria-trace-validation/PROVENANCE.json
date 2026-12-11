@@ -1,0 +1,50 @@
+{
+ "id": "lbinria-trace-validation",
+ "upstream": "https://github.com/lbinria/trace_validation_tools",
+ "commit": "7b31b03bd0025edc0a85a7a8e82dc1390a311ae4",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "copy of a clone at the pinned commit; every file equals the commit's git blob",
+ "date": "2026-12-11",
+ "bytes": 11427,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1064,
+   "blob": "5da32cfd9abea3f356879e9efdb6b829bbc8240a",
+   "sha256": "98ffc2c327d7df41154e81516df3cf6b1615b6d07185b7a23e76ccf1316ffaa3"
+  },
+  {
+   "path": "templates/TVOperators.tla",
+   "bytes": 3795,
+   "blob": "e648d07b579b2fc604a5115c68e9a9180c6265b2",
+   "sha256": "f5963dc92d277d81ffdc4bab75c4c9823911b1f6748cb34603341c80b06b1a4b"
+  },
+  {
+   "path": "templates/TraceSpec.tla",
+   "bytes": 3179,
+   "blob": "8c905c19aea87843164303415ef7d952e7017f41",
+   "sha256": "18d3d59557777b842e501197152d52e212762742a9d2329c8aab835ea2911aea"
+  },
+  {
+   "path": "templates/spec.tla",
+   "bytes": 685,
+   "blob": "4f07187049c6cde5dd38431942692ee48ef48a33",
+   "sha256": "24a38da9d4c418b6b60dcad73ce02eaba2a5309f6e8dd5dd22bfd8cc95784d26"
+  },
+  {
+   "path": "templates/specTrace.cfg",
+   "bytes": 807,
+   "blob": "60720a1b6f13edc32ad7e23bf760a77ea6d7181f",
+   "sha256": "96e41d9b7caf9f209f431e5cdc9a9dce46e8c31cbb7617db32d88d8d6787925c"
+  },
+  {
+   "path": "templates/specTrace.tla",
+   "bytes": 1897,
+   "blob": "43f8ce90994cb7872bdb31dd909f3f070e4570c6",
+   "sha256": "dc29f44ee85b697704494fc46dd614357e13003632f6fa41455a467409a22898"
+  }
+ ]
+}

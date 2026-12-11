@@ -1,0 +1,68 @@
+{
+ "id": "cassandra-accord",
+ "upstream": "https://github.com/apache/cassandra",
+ "commit": "5cf5b39bbb3aa24e653c7e3cf77a1ed5950752f5",
+ "root": "formalise/accord/",
+ "licence": "Apache-2.0",
+ "licenceEvidence": "LICENSE.txt, NOTICE.txt",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 99491,
+ "files": [
+  {
+   "path": "LICENSE.txt",
+   "bytes": 13647,
+   "blob": "5211e7dc27869166a608e12e7cc7fe09f1a95652",
+   "sha256": "ef565c3595763df99ed295c421c04178798400493bdadc730525b7ffad38f801"
+  },
+  {
+   "path": "NOTICE.txt",
+   "bytes": 345,
+   "blob": "fd185210450f9fb67117f5873a4972e1652a11eb",
+   "sha256": "13aafa793016f2d070949921d1c0800507eec29b66e592d95cf1cc3b20a9f755"
+  },
+  {
+   "path": "formalise/accord/execution/tla/AccordExec.tla",
+   "bytes": 37456,
+   "blob": "9f3407ef567178939b51cbc380fdc5fe8e3062fc",
+   "sha256": "e8abbe357b882f27fd197c04dddb8e10ea1c6335d5ba93d02c22963c0c5d80f6"
+  },
+  {
+   "path": "formalise/accord/execution/tla/AccordNotify.tla",
+   "bytes": 40914,
+   "blob": "59f16dbc78ff18a305a87e92af0fd12d24364184",
+   "sha256": "6e49ddf304053da2e02cee76ee9c5bab9c062702dda8872257df6fc996348c4f"
+  },
+  {
+   "path": "formalise/accord/execution/tla/examples/Baseline.cfg",
+   "bytes": 1620,
+   "blob": "3e768c2ce00444733d8e1f86933190f791c2ceb2",
+   "sha256": "0dbaca02813bf862870e42c3600c00f1ae8f903404b37737ab4510ef4738f9f3"
+  },
+  {
+   "path": "formalise/accord/execution/tla/examples/Baseline.tla",
+   "bytes": 1024,
+   "blob": "d9e4783d9a5675e71dd2f7c400ad371cd2a62d53",
+   "sha256": "06a913496df89017fe4bfd4fabd8cb6046000f7c98ddbadbdfed36ea6d13b9c8"
+  },
+  {
+   "path": "formalise/accord/execution/tla/examples/Notify.cfg",
+   "bytes": 2334,
+   "blob": "66bec3647c494e6ded95152d2be84a25ea41737c",
+   "sha256": "ce6f003be4381e38facc30e8f98b470db3caf239d2069a4c73b64b343dfc26fa"
+  },
+  {
+   "path": "formalise/accord/execution/tla/examples/Notify.tla",
+   "bytes": 1253,
+   "blob": "542e99a0e4b90fbae7ae569b418c369d77e8b62a",
+   "sha256": "cc8ad874909ddea3b66b2edcf72cd143365f6135b30680579625e49d3d7a90e1"
+  },
+  {
+   "path": "formalise/accord/execution/tla/examples/README.md",
+   "bytes": 898,
+   "blob": "8f43eb6b7148f606f74785707bf7e4ee54baa067",
+   "sha256": "cf42da8504ceffcd8eb0e907b4b6117fc0213590d6b97d3de752dac367d1579a"
+  }
+ ]
+}

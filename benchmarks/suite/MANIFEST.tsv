@@ -1,0 +1,714 @@
+source	module	configuration	origin	characteristics	status	reason
+a2abreak	IdentityLoss.tla	IdentityLoss_bind_harvest.cfg	upstream		admitted	
+a2abreak	IdentityLoss.tla	IdentityLoss_fixed.cfg	upstream		admitted	
+a2abreak	IdentityLoss.tla	IdentityLoss_hopauth.cfg	upstream		admitted	
+a2abreak	IdentityLoss.tla	IdentityLoss_origin_harvest.cfg	upstream		admitted	
+a2abreak	IdentityLoss.tla	IdentityLoss_origin_prov.cfg	upstream		admitted	
+a2abreak	IdentityLoss.tla	IdentityLoss_spec_harvest.cfg	upstream		admitted	
+a2abreak	IdentityLoss.tla	IdentityLoss_spec_prov.cfg	upstream		admitted	
+agent-coherence	AtomicPublish.tla	AtomicPublish.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	AtomicPublish.tla	AtomicPublish_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	BasisGate.tla	BasisGate.cfg	upstream	K2	admitted	
+agent-coherence	BasisGate.tla	BasisGate_CI.cfg	upstream	K2	admitted	
+agent-coherence	CrashRecovery.tla	CrashRecovery.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	CrashRecovery.tla	CrashRecovery_CI.cfg	upstream	K2	admitted	
+agent-coherence	EffectGate.tla	EffectGate.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	EffectGate.tla	EffectGate_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	Fencing.tla	Fencing.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	Fencing.tla	Fencing_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	MESI_Standalone.tla	MESI_Standalone.cfg	upstream	K2	admitted	
+agent-coherence	OCC.tla	OCC.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	OCC.tla	OCC_CI.cfg	upstream	K2	admitted	
+agent-coherence	Retention.tla	Retention.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	Retention.tla	Retention_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	Snapshot.tla	Snapshot.cfg	upstream	K2 K7p	too large	TLC did not finish within 300 s
+agent-coherence	Snapshot.tla	Snapshot_CI.cfg	upstream	K2 K7p	admitted	
+agent-coherence	WorkspaceVersion.tla	WorkspaceVersion.cfg	upstream	K2 K7p	admitted	
+agent-coherence	WorkspaceVersion.tla	WorkspaceVersion_CI.cfg	upstream	K2 K7p	admitted	
+agent-coherence	ZombieRevoke.tla	ZombieRevoke.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	ZombieRevoke.tla	ZombieRevoke_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/AtomicPublish.tla	formal/tla/AtomicPublish.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/AtomicPublish.tla	formal/tla/AtomicPublish_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/BasisGate.tla	formal/tla/BasisGate.cfg	upstream	K2	admitted	
+agent-coherence	formal/tla/BasisGate.tla	formal/tla/BasisGate_CI.cfg	upstream	K2	admitted	
+agent-coherence	formal/tla/CrashRecovery.tla	formal/tla/CrashRecovery.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/CrashRecovery.tla	formal/tla/CrashRecovery_CI.cfg	upstream	K2	admitted	
+agent-coherence	formal/tla/EffectGate.tla	formal/tla/EffectGate.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/EffectGate.tla	formal/tla/EffectGate_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/Fencing.tla	formal/tla/Fencing.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/Fencing.tla	formal/tla/Fencing_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/MESI_Standalone.tla	formal/tla/MESI_Standalone.cfg	upstream	K2	admitted	
+agent-coherence	formal/tla/OCC.tla	formal/tla/OCC.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/OCC.tla	formal/tla/OCC_CI.cfg	upstream	K2	admitted	
+agent-coherence	formal/tla/Retention.tla	formal/tla/Retention.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/Retention.tla	formal/tla/Retention_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/Snapshot.tla	formal/tla/Snapshot.cfg	upstream	K2 K7p	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/Snapshot.tla	formal/tla/Snapshot_CI.cfg	upstream	K2 K7p	admitted	
+agent-coherence	formal/tla/WorkspaceVersion.tla	formal/tla/WorkspaceVersion.cfg	upstream	K2 K7p	admitted	
+agent-coherence	formal/tla/WorkspaceVersion.tla	formal/tla/WorkspaceVersion_CI.cfg	upstream	K2 K7p	admitted	
+agent-coherence	formal/tla/ZombieRevoke.tla	formal/tla/ZombieRevoke.cfg	upstream	K2	too large	TLC did not finish within 300 s
+agent-coherence	formal/tla/ZombieRevoke.tla	formal/tla/ZombieRevoke_CI.cfg	upstream	K2	too large	TLC did not finish within 300 s
+azure-cosmosdb	general-model/cosmos_client.tla			K1c K7p K8p	needs configuration	no TLC configuration upstream
+azure-cosmosdb	ours/MC_swscop.tla	ours/MC_swscop_prefix_op3.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscop.tla	ours/MC_swscop_strong_op2.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscop.tla	ours/MC_swscop_strong_op4.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscop.tla	ours/MC_swscop_strong_op6.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscrw.tla	ours/MC_swscrw_prefix_op3.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscrw.tla	ours/MC_swscrw_strong_op2.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscrw.tla	ours/MC_swscrw_strong_op4.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	ours/MC_swscrw.tla	ours/MC_swscrw_strong_op6.cfg	ours	K1c K3 K7p K8p	admitted	
+azure-cosmosdb	scenario1/swscop.tla			K1c K3 K7p K8p	needs configuration	no TLC configuration upstream
+azure-cosmosdb	scenario2/swscrw.tla			K1c K3 K7p K8p	needs configuration	no TLC configuration upstream
+bgpr	BgpGr.tla	BgpGr.cfg	upstream	K1g K1r K1c K2 K3	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The invariant SpeakerInvariants specified in the configuration file\u000ais not defined in
+bgpr	BgpGrRestart.tla	BgpGrRestart.cfg	upstream	K1g K1r K1c K2 K3 K7p	refused	refused: temporal formula (fairness or property)
+bgpr	BgpGrSingleSpeaker.tla	BgpGrSingleSpeaker.cfg	upstream	K1g K1r K2 K3 K7p	admitted	
+bgpr	MultiThreadedRW.tla	MultiThreadedRW.cfg	upstream	K1c K2 K3 K7p K8p	admitted	
+bgpr	BgpGrRouteAdvertisements.tla			K7p	needs configuration	no TLC configuration upstream
+bgpr	BgpGrTwoSpeakersSimple.tla			K1g K1r K1c K2 K3 K7p	needs configuration	no TLC configuration upstream
+bgpr	MultiThreadedRWTyped.tla			K1c K2 K3 K7p K8p	needs configuration	no TLC configuration upstream
+bookkeeper	BookKeeperProtocol.tla	BookKeeperProtocol.cfg	upstream	K1g K1c K3 K6 K7d	refused	refused: non-functional or error-catching operator
+bookkeeper	BookKeeperProtocolWithLimbo.tla	BookKeeperProtocolWithLimbo.cfg	upstream	K1g K1c K3 K6	TLC rejects	classify: TLC rejects: Semantic errors:
+bookkeeper	BookKeeperProtocol_v4_13.tla	BookKeeperProtocol_v4_13.cfg	upstream	K1g K1c K2 K3 K6	refused	refused: non-functional or error-catching operator
+bookkeeper	LedgerChaining.tla	LedgerChaining.cfg	upstream	K1g K2 K3	refused	refused: state or action constraint
+bookkeeper	QuorumCoverageFencing.tla				needs configuration	no TLC configuration upstream
+bookkeeper	QuorumCoverageRecoveryReads.tla				needs configuration	no TLC configuration upstream
+bookkeeper	tweaks/ProtocolUnboundedLedgersAndGWQ.tla			K1g K1c K3 K6	needs configuration	no TLC configuration upstream
+bookkeeper	tweaks/ProtocolWithGuaranteedWriteQuorum.tla			K1g K1c K3 K6	needs configuration	no TLC configuration upstream
+canonical-raft	raft.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+caspaxos	CASPaxos.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+caspaxos	CASPaxos.toolbox/Model_1/MC.tla	CASPaxos.toolbox/Model_1/MC.cfg	upstream	K1g K2 K3 K7p	admitted	
+cassandra-accord	execution/tla/AccordExec.tla				needs configuration	no TLC configuration upstream
+cassandra-accord	execution/tla/AccordNotify.tla				needs configuration	no TLC configuration upstream
+cassandra-accord	execution/tla/examples/Baseline.tla	execution/tla/examples/Baseline.cfg	upstream		admitted	
+cassandra-accord	execution/tla/examples/Notify.tla	execution/tla/examples/Notify.cfg	upstream		admitted	
+cockroachdb	ParallelCommits/ParallelCommits.tla	ParallelCommits/ParallelCommits.cfg	upstream	K1r K2 K3 K7p K8p	admitted	
+cockroachdb	StoreLiveness/StoreLiveness.tla	StoreLiveness/StoreLiveness.cfg	upstream	K1c K3 K6 K7d K7p K8p	too large	TLC did not finish within 300 s
+cometbft	consensus/proposer-based-timestamp/tla/MC_PBT.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	consensus/proposer-based-timestamp/tla/MC_PBT_2C_2F.tla			K1g K3 K7p K8i	needs configuration	no TLC configuration upstream
+cometbft	consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla			K1g K3 K7p K8i	needs configuration	no TLC configuration upstream
+cometbft	consensus/proposer-based-timestamp/tla/TendermintPBT_001_draft.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+cometbft	light-client/attacks/MC_5_3.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/detection/LCD_MC3_3_faulty.tla			K1g K2 K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/detection/LCD_MC3_4_faulty.tla			K1g K2 K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/detection/LCD_MC4_4_faulty.tla			K1g K2 K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/detection/LCD_MC5_5_faulty.tla			K1g K2 K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/supervisor/supervisor_001_draft.tla				needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/Lightclient_002_draft.tla				needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/Lightclient_A_1.tla				needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_3_correct.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_3_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_4_correct.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_4_correct_drifted.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_4_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_4_faulty_drifted.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_5_correct.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_5_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_6_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC4_7_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC5_5_correct.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC5_5_correct_peer_two_thirds_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC5_5_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC5_5_faulty_peer_two_thirds_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC5_7_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC7_5_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+cometbft	light-client/verification/MC7_7_faulty.tla			K8i	needs configuration	no TLC configuration upstream
+dokimi	repo_batch/RepoBatch.tla	repo_batch/code_main_dup_plan.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/code_main_dup_plan_files.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/code_main_force_crash.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/fixed.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/mut_accept_stale.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/mut_count_every_commit.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/mut_no_cancel_guard.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/mut_no_lock.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/no_fairness.cfg	upstream	K1r K1c K2 K3 K7p	no safety check	no safety property: no invariant and deadlock check off
+dokimi	repo_batch/RepoBatch.tla	repo_batch/witness_NoCancel.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/witness_NoCrashAfterArtifacts.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/witness_NoResumeAfterCrash.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dokimi	repo_batch/RepoBatch.tla	repo_batch/witness_NoRetryHappens.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+dranov-raft	apalache_membership_broken/raft.tla	apalache_membership_broken/raft.cfg	upstream	K1c K2 K7d	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The invariant LeaderVotesQuorum specified in the configuration file\u000ais not defined in
+dranov-raft	apalache_no_membership/raft.tla	apalache_no_membership/raft.cfg	upstream	K1c K2 K3 K7p	too large	TLC did not finish within 300 s
+dranov-raft	thirdparty/raft_dricketts.tla			K1c K2 K3 K7p	needs configuration	no TLC configuration upstream
+dranov-raft	thirdparty/raft_membership.tla			K1c K3 K7p	needs configuration	no TLC configuration upstream
+dranov-raft	thirdparty/raft_original.tla			K1c K3 K7p	needs configuration	no TLC configuration upstream
+dranov-raft	tlc_membership/raft.tla	tlc_membership/raft.cfg	upstream	K1c K2 K3 K7d K7p	too large	TLC did not finish within 300 s
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/FIXED-abandon.cfg	upstream	K7p	too large	TLC did not finish within 300 s
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/FIXED-deadline-publication.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/FIXED-release-race.cfg	upstream	K7p	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The configuration file substitutes for Kinds with the undefined identifier AckAbandon."}
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/FIXED-safety.cfg	upstream	K7p	too large	TLC did not finish within 300 s
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/FIXED-strict-clock.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/FIXED-strict-validation.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-consumption.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-deadline-publication.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-deadlock-abandon.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-deadlock-ack.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-deadlock-fetch.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-release-race.cfg	upstream	K7p	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The configuration file substitutes for Kinds with the undefined identifier AckAbandon."}
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-revival.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-shortening.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-structure.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/MAIN-zero-skew-consumption.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/PR43-abandon.cfg	upstream	K7p	too large	TLC did not finish within 300 s
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/PR43-consumption.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/PR43-deadline-publication.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/PR43-release-race.cfg	upstream	K7p	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The configuration file substitutes for Kinds with the undefined identifier AckAbandon."}
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/PR43-safety.cfg	upstream	K7p	too large	TLC did not finish within 300 s
+duroxide-leases	orchestration-leases/LeaseProtocol.tla	orchestration-leases/PR43-strict-validation.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseRedelivery.tla	orchestration-leases/FIXED-redelivery.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseRedelivery.tla	orchestration-leases/MAIN-redelivery.cfg	upstream	K7p	admitted	
+duroxide-leases	orchestration-leases/LeaseRedelivery.tla	orchestration-leases/PR43-redelivery.cfg	upstream	K7p	admitted	
+elasticsearch	ReplicaEngine/tla/ReplicaEngine.tla			K1r K1c K2 K3 K6 K8p	needs configuration	no TLC configuration upstream
+elasticsearch	Storage/tla/Storage.tla			K1g K3	needs configuration	no TLC configuration upstream
+elasticsearch	ZenWithTerms/tla/ZenWithTerms.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+elasticsearch	cluster/tla/consensus.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+elasticsearch	data/tla/replication.tla			K1g K1r K2 K3 K7p K8l	needs configuration	no TLC configuration upstream
+epaxos	EgalitarianPaxos.tla			K1g K1r K2 K3	needs configuration	no TLC configuration upstream
+epaxos	ours/MC_EPaxos.tla	ours/MC_EPaxos_r3_c1_b1.cfg	ours	K1g K1r K2 K3	admitted	
+epaxos	ours/MC_EPaxos.tla	ours/MC_EPaxos_r3_c1_b2.cfg	ours	K1g K1r K2 K3	admitted	
+epaxos	ours/MC_EPaxos.tla	ours/MC_EPaxos_r3_c2_b1.cfg	ours	K1g K1r K2 K3	admitted	
+epaxos	ours/MC_EPaxos.tla	ours/MC_EPaxos_r3_c2_b2.cfg	ours	K1g K1r K2 K3	too large	TLC did not finish within 300 s
+etcd-raft	MCetcdraft.tla	MCetcdraft.cfg	upstream	K1c K2 K3 K6 K7d K7p	too large	TLC did not finish within 300 s
+etcd-raft	Traceetcdraft.tla	Traceetcdraft.cfg	upstream	K1c K2 K3 K6 K7p	TLC rejects	tlc: TLC assumption failure
+etcd-raft	etcdraft.tla	etcdraft.cfg	upstream	K1c K2 K3 K6 K7p	too large	TLC did not finish within 300 s
+hadoop-registry	hadoopregistry.tla			K7p	needs configuration	no TLC configuration upstream
+hermes	Hermes.tla			K1g K1r K2 K3	needs configuration	no TLC configuration upstream
+hermes	HermesRMWs.tla			K1g K1r K2 K3	needs configuration	no TLC configuration upstream
+ibc-hermes	connection-handshake/L2-tla/Environment.tla			K1c K3 K8i	needs configuration	no TLC configuration upstream
+ibc-hermes	tla/client/MC_SingleChain.tla			K8i	needs configuration	no TLC configuration upstream
+ibc-hermes	tla/client/MC_TwoChains.tla			K8i	needs configuration	no TLC configuration upstream
+ibc-hermes	tla/fungible-token-transfer/IBCTokenTransfer.tla	tla/fungible-token-transfer/IBCTokenTransfer.cfg	upstream	K1c K3 K7p	admitted	
+ibc-hermes	tla/fungible-token-transfer/MC_IBCTokenTransfer.tla			K1c K3 K7p K8i	needs configuration	no TLC configuration upstream
+ibc-hermes	tla/ibc-core/IBCCore.tla	tla/ibc-core/IBCCore.cfg	upstream	K1g K1c K3 K7p K8l	too large	TLC did not finish within 300 s
+ibc-hermes	tla/ibc-core/MC_IBCCore.tla			K1g K1c K3 K7p K8i K8l	needs configuration	no TLC configuration upstream
+ibc-hermes	tla/packet-delay/IBCPacketDelay.tla	tla/packet-delay/IBCPacketDelay.cfg	upstream	K1c K3 K7p K8l	admitted	
+ibc-hermes	tla/packet-delay/MC_IBCPacketDelay.tla			K1c K3 K7p K8i K8l	needs configuration	no TLC configuration upstream
+kafka-gustafson	AsyncIsr.tla			K1g K2 K3	needs configuration	no TLC configuration upstream
+kafka-gustafson	ours/MC_AsyncIsr.tla	ours/MC_AsyncIsr_r3_o1.cfg	ours	K1g K2 K3	too large	TLC did not finish within 300 s
+kafka-gustafson	ours/MC_AsyncIsr.tla	ours/MC_AsyncIsr_r3_o2.cfg	ours	K1g K2 K3	too large	TLC did not finish within 300 s
+kafka-gustafson	ours/MC_AsyncIsr.tla	ours/MC_AsyncIsr_r3_o3.cfg	ours	K1g K2 K3	too large	TLC did not finish within 300 s
+kafka-vanlightly	groupprotocol/consumer_group_protocol_kip_848_v2.tla	groupprotocol/consumer_group_protocol_kip_848_v2.cfg	upstream	K7d	TLC rejects	classify: TLC rejects: ***Parse Error***
+kafka-vanlightly	groupprotocol/consumer_group_protocol_kip_848.tla			K7d K8l	needs configuration	no TLC configuration upstream
+kafka-vanlightly	groupprotocol/message_passing.tla			K1c K6	needs configuration	no TLC configuration upstream
+kafka-vanlightly	groupprotocol/network.tla			K1r	needs configuration	no TLC configuration upstream
+kafka-vanlightly	kafka_data_replication/kraft/kip-966/kafka_replication_kip_966.tla	kafka_data_replication/kraft/kip-966/kafka_replication_kip_966.cfg	upstream		too large	TLC did not finish within 300 s
+kafka-vanlightly	kafka_data_replication/kraft/kip-966/kip_966_types.tla				needs configuration	no TLC configuration upstream
+kafka-vanlightly	kafka_data_replication/kraft/kip-966/network.tla			K1g K1r	needs configuration	no TLC configuration upstream
+kafka-vanlightly	kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla	kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg	upstream		too large	TLC did not finish within 300 s
+kafka-vanlightly	kafka_data_replication/kraft/v3.5/network.tla			K1g K1r	needs configuration	no TLC configuration upstream
+kafka-vanlightly	kafka_data_replication/kraft/v3.5/v3_5_types.tla				needs configuration	no TLC configuration upstream
+kafka-vanlightly	kraft/kip_853/kraft_kip_853.tla	kraft/kip_853/kraft_kip_853.cfg	upstream		TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The constant parameter BeginQuorumEpochRequest is not assigned a value by the configuratio
+kafka-vanlightly	kraft/kip_853/kraft_kip_853.tla	kraft/kip_853/model_liveness.cfg	upstream		TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: Temporal formula is a tautology (its negation is unsatisfiable)."}
+kafka-vanlightly	kraft/kip_853/kraft_kip_853_types.tla			K7d	needs configuration	no TLC configuration upstream
+kafka-vanlightly	kraft/kip_853/network.tla			K1g K1r K3	needs configuration	no TLC configuration upstream
+kafka-vanlightly	kraft/kip_996/kraft_kip_996.tla	kraft/kip_996/kraft_kip_996.cfg	upstream		too large	TLC did not finish within 300 s
+kafka-vanlightly	kraft/kip_996/kraft_kip_996.tla	kraft/kip_996/model_liveness.cfg	upstream		too large	TLC did not finish within 300 s
+kafka-vanlightly	kraft/kip_996/kraft_kip_996_types.tla			K7d	needs configuration	no TLC configuration upstream
+kafka-vanlightly	kraft/kip_996/network.tla			K1g K1r K3	needs configuration	no TLC configuration upstream
+kafka-vanlightly	transactions/diary/01_InitPidRequest/tlaplus/kafka_transactions.tla	transactions/diary/01_InitPidRequest/tlaplus/kafka_transactions.cfg	upstream	K1c K7d	refused	refused: non-functional or error-catching operator
+kafka-vanlightly	transactions/diary/01_InitPidRequest/tlaplus/network.tla			K1g K1r	needs configuration	no TLC configuration upstream
+kafka-vanlightly	transactions/diary/02_AddPartitionsToTxn/tlaplus/kafka_transactions.tla	transactions/diary/02_AddPartitionsToTxn/tlaplus/kafka_transactions.cfg	upstream	K1g K1r K2 K3 K7d	refused	refused: non-functional or error-catching operator
+lbinria-trace-validation	templates/specTrace.tla	templates/specTrace.cfg	upstream		TLC rejects	classify: TLC rejects: missing module baseSpec
+lbinria-trace-validation	templates/spec.tla				needs configuration	no TLC configuration upstream
+lbinria-twophase	TwoPhase.tla	TwoPhase.cfg	upstream	K1g K2 K3 K7p K8i	admitted	
+lbinria-twophase	TwoPhaseTrace.tla	TwoPhaseTrace.cfg	upstream	K1g K2 K3 K7p	TLC rejects	tlc: TLC assumption failure
+lbinria-twophase	TCommit.tla			K2 K7p	needs configuration	no TLC configuration upstream
+lwt-paxos	caspaxos-tla/GregRogers/GryadkaCasRegister.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	caspaxos-tla/HengfengWei/CASPaxosH.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	caspaxos-tla/HengfengWei/Paxos.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+lwt-paxos	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+lwt-paxos	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1/MC.tla	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1/MC.cfg	upstream	K1g K2 K3 K7p	admitted	
+lwt-paxos	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720173524/MC.tla	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720173524/MC.cfg	upstream	K1g K2 K3 K7p	admitted	
+lwt-paxos	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720428392/MC.tla	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720428392/MC.cfg	upstream	K1g K2 K3 K7p	refused	error: 
+lwt-paxos	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720452263/MC.tla	caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720452263/MC.cfg	upstream	K1g K2 K3 K7p	admitted	
+lwt-paxos	caspaxos-tla/XiaoJiang/CASPaxosH.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	cassandra-tla/HengfengWei/CassandraPaxos.tla			K1g K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	cassandra-tla/JiaojiaoCai/CassandraPaxos.tla			K1g K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	cassandra-tla/XiaoJiang/CassandraPaxosH.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	linearizability/CassandraPaxos.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	linearizability/ScyllaPaxos.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	paxos-tla/Paxos/MCConsensus.tla	paxos-tla/Paxos/MCConsensus.cfg	upstream		admitted	
+lwt-paxos	paxos-tla/Paxos/MCPaxos.tla	paxos-tla/Paxos/MCPaxos.cfg	upstream	K1g K2 K3 K7d K7p	admitted	
+lwt-paxos	paxos-tla/Paxos/MCVoting.tla	paxos-tla/Paxos/MCVoting.cfg	upstream	K1g K2 K3 K7d K7p	admitted	
+lwt-paxos	paxos-tla/PaxosHowToWinATuringAward/Consensus.tla				needs configuration	no TLC configuration upstream
+lwt-paxos	paxos-tla/PaxosHowToWinATuringAward/Paxos.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+lwt-paxos	paxos-tla/PaxosHowToWinATuringAward/Voting.tla			K2 K7p	needs configuration	no TLC configuration upstream
+lwt-paxos	scylladb-tla/HengfengWei/ScyllaPaxos.tla			K1g K2 K3	needs configuration	no TLC configuration upstream
+lwt-paxos	scylladb-tla/JiaojiaoCai/ScyllaPaxos.tla			K1g K2 K3	needs configuration	no TLC configuration upstream
+mongodb	RaftMongoWithRaftReconfig.tla			K1g K1c K3 K7p	needs configuration	no TLC configuration upstream
+mongodb	Concurrency/OrderedTicketSemaphore/MCOrderedTicketSemaphore.tla	Concurrency/OrderedTicketSemaphore/MCOrderedTicketSemaphore.cfg	upstream	K1c K7p	refused	refused: state or action constraint
+mongodb	Replication/MongoReplReconfig/MCMongoReplReconfig.tla	Replication/MongoReplReconfig/MCMongoReplReconfig.cfg	upstream	K1g K1c K2 K3 K6 K7d	too large	TLC did not finish within 300 s
+mongodb	Replication/PipelinedOplog/MCPipelinedOplog.tla	Replication/PipelinedOplog/MCPipelinedOplog.cfg	upstream	K1g K1c K2 K3 K6 K7p	admitted	
+mongodb	Replication/PipelinedOplog/MCPipelinedOplogInline.tla			K1g K1c K2 K3 K6 K7p	needs configuration	no TLC configuration upstream
+mongodb	Replication/RaftMongo/MCRaftMongo.tla	Replication/RaftMongo/MCRaftMongo.cfg	upstream	K1g K3 K7p	refused	refused: state or action constraint
+mongodb	Replication/RaftMongoReplTimestamp/MCRaftMongoReplTimestamp.tla	Replication/RaftMongoReplTimestamp/MCRaftMongoReplTimestamp.cfg	upstream	K1g K3 K7d K7p	too large	TLC did not finish within 300 s
+mongodb	Sharding/MoveRange/MCMoveRange.tla	Sharding/MoveRange/MCMoveRange.cfg	upstream	K1g K1c K2 K3 K6 K7d K7p	too large	without its symmetry set TLC does not finish within 300 s
+mongodb	Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla	Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg	upstream	K1r K2 K7p	admitted	
+mongodb	Sharding/TxnsCollectionIncarnation/MCTxnsCollectionIncarnation.tla	Sharding/TxnsCollectionIncarnation/MCTxnsCollectionIncarnation.cfg	upstream	K1g K2 K3 K7d K7p	too large	TLC did not finish within 300 s
+mongodb	Sharding/TxnsMoveRange/MCTxnsMoveRange.tla	Sharding/TxnsMoveRange/MCTxnsMoveRange.cfg	upstream	K7d	too large	without its symmetry set TLC does not finish within 300 s
+mongodb	Streams/ExactInitialSync/MCExactInitialSync.tla	Streams/ExactInitialSync/MCExactInitialSync.cfg	upstream	K1r K1c K2	admitted	
+neon-safekeeper	MCProposerAcceptorReconfig.tla	MCProposerAcceptorReconfig_p2_a2_t2_l2_c3.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorReconfig.tla	MCProposerAcceptorReconfig_p2_a2_t2_l2_c5.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorReconfig.tla	MCProposerAcceptorReconfig_p2_a3_t2_l2_c3.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorReconfig.tla	MCProposerAcceptorReconfig_p2_a4_t2_l2_c3.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a3_t2_l2.cfg	upstream	K1g K2 K7d K7p	refused	refused: state or action constraint
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a3_t3_l2.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a3_t3_l3.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a3_t4_l4.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a5_t2_l2.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a5_t3_l3.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+neon-safekeeper	MCProposerAcceptorStatic.tla	MCProposerAcceptorStatic_p2_a5_t4_l3.cfg	upstream	K1g K2 K7d K7p	too large	TLC did not finish within 300 s
+oci-service-operator	shared/BaseReconcilerContract.tla				needs configuration	no TLC configuration upstream
+omnipaxos	MC.tla	MC.cfg	upstream	K1c K3 K6 K7p K8p	admitted	
+parallel-raft	MultiPaxos.tla			K2 K7p	needs configuration	no TLC configuration upstream
+parallel-raft	ParallelRaftCE.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+parallel-raft	ParallelRaftSE.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+parallel-raft	specification/MultiPaxos.tla			K2 K7p	needs configuration	no TLC configuration upstream
+parallel-raft	specification/ParallelRaftCE.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+parallel-raft	specification/ParallelRaftSE.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	SessionEventWake.tla	SessionEventWake.cfg	upstream	K1r K2 K3 K7p	admitted	
+pilotswarm	SessionEventWake.tla	SessionEventWake_witness.cfg	upstream	K1r K2 K3 K7p	admitted	
+pilotswarm	session-orchestration/CarriedGiveBack.tla			K1g K1c K3	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/ChildDelivery.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/DeliveryIdentity.tla			K1c K2	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/DigestWindow.tla			K1g K1c K3	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/ForcedRefresh.tla			K1g K2	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/IntakeDrain.tla			K1g	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/MergeRule.tla			K1g K1c K3	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/OwnedRetry.tla			K1g	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/RehydrationNotice.tla			K1g K1c K3	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/RollingDeploy.tla			K1g K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/RuntimeLoss.tla			K1g	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/SnapshotWarmDrop.tla			K1g K2	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TimerGeneration.tla				needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TimerHandoff.tla				needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TimerInterrupt.tla			K6	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TimerStarvation.tla				needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TurnCommit.tla			K1g K2	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TurnCut.tla			K1g	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/TurnLoop.tla			K1g K1c K2 K3	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/VersionHandoff.tla			K1g K2	needs configuration	no TLC configuration upstream
+pilotswarm	session-orchestration/WorkerShutdown.tla			K1g K1r K2 K3	needs configuration	no TLC configuration upstream
+pilotswarm	tools/leakage/LeakChain.tla			K6	needs configuration	no TLC configuration upstream
+pilotswarm	tools/leakage/LeakRules.tla			K8p	needs configuration	no TLC configuration upstream
+pilotswarm	tools/leakage/LeakStore.tla			K1g K1r K2	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowAdmission.tla			K2 K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowLifecycle.tla			K1r K3 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowReceive.tla			K2 K7p K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowRun.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowSend.tla				needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowSessionCommands.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/WorkflowWait.tla			K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/approval/WorkflowApproval.tla			K1r K2 K6 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/carry/WorkflowCarry.tla			K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/continued-session/WfBranchContinuedSession.tla			K1g K1c K2 K3 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/continued-session/WfContinuedSession.tla			K1g K1r K3 K7p K8l	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/decision/WorkflowDecision.tla			K1g K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/fork-join/WfForkJoin.tla			K1g K2 K6 K7p K8l	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/fork-join/WfForkTokens.tla			K1g K2 K6 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/handoff/ControllerHandoff.tla			K2	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/idle-wake/WfIdleWake.tla			K1g K1c K3	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfAgent.tla				needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfExecLease.tla			K1g K2 K7p K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfExecShare.tla			K1g K1r K1c K2 K3 K7p K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfExecutor.tla			K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfGraph.tla			K1g K1r K2 K3 K7p K8l K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfPaging.tla			K1g K2 K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfParent.tla			K1r K1c K2 K3 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfPaused.tla			K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/orchestration/WfRecover.tla			K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/MCWorkflowRequestCode8021Clock.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/MCWorkflowRequestSpec57Late.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/MCWorkflowRequestSpecView.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/WorkflowRequestCode57.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/WorkflowRequestCodeAuth.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/MCExposureCodeC1Runs.tla			K1g K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/MCExposureCodeRefines1e24.tla			K1g K1r K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/MCRecipientTurnGWitness.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/MCRecipientTurnWitness.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/RecipientCancelOrder22A.tla			K1g K1r K2 K3 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/RecipientCancelOrderB92.tla			K1g K1r K2 K3 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/recipient/RecipientCancelOrderSpec.tla			K1r K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/paired/request/MCRequestBStrict.tla			K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/parallel/WorkflowParallel.tla			K1c K2 K7p K8l	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/reminder/WorkflowReminder.tla			K1c	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/rerun/RerunContinuedSession.tla			K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/rerun/RerunPassOver.tla			K2 K7p K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/rerun/RerunPlanGate.tla			K1g K2 K6 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/rerun/RerunStartRaces.tla			K1g K2 K7p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/rerun/WorkflowRerun.tla			K1g K1r K1c K2 K3 K7p K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/resurrection/SessionResurrection.tla			K1g K2 K7p K8p	needs configuration	no TLC configuration upstream
+pilotswarm	workflow/tool-invocation/WorkflowToolInvocation.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+raft-ongaro	raft.tla			K1c K3 K7p	needs configuration	no TLC configuration upstream
+raft-vanlightly	specifications/flexible-raft/FlexibleRaft.tla	specifications/flexible-raft/FlexibleRaft.cfg	upstream	K1c K3 K6 K7d K7p	too large	TLC did not finish within 300 s
+raft-vanlightly	specifications/pull-raft/KRaft.tla	specifications/pull-raft/KRaft.cfg	upstream	K1c K3 K6 K7d K7p	refused	refused: view
+raft-vanlightly	specifications/pull-raft/KRaftWithReconfig.tla	specifications/pull-raft/KRaftWithReconfig.cfg	upstream	K1g K1c K2 K3 K6 K7d	too large	TLC did not finish within 300 s
+raft-vanlightly	specifications/pull-raft/PullRaft.tla	specifications/pull-raft/PullRaft.cfg	upstream	K1c K3 K6 K7d K7p	refused	refused: view
+raft-vanlightly	specifications/pull-raft/PullRaftVariant2.tla	specifications/pull-raft/PullRaftVariant2.cfg	upstream	K1c K3 K6 K7d K7p	refused	refused: view
+raft-vanlightly	specifications/raft-and-fsync/RaftFsync.tla	specifications/raft-and-fsync/RaftFsync.cfg	upstream	K1c K3 K6 K7d K7p	refused	refused: view
+raft-vanlightly	specifications/standard-raft/Raft.tla	specifications/standard-raft/Raft.cfg	upstream	K1c K3 K6 K7d K7p	refused	refused: view
+raft-vanlightly	specifications/standard-raft/RaftWithReconfigAddRemove.tla	specifications/standard-raft/RaftWithReconfigAddRemove.cfg	upstream	K1c K3 K6 K7d K7p	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The constant parameter MaxClusterSize is not assigned a value by the configuration file."}
+raft-vanlightly	specifications/standard-raft/RaftWithReconfigJointConsensus.tla	specifications/standard-raft/RaftWithReconfigJointConsensus.cfg	upstream	K1c K3 K6 K7d K7p	refused	refused: view
+s3-wal	chroma/Wal3.tla	chroma/Wal3.cfg	upstream	K1g K1c K2 K7d	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The constant parameter PROBE_NEXT is not assigned a value by the configuration file."}
+s3-wal	conflux/Conflux.tla	conflux/Conflux.cfg	upstream	K1g K1r K2 K7d K7p	TLC rejects	classify: TLC rejects: missing module ConfluxGC
+s3-wal	conflux/Conflux.tla	conflux/ConfluxQuick.cfg	upstream	K1g K1r K2 K7d K7p	TLC rejects	classify: TLC rejects: missing module ConfluxGC
+s3-wal	conflux/ConfluxCheck.tla	conflux/ConfluxCheck.cfg	upstream	K1g K1r K2 K7d K7p	TLC rejects	classify: TLC rejects: missing module ConfluxGC
+s3-wal	conflux/spec/				needs configuration	no model: proof or library modules only
+s3-wal	cursor/Continuity.tla	cursor/Continuity.cfg	upstream	K1g K1r K1c K2 K3 K7d	pending	
+s3-wal	jay-jamieson-objwal/ObjWAL.tla	jay-jamieson-objwal/ObjWAL.cfg	upstream	K1g K1c K2 K3 K7d	refused	refused: non-functional or error-catching operator
+s3-wal	opendata/Buffer.tla	opendata/Buffer.cfg	upstream	K1g K1c K2 K3 K7d K8l	TLC rejects	classify: TLC rejects: {"ok": false, "error": "util.Assert$TLCRuntimeException: The constant parameter GarbageCollectors is not assigned a value by the configuration file
+s3-wal	opendata/BufferAsWAL.tla	opendata/BufferAsWAL.cfg	upstream	K1g K1c K2 K7d	pending	
+s3-wal	oswald/Oswald.tla	oswald/Oswald.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+s3-wal	s2c/S2C.tla	s2c/S2C.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+s3-wal	s2c/S2CFencing.tla	s2c/S2CFencing.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+s3-wal	slatedb/SlateDBWAL.tla	slatedb/SlateDBWAL.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+s3-wal	slatedb/SlateDBWAL_CAS.tla	slatedb/SlateDBWAL_CAS.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+s3-wal	slatedb/SlateDBWAL_TLAPSBENCHBUG.tla	slatedb/SlateDBWAL_TLAPSBENCHBUG.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+s3-wal	walgit/Walgit.tla	walgit/Walgit.cfg	upstream	K1g K1c K2 K3 K7d	pending	
+scalardb	CC.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+scalardb	CCSpec.tla			K2 K7p	needs configuration	no TLC configuration upstream
+scalardb	CoordinatorWithGroupCommit.tla			K1r K2 K3 K8p	needs configuration	no TLC configuration upstream
+scalardb	CC.toolbox/Model_1/MC.tla	CC.toolbox/Model_1/MC.cfg	upstream	K1g K2 K3 K7d K7p	TLC rejects	classify: TLC rejects: ***Parse Error***
+scalardb	CC.toolbox/Model_1/CCSpec.tla			K2 K7p	needs configuration	no TLC configuration upstream
+scalardb	CCSpec.toolbox/Model_1/MC.tla	CCSpec.toolbox/Model_1/MC.cfg	upstream	K2 K7d K7p	TLC rejects	classify: TLC rejects: ***Parse Error***
+scalardb	CoordinatorWithGroupCommit.toolbox/Model_1/MC.tla	CoordinatorWithGroupCommit.toolbox/Model_1/MC.cfg	upstream	K1r K2 K3 K7d K8p	admitted	
+scylladb	advanced_rpc_compression_negotiation.tla			K1c K3 K7p	needs configuration	no TLC configuration upstream
+summerset	bodega/Bodega_MC.tla	bodega/Bodega_MC.cfg	upstream	K2 K7d K7p K8p	TLC rejects	classify: TLC rejects: ***Parse Error***
+summerset	bodega/Bodega.tla			K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	bodega_refine_lease/BodegaRefine_MC.tla	bodega_refine_lease/BodegaRefine_MC.cfg	upstream	K2 K7d K7p K8p	TLC rejects	classify: TLC rejects: ***Parse Error***
+summerset	bodega_refine_lease/Bodega_MC.tla	bodega_refine_lease/Bodega_MC.cfg	upstream	K2 K7d K7p K8p	TLC rejects	classify: TLC rejects: ***Parse Error***
+summerset	bodega_refine_lease/RosterLeases_MC.tla	bodega_refine_lease/RosterLeases_MC.cfg	upstream	K2 K7d K7p	too large	TLC did not finish within 300 s
+summerset	bodega_refine_lease/BodegaRefine.tla			K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	crossword/Crossword_MC.tla	crossword/Crossword_MC.cfg	upstream	K1c K2 K7d K7p K8p	admitted	
+summerset	crossword/Crossword.tla			K1c K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	multipaxos_canonical/ConsensusMulti.tla	multipaxos_canonical/ConsensusMulti.cfg	upstream	K2	admitted	
+summerset	multipaxos_canonical/MultiPaxos_MC.tla	multipaxos_canonical/MultiPaxos_MC.cfg	upstream	K2 K7d K7p	too large	without its symmetry set TLC does not finish within 300 s
+summerset	multipaxos_canonical/MultiPaxos.tla			K2 K7p	needs configuration	no TLC configuration upstream
+summerset	multipaxos_leader_lease/MultiPaxos_MC.tla	multipaxos_leader_lease/MultiPaxos_MC.cfg	upstream	K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_leader_lease/MultiPaxos.tla			K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	multipaxos_practical/ConsensusMulti.tla	multipaxos_practical/ConsensusMulti.cfg	upstream	K2	admitted	
+summerset	multipaxos_practical/MultiPaxos_MC.tla	multipaxos_practical/MultiPaxos_MC.cfg	upstream	K2 K7d K7p	too large	without its symmetry set TLC does not finish within 300 s
+summerset	multipaxos_practical/MultiPaxos.tla			K7p	needs configuration	no TLC configuration upstream
+summerset	multipaxos_refine_lease/LeaseProtocol_MC.tla	multipaxos_refine_lease/LeaseProtocol_MC.cfg	upstream	K2 K7d K7p	too large	TLC did not finish within 300 s
+summerset	multipaxos_refine_lease/MultiPaxosRefine_MC.tla	multipaxos_refine_lease/MultiPaxosRefine_MC.cfg	upstream	K1r K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_refine_lease/MultiPaxos_MC.tla	multipaxos_refine_lease/MultiPaxos_MC.cfg	upstream	K1r K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_refine_lease/MultiPaxosRefine.tla			K1r K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	multipaxos_smr_addon/MultiPaxos_MC.tla	multipaxos_smr_addon/MultiPaxos_MC.cfg	upstream	K1r K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_smr_addon/MultiPaxos_MC.tla	multipaxos_smr_addon/MultiPaxos_MC_lease.cfg	upstream	K1r K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_smr_addon/MultiPaxos_MC.tla	multipaxos_smr_addon/MultiPaxos_MC_rwqrm.cfg	upstream	K1r K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_smr_addon/MultiPaxos_MC.tla	multipaxos_smr_addon/MultiPaxos_MC_small.cfg	upstream	K1r K2 K7d K7p K8p	admitted	
+summerset	multipaxos_smr_addon/MultiPaxos.tla			K1r K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	multipaxos_smr_style/MultiPaxos_MC.tla	multipaxos_smr_style/MultiPaxos_MC.cfg	upstream	K1c K2 K7d K7p K8p	too large	TLC did not finish within 300 s
+summerset	multipaxos_smr_style/MultiPaxos_MC.tla	multipaxos_smr_style/MultiPaxos_MC_small.cfg	upstream	K1c K2 K7d K7p K8p	admitted	
+summerset	multipaxos_smr_style/MultiPaxos.tla			K1c K2 K7p K8p	needs configuration	no TLC configuration upstream
+summerset	paxos/ConsensusSingle.tla	paxos/ConsensusSingle.cfg	upstream		admitted	
+summerset	paxos/Paxos_MC.tla	paxos/Paxos_MC.cfg	upstream	K2 K7d K7p	admitted	
+summerset	paxos/PaxosByHand.tla			K1g K2 K3 K7p	needs configuration	no TLC configuration upstream
+table-formats	delta-lake/basic_cow/delta_lake.tla	delta-lake/basic_cow/delta_lake.cfg	upstream		pending	
+table-formats	hudi/v5_spec/basic_cow/hudi.tla	hudi/v5_spec/basic_cow/hudi.cfg	upstream	K1g	pending	
+table-formats	hudi/v5_spec/basic_cow/hudi_file_group.tla				needs configuration	no TLC configuration upstream
+table-formats	hudi/v5_spec/basic_cow/hudi_timeline.tla				needs configuration	no TLC configuration upstream
+table-formats	hudi/v5_spec/basic_cow/hudi_timestamp.tla				needs configuration	no TLC configuration upstream
+tendermint	MC_n4_f1.tla			K1g K2 K7p K8i	needs configuration	no TLC configuration upstream
+tendermint	MC_n4_f2.tla			K1g K2 K7p K8i	needs configuration	no TLC configuration upstream
+tendermint	MC_n4_f2_amnesia.tla			K1g K1c K2 K3 K7p K8i	needs configuration	no TLC configuration upstream
+tendermint	MC_n4_f3.tla			K1g K2 K7p K8i	needs configuration	no TLC configuration upstream
+tendermint	MC_n5_f1.tla			K1g K2 K7p K8i	needs configuration	no TLC configuration upstream
+tendermint	MC_n5_f2.tla			K1g K2 K7p K8i	needs configuration	no TLC configuration upstream
+tendermint	MC_n6_f1.tla			K1g K2 K7p K8i	needs configuration	no TLC configuration upstream
+tikv-pingcap	CollapseRollbacks/Test1.tla	CollapseRollbacks/Test1.cfg	upstream	K1r K1c K2 K3 K7d K7p	too large	without its symmetry set TLC does not finish within 300 s
+tikv-pingcap	CollapseRollbacks/Test2.tla	CollapseRollbacks/Test2.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+tikv-pingcap	ConcurrentPercolator/Test1.tla	ConcurrentPercolator/Test1.cfg	upstream	K1r K1c K2 K3 K7d K7p	too large	without its symmetry set TLC does not finish within 300 s
+tikv-pingcap	ConcurrentPercolator/Test2.tla	ConcurrentPercolator/Test2.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+tikv-pingcap	DistributedTransaction/Test1.tla	DistributedTransaction/Test1.cfg	upstream	K1g K1r K2 K3	too large	TLC did not finish within 300 s
+tikv-pingcap	DistributedTransaction/Test2.tla	DistributedTransaction/Test2.cfg	upstream	K1g K1r K2 K3	too large	TLC did not finish within 300 s
+tikv-pingcap	DistributedTransaction/Test3.tla	DistributedTransaction/Test3.cfg	upstream	K1g K1r K2 K3	admitted	
+tikv-pingcap	DistributedTransaction/Test4.tla	DistributedTransaction/Test4.cfg	upstream	K1g K1r K2 K3	TLC rejects	classify: TLC rejects: Fatal errors while parsing TLA+ spec in file Test4
+tikv-pingcap	DistributedTransaction/Test5.tla	DistributedTransaction/Test5.cfg	upstream	K1g K1r K2 K3	too large	TLC did not finish within 300 s
+tikv-pingcap	OptimizedCommitTS/Test1.tla	OptimizedCommitTS/Test1.cfg	upstream	K1r K1c K2 K3 K6 K7d K7p	too large	without its symmetry set TLC does not finish within 300 s
+tikv-pingcap	OptimizedCommitTS/Test2.tla	OptimizedCommitTS/Test2.cfg	upstream	K1r K1c K2 K3 K6 K7p	admitted	
+tikv-pingcap	Percolator/Test1.tla	Percolator/Test1.cfg	upstream	K1r K1c K2 K3 K7d K7p	admitted	
+tikv-pingcap	Percolator/Test2.tla	Percolator/Test2.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+tikv-pingcap	Raft/Raft.tla			K1c K3 K7p	needs configuration	no TLC configuration upstream
+tikv-pingcap	RaftMerge/RaftMerge.tla	RaftMerge/Test1.cfg	upstream	K1r K2 K3 K6 K7p	admitted	
+tikv-pingcap	RaftMerge/RaftMerge.tla	RaftMerge/Test2.cfg	upstream	K1r K2 K3 K6 K7p	admitted	
+tikv-pingcap	RaftMerge/RaftMerge.tla	RaftMerge/Test3.cfg	upstream	K1r K2 K3 K6 K7p	too large	TLC did not finish within 300 s
+tikv-pingcap	RaftMerge/RaftMerge.tla	RaftMerge/Test4.cfg	upstream	K1r K2 K3 K6 K7p	too large	TLC did not finish within 300 s
+tikv-pingcap	ResolvedTS/MC.tla	ResolvedTS/MC.cfg	upstream	K1c	refused	refused: state or action constraint
+tikv-pingcap	TwoPC/TLAPS/TwoPC.tla			K1g K2 K3	needs configuration	no TLC configuration upstream
+tikv-raft	raft/Raft.tla	raft/Raft.cfg	upstream	K1g K1r K2 K3 K6	admitted	
+tracefix	examples/2pc_minimal/Protocol.tla	examples/2pc_minimal/Protocol.cfg	upstream		TLC rejects	classify: TLC rejects: Semantic errors:
+tracefix	examples/2pc_minimal/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/10E/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/11E/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/11H/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/11M/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/3E/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/3M/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/4M/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/6E/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/7H/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/8E/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/pipeline/tests/fixtures/9E/Protocol_translated.tla			K2 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/runtime/monitoring/tests/fixtures/3M/				needs configuration	no model: proof or library modules only
+tracefix	tracefix/runtime/sdk_adapter/examples/mas_doc_report/Protocol.tla	tracefix/runtime/sdk_adapter/examples/mas_doc_report/Protocol.cfg	upstream		TLC rejects	classify: TLC rejects: Semantic errors:
+tracefix	tracefix/runtime/sdk_adapter/examples/mas_doc_report/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+tracefix	tracefix/runtime/sdk_adapter/examples/mas_research/spec/Protocol.tla	tracefix/runtime/sdk_adapter/examples/mas_research/spec/Protocol.cfg	upstream		TLC rejects	classify: TLC rejects: Semantic errors:
+tracefix	tracefix/runtime/sdk_adapter/examples/mas_research/spec/Protocol_translated.tla			K1c K2 K3 K8p	needs configuration	no TLC configuration upstream
+venice	specs/TLA+/CRDT/BoundedCollection/MCBoundedCollection.tla	specs/TLA+/CRDT/BoundedCollection/MCBoundedCollection.cfg	upstream	K1g K1r K2 K3	admitted	
+venice	specs/TLA+/LeaderFollower/MCAbstractVeniceLeaderFollower.tla	specs/TLA+/LeaderFollower/MCAbstractVeniceLeaderFollower.cfg	upstream	K1c	too large	TLC did not finish within 300 s
+venice	specs/TLA+/LeapFrog/MCleapfrog.tla	specs/TLA+/LeapFrog/MCleapfrog.cfg	upstream	K7p	refused	refused: state or action constraint
+vsr	vsr-revisited/paper/VSR.tla	vsr-revisited/paper/VSR.cfg	upstream	K1g K1c K2 K3 K6 K7d K7p	pending	
+vsr	vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla	vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.cfg	upstream	K1c K3 K6 K7d K7p	pending	
+vsr	vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla	vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg	upstream	K1c K3 K6 K7d K7p	pending	
+vsr	vsr-revisited/paper/analysis/03-state-transfer/VR_STATE_TRANSFER.tla	vsr-revisited/paper/analysis/03-state-transfer/VR_STATE_TRANSFER.cfg	upstream	K1c K3 K6 K7d K7p	pending	
+vsr	vsr-revisited/paper/analysis/04-application-state/VR_APP_STATE.tla	vsr-revisited/paper/analysis/04-application-state/VR_APP_STATE.cfg	upstream	K1g K1c K3 K6 K7d K7p	pending	
+vsr	vsr-revisited/paper/analysis/05-replica-recovery/VR_REPLICA_RECOVERY.tla			K1g K1c K2 K3 K6 K7d K7p	needs configuration	no TLC configuration upstream
+vsr	vsr-revisited/paper/analysis/05-replica-recovery/VR_REPLICA_RECOVERY_ASYNC_LOG.tla			K1g K1c K2 K3 K6 K7d K7p	needs configuration	no TLC configuration upstream
+vsr	vsr-revisited/paper/analysis/06-replica-recovery-cp/VR_REPLICA_RECOVERY_CP.tla			K1g K1c K2 K3 K6 K7d K7p	needs configuration	no TLC configuration upstream
+xen-vchan	vchan.tla	QubesDB.cfg	upstream	K1c K2 K3 K6 K8p	refused	refused: state or action constraint
+xen-vchan	vchan.tla	SpecOK.cfg	upstream	K1c K2 K3 K6 K8p	refused	refused: state or action constraint
+xline-curp	curp.tla			K1r K1c K3 K7p	needs configuration	no TLC configuration upstream
+zookeeper	protocol-spec/Zab.tla			K1g K1r K1c K3 K7p	needs configuration	no TLC configuration upstream
+zookeeper	system-spec/zk-3.7/ZkV3_7_0.tla			K1g K1r K1c K2 K3 K7p	needs configuration	no TLC configuration upstream
+tlaplus-examples	Bakery-Boulangerie/MCBakery.tla	Bakery-Boulangerie/MCBakery.cfg	upstream	K1r K3 K7p K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	Bakery-Boulangerie/MCBoulanger.tla	Bakery-Boulangerie/MCBoulanger.cfg	upstream	K7p K8p	refused	refused: state or action constraint
+tlaplus-examples	CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC.tla	CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_1/MC.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC.tla	CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_2/MC.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_3/MC.tla	CarTalkPuzzle/CarTalkPuzzle.toolbox/Model_3/MC.cfg	upstream		too large	TLC did not finish within 3600 s
+tlaplus-examples	Chameneos/Chameneos.tla	Chameneos/Chameneos.cfg	upstream		admitted	
+tlaplus-examples	CheckpointCoordination/MCCheckpointCoordination.tla	CheckpointCoordination/MCCheckpointCoordination.cfg	upstream	K7d K7p	refused	refused: state or action constraint
+tlaplus-examples	CheckpointCoordination/MCCheckpointCoordination.tla	CheckpointCoordination/MCCheckpointCoordinationFailure.cfg	upstream	K7d K7p	refused	refused: state or action constraint
+tlaplus-examples	CigaretteSmokers/APCigaretteSmokers.tla	CigaretteSmokers/APCigaretteSmokers.cfg	upstream	K8i	admitted	
+tlaplus-examples	CigaretteSmokers/CigaretteSmokers.tla	CigaretteSmokers/CigaretteSmokers.cfg	upstream		admitted	
+tlaplus-examples	CoffeeCan/APCoffeeCan.tla	CoffeeCan/APCoffeeCan.cfg	upstream	K6 K8i	admitted	
+tlaplus-examples	CoffeeCan/CoffeeCan.tla	CoffeeCan/CoffeeCan1000Beans.cfg	upstream	K6	admitted	
+tlaplus-examples	CoffeeCan/CoffeeCan.tla	CoffeeCan/CoffeeCan100Beans.cfg	upstream	K6	admitted	
+tlaplus-examples	CoffeeCan/CoffeeCan.tla	CoffeeCan/CoffeeCan3000Beans.cfg	upstream	K6	refused	error: Too many possible next states for the last state in the trace.
+tlaplus-examples	DieHard/APDieHarder.tla	DieHard/APDieHarder.cfg	upstream	K2 K8i	admitted	
+tlaplus-examples	DieHard/DieHard.tla	DieHard/DieHard.cfg	upstream	K6	admitted	
+tlaplus-examples	DieHard/MCDieHarder.tla	DieHard/MCDieHarder.cfg	upstream	K2	admitted	
+tlaplus-examples	DieHard/MCDieHardest.tla	DieHard/MCDieHardest.cfg	upstream	K2	refused	refused: non-functional or error-catching operator
+tlaplus-examples	DiningPhilosophers/APDiningPhilosophersPCal.tla	DiningPhilosophers/APDiningPhilosophersPCal.cfg	upstream	K8i K8p	admitted	
+tlaplus-examples	DiningPhilosophers/DiningPhilosophers.tla	DiningPhilosophers/DiningPhilosophers.cfg	upstream	K1r K7p	admitted	
+tlaplus-examples	DiningPhilosophers/DiningPhilosophersPCal.tla	DiningPhilosophers/DiningPhilosophersPCal.cfg	upstream	K8p	admitted	
+tlaplus-examples	DiningPhilosophers/DiningPhilosophers_anim.tla	DiningPhilosophers/DiningPhilosophers_anim.cfg	upstream	K1r K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	DiningPhilosophers/DiningPhilosophers_stats.tla	DiningPhilosophers/DiningPhilosophers_stats.cfg	upstream	K1r K7p	TLC rejects	tlc: TLC assumption failure
+tlaplus-examples	Disruptor/APDisruptor_MPMC.tla	Disruptor/APDisruptor_MPMC.cfg	upstream	K1r K1c K2 K7p K8i K8p	TLC rejects	classify: TLC rejects: {"ok": false, "error": "tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 12\u000aIt was expecting = or <-, but d
+tlaplus-examples	Disruptor/APDisruptor_SPMC.tla	Disruptor/APDisruptor_SPMC.cfg	upstream	K1r K1c K2 K7p K8i K8p	TLC rejects	classify: TLC rejects: {"ok": false, "error": "tlc2.tool.ConfigFileException: TLC found an error in the configuration file at line 12\u000aIt was expecting = or <-, but d
+tlaplus-examples	Disruptor/MCDisruptor_MPMC.tla	Disruptor/MCDisruptor_MPMC.cfg	upstream	K1r K1c K2 K7p K8p	refused	refused: state or action constraint
+tlaplus-examples	Disruptor/MCDisruptor_MPMC.tla	Disruptor/MCDisruptor_MPMC_liveliness.cfg	upstream	K1r K1c K2 K7p K8p	refused	refused: state or action constraint
+tlaplus-examples	Disruptor/MCDisruptor_SPMC.tla	Disruptor/MCDisruptor_SPMC.cfg	upstream	K1r K1c K2 K7p K8p	refused	refused: state or action constraint
+tlaplus-examples	EinsteinRiddle/Einstein.tla	EinsteinRiddle/Einstein.cfg	upstream		refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	FiniteMonotonic/APCRDT.tla	FiniteMonotonic/APCRDT.cfg	upstream	K7p K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	FiniteMonotonic/APReplicatedLog.tla	FiniteMonotonic/APReplicatedLog.cfg	upstream	K1c K2 K7p K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	FiniteMonotonic/MCCRDT.tla	FiniteMonotonic/MCCRDT.cfg	upstream	K7p	refused	refused: action composition
+tlaplus-examples	FiniteMonotonic/MCDistributedReplicatedLog.tla	FiniteMonotonic/MCDistributedReplicatedLog.cfg	upstream		refused	refused: view
+tlaplus-examples	FiniteMonotonic/MCReplicatedLog.tla	FiniteMonotonic/MCReplicatedLog.cfg	upstream	K1c K2 K7p	refused	refused: action composition
+tlaplus-examples	FlashProtocol/APFlashWithMutex.tla	FlashProtocol/APFlashWithMutex.cfg	upstream	K8i	admitted	
+tlaplus-examples	FlashProtocol/MCFlashWithMutex.tla	FlashProtocol/MCFlashWithMutex.cfg	upstream	K7d	admitted	
+tlaplus-examples	FlashProtocol/MCFlashWithMutexLive.tla	FlashProtocol/MCFlashWithMutexLive.cfg	upstream		admitted	
+tlaplus-examples	GameOfLife/GameOfLife.tla	GameOfLife/GameOfLife.cfg	upstream		admitted	
+tlaplus-examples	GermanProtocol/APGermanCMPWithMutex.tla	GermanProtocol/APGermanCMPWithMutex.cfg	upstream	K1r K2 K8i	admitted	
+tlaplus-examples	GermanProtocol/APGermanControl.tla	GermanProtocol/APGermanControl.cfg	upstream	K1r K2 K8i	admitted	
+tlaplus-examples	GermanProtocol/APGermanData.tla	GermanProtocol/APGermanData.cfg	upstream	K1r K2 K8i	admitted	
+tlaplus-examples	GermanProtocol/MCGermanCMPWithMutex.tla	GermanProtocol/MCGermanCMPWithMutex.cfg	upstream	K1r K2 K7d	admitted	
+tlaplus-examples	GermanProtocol/MCGermanControl.tla	GermanProtocol/MCGermanControl.cfg	upstream	K1r K2 K7d	admitted	
+tlaplus-examples	GermanProtocol/MCGermanData.tla	GermanProtocol/MCGermanData.cfg	upstream	K1r K2 K7d	admitted	
+tlaplus-examples	Huang/Huang.tla	Huang/Huang.cfg	upstream	K1c K3 K7p	refused	refused: state or action constraint
+tlaplus-examples	KeyValueStore/MCKVS.tla	KeyValueStore/MCKVSSafetyLarge.cfg	upstream	K1g K1r K2 K3 K7d K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	KeyValueStore/MCKVS.tla	KeyValueStore/MCKVSSafetyMedium.cfg	upstream	K1g K1r K2 K3 K7d K7p	admitted	
+tlaplus-examples	KeyValueStore/MCKVS.tla	KeyValueStore/MCKVSSafetySmall.cfg	upstream	K1g K1r K2 K3 K7d K7p	admitted	
+tlaplus-examples	KeyValueStore/MCKVsnap.tla	KeyValueStore/MCKVsnap.cfg	upstream	K2 K7d K7p K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	KnuthYao/SimKnuthYao.tla	KnuthYao/SimKnuthYao.cfg	upstream		TLC rejects	tlc: TLC assumption failure
+tlaplus-examples	LearnProofs/MCFindHighest.tla	LearnProofs/MCFindHighest.cfg	upstream	K6 K8p	refused	refused: state or action constraint
+tlaplus-examples	LeastCircularSubstring/MCLeastCircularSubstring.tla	LeastCircularSubstring/MCLeastCircularSubstringMedium.cfg	upstream	K8p	admitted	
+tlaplus-examples	LeastCircularSubstring/MCLeastCircularSubstring.tla	LeastCircularSubstring/MCLeastCircularSubstringSmall.cfg	upstream	K8p	admitted	
+tlaplus-examples	LoopInvariance/MCBinarySearch.tla	LoopInvariance/MCBinarySearch.cfg	upstream	K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	LoopInvariance/MCQuicksort.tla	LoopInvariance/MCQuicksort.cfg	upstream	K1r K2 K3 K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	Majority/MCMajority.tla	Majority/MCMajority.cfg	upstream	K8i	admitted	
+tlaplus-examples	MisraReachability/APParReach.tla	MisraReachability/APParReach.cfg	upstream	K1r K2 K3 K7p K8i K8p	admitted	
+tlaplus-examples	MisraReachability/MCParReach.tla	MisraReachability/MCParReach.cfg	upstream	K1r K2 K3 K7p K8p	admitted	
+tlaplus-examples	MisraReachability/MCReachabilityTest.tla	MisraReachability/MCReachabilityTestAllGraphs.cfg	upstream	K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	MisraReachability/MCReachabilityTest.tla	MisraReachability/MCReachabilityTestRandomGraphs.cfg	upstream	K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	MisraReachability/MCReachable.tla	MisraReachability/MCReachable.cfg	upstream	K1r K3 K7p K8p	admitted	
+tlaplus-examples	MissionariesAndCannibals/APMissionariesAndCannibals.tla	MissionariesAndCannibals/APMissionariesAndCannibals.cfg	upstream	K8i	admitted	
+tlaplus-examples	MissionariesAndCannibals/MissionariesAndCannibals.tla	MissionariesAndCannibals/MissionariesAndCannibals.cfg	upstream		admitted	
+tlaplus-examples	Moving_Cat_Puzzle/APCat.tla	Moving_Cat_Puzzle/APCat.cfg	upstream	K8i	admitted	
+tlaplus-examples	Moving_Cat_Puzzle/Cat.tla	Moving_Cat_Puzzle/CatEvenBoxes.cfg	upstream		admitted	
+tlaplus-examples	Moving_Cat_Puzzle/Cat.tla	Moving_Cat_Puzzle/CatOddBoxes.cfg	upstream		admitted	
+tlaplus-examples	MultiCarElevator/Elevator.tla	MultiCarElevator/ElevatorLivenessLarge.cfg	upstream	K1r K2 K3 K7p	admitted	
+tlaplus-examples	MultiCarElevator/Elevator.tla	MultiCarElevator/ElevatorLivenessMedium.cfg	upstream	K1r K2 K3 K7p	admitted	
+tlaplus-examples	MultiCarElevator/Elevator.tla	MultiCarElevator/ElevatorSafetyLarge.cfg	upstream	K1r K2 K3 K7p	admitted	
+tlaplus-examples	MultiCarElevator/Elevator.tla	MultiCarElevator/ElevatorSafetyMedium.cfg	upstream	K1r K2 K3 K7p	admitted	
+tlaplus-examples	MultiCarElevator/Elevator.tla	MultiCarElevator/ElevatorSafetySmall.cfg	upstream	K1r K2 K3 K7p	admitted	
+tlaplus-examples	MultiPaxos-SMR/MultiPaxos_MC.tla	MultiPaxos-SMR/MultiPaxos_MC.cfg	upstream	K1c K2 K7d K7p K8p	too large	TLC did not finish within 3600 s
+tlaplus-examples	MultiPaxos-SMR/MultiPaxos_MC.tla	MultiPaxos-SMR/MultiPaxos_MC_small.cfg	upstream	K1c K2 K7d K7p K8p	admitted	
+tlaplus-examples	N-Queens/Queens.toolbox/FourQueens/MC.tla	N-Queens/Queens.toolbox/FourQueens/MC.cfg	upstream	K1g K1r K2 K3	admitted	
+tlaplus-examples	N-Queens/QueensPluscal.toolbox/FourQueens/MC.tla	N-Queens/QueensPluscal.toolbox/FourQueens/MC.cfg	upstream	K1r K2 K3 K8p	admitted	
+tlaplus-examples	NanoBlockchain/MCNano.tla	NanoBlockchain/MCNanoLarge.cfg	upstream	K1r K3 K6 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	NanoBlockchain/MCNano.tla	NanoBlockchain/MCNanoMedium.cfg	upstream	K1r K3 K6 K7p	refused	refused: view
+tlaplus-examples	NanoBlockchain/MCNano.tla	NanoBlockchain/MCNanoSmall.cfg	upstream	K1r K3 K6 K7p	refused	refused: view
+tlaplus-examples	Paxos/MCConsensus.tla	Paxos/MCConsensus.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	Paxos/MCPaxos.tla	Paxos/MCPaxos.cfg	upstream	K1g K2 K3 K7d K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	Paxos/MCVoting.tla	Paxos/MCVoting.cfg	upstream	K1g K2 K3 K7d K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	PaxosHowToWinATuringAward/MCConsensus.tla	PaxosHowToWinATuringAward/MCConsensus.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	PaxosHowToWinATuringAward/MCPaxos.tla	PaxosHowToWinATuringAward/MCPaxosSmall.cfg	upstream	K1g K2 K3 K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	PaxosHowToWinATuringAward/MCPaxos.tla	PaxosHowToWinATuringAward/MCPaxosTiny.cfg	upstream	K1g K2 K3 K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	PaxosHowToWinATuringAward/MCVoting.tla	PaxosHowToWinATuringAward/MCVoting.cfg	upstream	K2 K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	Prisoners/Prisoners.tla	Prisoners/Prisoners.cfg	upstream	K7p	admitted	
+tlaplus-examples	Prisoners_Single_Switch/Prisoner.tla	Prisoners_Single_Switch/Prisoner.cfg	upstream	K7p	admitted	
+tlaplus-examples	Prisoners_Single_Switch/Prisoner.tla	Prisoners_Single_Switch/PrisonerLightUnknown.cfg	upstream	K7p	admitted	
+tlaplus-examples	Prisoners_Single_Switch/Prisoner.tla	Prisoners_Single_Switch/PrisonerSolo.cfg	upstream	K7p	admitted	
+tlaplus-examples	Prisoners_Single_Switch/Prisoner.tla	Prisoners_Single_Switch/PrisonerSoloLightUnknown.cfg	upstream	K7p	admitted	
+tlaplus-examples	ReadersWriters/APReadersWriters.tla	ReadersWriters/APReadersWriters.cfg	upstream	K1r K1c K2 K3 K7p K8i	admitted	
+tlaplus-examples	ReadersWriters/MC.tla	ReadersWriters/MC.cfg	upstream	K1r K1c K2 K3 K7p	admitted	
+tlaplus-examples	SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla	SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg	upstream	K1g K1r K1c K2 K3 K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	SDP_Verification/SDP_Attack_Spec/MC.tla	SDP_Verification/SDP_Attack_Spec/MC.cfg	upstream	K1g K1r K1c K2 K3	refused	refused: non-functional or error-catching operator
+tlaplus-examples	SimplifiedFastPaxos/FastPaxos.tla	SimplifiedFastPaxos/FastPaxos.cfg	upstream	K1g K2 K7d	too large	without its symmetry set TLC does not finish within 300 s
+tlaplus-examples	SimplifiedFastPaxos/Paxos.tla	SimplifiedFastPaxos/Paxos.cfg	upstream	K1g K2 K7d	admitted	
+tlaplus-examples	SingleLaneBridge/MC.tla	SingleLaneBridge/MC.cfg	upstream	K1c K2 K3	admitted	
+tlaplus-examples	SlidingPuzzles/SlidingPuzzles.tla	SlidingPuzzles/SlidingPuzzles.cfg	upstream		admitted	
+tlaplus-examples	SlidingPuzzles/SlidingPuzzles_anim.tla	SlidingPuzzles/SlidingPuzzles_anim.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	SlushProtocol/Slush.tla	SlushProtocol/SlushLarge.cfg	upstream	K1r K2 K7p K8p	too large	TLC did not finish within 3600 s
+tlaplus-examples	SlushProtocol/Slush.tla	SlushProtocol/SlushMedium.cfg	upstream	K1r K2 K7p K8p	admitted	
+tlaplus-examples	SlushProtocol/Slush.tla	SlushProtocol/SlushSmall.cfg	upstream	K1r K2 K7p K8p	admitted	
+tlaplus-examples	SpanningTree/APSpanTree.tla	SpanningTree/APSpanTree.cfg	upstream	K6 K8i	admitted	
+tlaplus-examples	SpanningTree/SpanTree.tla	SpanningTree/SpanTree.cfg	upstream	K6	admitted	
+tlaplus-examples	SpanningTree/SpanTreeRandom.tla	SpanningTree/SpanTreeRandom.cfg	upstream	K6	refused	refused: non-functional or error-catching operator
+tlaplus-examples	SpanningTree/SpanTreeTest.tla	SpanningTree/SpanTreeTest4Nodes.cfg	upstream	K6	admitted	
+tlaplus-examples	SpanningTree/SpanTreeTest.tla	SpanningTree/SpanTreeTest5Nodes.cfg	upstream	K6	refused	timeout at start-up
+tlaplus-examples	SpecificationRefinement/abstract.tla	SpecificationRefinement/abstract.cfg	upstream	K8p	no safety check	no safety property: no invariant and deadlock check off
+tlaplus-examples	SpecificationRefinement/bad.tla	SpecificationRefinement/bad.cfg	upstream	K8i K8p	no safety check	no safety property: no invariant and deadlock check off
+tlaplus-examples	SpecificationRefinement/good.tla	SpecificationRefinement/good.cfg	upstream	K8i K8p	no safety check	no safety property: no invariant and deadlock check off
+tlaplus-examples	SpecifyingSystems/AdvancedExamples/MCInnerSequential.tla	SpecifyingSystems/AdvancedExamples/MCInnerSequential.cfg	upstream	K1c K3	refused	refused: state or action constraint
+tlaplus-examples	SpecifyingSystems/AdvancedExamples/MCInnerSerial.tla	SpecifyingSystems/AdvancedExamples/MCInnerSerial.cfg	upstream	K1c	refused	refused: state or action constraint
+tlaplus-examples	SpecifyingSystems/AsynchronousInterface/APAsynchInterface.tla	SpecifyingSystems/AsynchronousInterface/APAsynchInterface.cfg	upstream	K8i	admitted	
+tlaplus-examples	SpecifyingSystems/AsynchronousInterface/APChannel.tla	SpecifyingSystems/AsynchronousInterface/APChannel.cfg	upstream	K7p K8i	admitted	
+tlaplus-examples	SpecifyingSystems/AsynchronousInterface/AsynchInterface.tla	SpecifyingSystems/AsynchronousInterface/AsynchInterface.cfg	upstream		admitted	
+tlaplus-examples	SpecifyingSystems/AsynchronousInterface/Channel.tla	SpecifyingSystems/AsynchronousInterface/Channel.cfg	upstream	K7p	admitted	
+tlaplus-examples	SpecifyingSystems/AsynchronousInterface/PrintValues.tla	SpecifyingSystems/AsynchronousInterface/PrintValues.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	SpecifyingSystems/CachingMemory/MCInternalMemory.tla	SpecifyingSystems/CachingMemory/MCInternalMemory.cfg	upstream	K7p	admitted	
+tlaplus-examples	SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla	SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg	upstream	K1c K3 K7p	admitted	
+tlaplus-examples	SpecifyingSystems/Composing/APChannel.tla	SpecifyingSystems/Composing/APChannel.cfg	upstream	K7p K8i	admitted	
+tlaplus-examples	SpecifyingSystems/Composing/APHourClock.tla	SpecifyingSystems/Composing/APHourClock.cfg	upstream	K8i	admitted	
+tlaplus-examples	SpecifyingSystems/FIFO/APChannel.tla	SpecifyingSystems/FIFO/APChannel.cfg	upstream	K7p K8i	admitted	
+tlaplus-examples	SpecifyingSystems/FIFO/APInnerFIFO.tla	SpecifyingSystems/FIFO/APInnerFIFO.cfg	upstream	K1c K3 K7p K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	SpecifyingSystems/FIFO/APInnerFIFOInstanced.tla	SpecifyingSystems/FIFO/APInnerFIFOInstanced.cfg	upstream	K1c K3 K7p K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	SpecifyingSystems/FIFO/APMCInnerFIFO.tla	SpecifyingSystems/FIFO/APMCInnerFIFO.cfg	upstream	K1c K3 K7p K8i	admitted	
+tlaplus-examples	SpecifyingSystems/FIFO/MCInnerFIFO.tla	SpecifyingSystems/FIFO/MCInnerFIFO.cfg	upstream	K1c K3 K7p	refused	refused: state or action constraint
+tlaplus-examples	SpecifyingSystems/HourClock/APHourClock.tla	SpecifyingSystems/HourClock/APHourClock.cfg	upstream	K8i	admitted	
+tlaplus-examples	SpecifyingSystems/HourClock/APHourClock2.tla	SpecifyingSystems/HourClock/APHourClock2.cfg	upstream	K8i	admitted	
+tlaplus-examples	SpecifyingSystems/HourClock/HourClock.tla	SpecifyingSystems/HourClock/HourClock.cfg	upstream		admitted	
+tlaplus-examples	SpecifyingSystems/HourClock/HourClock2.tla	SpecifyingSystems/HourClock/HourClock2.cfg	upstream		admitted	
+tlaplus-examples	SpecifyingSystems/Liveness/APHourClock.tla	SpecifyingSystems/Liveness/APHourClock.cfg	upstream	K8i	admitted	
+tlaplus-examples	SpecifyingSystems/Liveness/APLiveHourClock.tla	SpecifyingSystems/Liveness/APLiveHourClock.cfg	upstream	K8i	admitted	
+tlaplus-examples	SpecifyingSystems/Liveness/LiveHourClock.tla	SpecifyingSystems/Liveness/LiveHourClock.cfg	upstream		admitted	
+tlaplus-examples	SpecifyingSystems/Liveness/MCLiveInternalMemory.tla	SpecifyingSystems/Liveness/MCLiveInternalMemory.cfg	upstream	K7p	admitted	
+tlaplus-examples	SpecifyingSystems/Liveness/MCLiveWriteThroughCache.tla	SpecifyingSystems/Liveness/MCLiveWriteThroughCache.cfg	upstream	K1c K3 K7p	admitted	
+tlaplus-examples	SpecifyingSystems/RealTime/MCRealTimeHourClock.tla	SpecifyingSystems/RealTime/MCRealTimeHourClock.cfg	upstream		admitted	
+tlaplus-examples	SpecifyingSystems/SimpleMath/SimpleMath.tla	SpecifyingSystems/SimpleMath/SimpleMath.cfg	upstream		admitted	
+tlaplus-examples	SpecifyingSystems/TLC/ABCorrectness.tla	SpecifyingSystems/TLC/ABCorrectness.cfg	upstream	K7p	admitted	
+tlaplus-examples	SpecifyingSystems/TLC/MCAlternatingBit.tla	SpecifyingSystems/TLC/MCAlternatingBit.cfg	upstream	K1c K3 K7p K8i	refused	refused: state or action constraint
+tlaplus-examples	StaleViewShrink/StaleShrink.tla	StaleViewShrink/StaleShrink.cfg	upstream	K1g K2 K7p	admitted	
+tlaplus-examples	StaleViewShrink/StaleShrink.tla	StaleViewShrink/StaleShrinkV6Wait2x.cfg	upstream	K1g K2 K7p	admitted	
+tlaplus-examples	StaleViewShrink/StaleShrink.tla	StaleViewShrink/StaleShrinkV3Cascade.cfg	upstream	K1g K2 K7p	admitted	
+tlaplus-examples	StaleViewShrink/StaleShrink.tla	StaleViewShrink/StaleShrinkV6TooShort.cfg	upstream	K1g K2 K7p	admitted	
+tlaplus-examples	Stones/Stones.tla	Stones/Stones.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	TLC/TestGraphs.tla	TLC/TestGraphs.cfg	upstream	K1r K1c K2 K3 K8i K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	TLC/TestMCReachability.tla	TLC/TestMCReachability.cfg	upstream	K1r K1c K2 K3 K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	TeachingConcurrency/Simple.tla	TeachingConcurrency/Simple.cfg	upstream	K2 K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	TeachingConcurrency/SimpleRegular.tla	TeachingConcurrency/SimpleRegular.cfg	upstream	K2 K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	TransitiveClosure/TransitiveClosure.tla	TransitiveClosure/TransitiveClosure.cfg	upstream		admitted	
+tlaplus-examples	TwoPhase/MCTwoPhase.tla	TwoPhase/MCTwoPhase.cfg	upstream	K8i	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	YoYo/MCYoYoNoPruning.tla	YoYo/MCYoYoNoPruning.cfg	upstream	K1r K7p K8i	refused	refused: non-functional or error-catching operator
+tlaplus-examples	YoYo/MCYoYoPruning.tla	YoYo/MCYoYoPruning.cfg	upstream	K1r K7p K8i	refused	refused: non-functional or error-catching operator
+tlaplus-examples	YoYo/YoYoAllGraphs.tla	YoYo/YoYoAllGraphs.cfg	upstream	K1r K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	aba-asyn-byz/aba_asyn_byz.tla	aba-asyn-byz/aba_asyn_byz.cfg	upstream	K2 K8p	admitted	
+tlaplus-examples	acp/ACP_NB_TLC.tla	acp/ACP_NB_TLC.cfg	upstream	K7d K7p	admitted	
+tlaplus-examples	acp/ACP_NB_WRONG_TLC.tla	acp/ACP_NB_WRONG_TLC.cfg	upstream	K7p	admitted	
+tlaplus-examples	acp/ACP_SB_TLC.tla	acp/ACP_SB_TLC.cfg	upstream	K7d K7p	no safety check	no safety property: no invariant and deadlock check off
+tlaplus-examples	acp/APACP_SB.tla	acp/APACP_SB.cfg	upstream	K7p K8i	admitted	
+tlaplus-examples	allocator/AllocatorImplementation.tla	allocator/AllocatorImplementation.cfg	upstream	K1r K2 K3 K7d K7p	admitted	
+tlaplus-examples	allocator/AllocatorRefinement.tla	allocator/AllocatorRefinement.cfg	upstream	K1r K2 K7d	admitted	
+tlaplus-examples	allocator/SchedulingAllocator.tla	allocator/SchedulingAllocator.cfg	upstream	K1r K2 K7d	admitted	
+tlaplus-examples	allocator/SimpleAllocator.tla	allocator/SimpleAllocator.cfg	upstream	K1r K2 K7d	admitted	
+tlaplus-examples	barriers/APBarrier.tla	barriers/APBarrier.cfg	upstream	K2 K7p K8i K8p	admitted	
+tlaplus-examples	barriers/Barrier.tla	barriers/Barrier.cfg	upstream	K2 K7p K8p	admitted	
+tlaplus-examples	barriers/Barriers.tla	barriers/Barriers.cfg	upstream	K2 K7p K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	bcastByz/bcastByz.tla	bcastByz/bcastByz.cfg	upstream	K2 K7p K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	bcastByz/bcastByz.tla	bcastByz/bcastByzNoBcast.cfg	upstream	K2 K7p K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	bcastFolklore/APbcastFolklore.tla	bcastFolklore/APbcastFolklore.cfg	upstream	K1g K1r K2 K3 K7p K8i K8p	admitted	
+tlaplus-examples	bcastFolklore/bcastFolklore.tla	bcastFolklore/bcastFolklore.cfg	upstream	K1g K1r K2 K3 K7p K8p	admitted	
+tlaplus-examples	bosco/APbosco.tla	bosco/APbosco.cfg	upstream	K2 K7p K8i K8p	admitted	
+tlaplus-examples	bosco/bosco.tla	bosco/bosco.cfg	upstream	K2 K7p K8p	admitted	
+tlaplus-examples	braf/BufferedRandomAccessFile.tla	braf/BufferedRandomAccessFile.cfg	upstream	K6 K7d K7p	admitted	
+tlaplus-examples	btree/MCbtree.tla	btree/MCbtree.cfg	upstream	K1g K1c K2 K3 K7p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	btree/kvstore.tla	btree/kvstore.cfg	upstream	K7p	admitted	
+tlaplus-examples	byihive/VoucherCancel.tla	byihive/VoucherCancel.cfg	upstream	K1g K2 K3 K7p K8i	admitted	
+tlaplus-examples	byihive/VoucherIssue.tla	byihive/VoucherIssue.cfg	upstream	K1g K2 K3 K7p K8i	admitted	
+tlaplus-examples	byihive/VoucherLifeCycle.tla	byihive/VoucherLifeCycle.cfg	upstream	K7p	admitted	
+tlaplus-examples	byihive/VoucherRedeem.tla	byihive/VoucherRedeem.cfg	upstream	K1g K2 K3 K7p K8i	admitted	
+tlaplus-examples	byihive/VoucherTransfer.tla	byihive/VoucherTransfer.cfg	upstream	K1g K2 K3 K7p K8i	admitted	
+tlaplus-examples	byzpaxos/BPConProof.tla	byzpaxos/BPConProof.cfg	upstream	K1g K2 K3 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	byzpaxos/Consensus.tla	byzpaxos/Consensus.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	byzpaxos/PConProof.tla	byzpaxos/PConProof.cfg	upstream	K1g K2 K3 K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	byzpaxos/VoteProof.tla	byzpaxos/VoteProof.cfg	upstream	K2 K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	c1cs/APc1cs.tla	c1cs/APc1cs.cfg	upstream	K1g K2 K3 K8i K8p	too large	TLC did not finish within 3600 s
+tlaplus-examples	c1cs/c1cs.tla	c1cs/c1cs.cfg	upstream	K1g K2 K3 K8p	too large	TLC did not finish within 3600 s
+tlaplus-examples	cf1s-folklore/cf1s_folklore.tla	cf1s-folklore/cf1s_folklore.cfg	upstream	K2 K8p	admitted	
+tlaplus-examples	chang_roberts/APChangRoberts.tla	chang_roberts/APChangRoberts.cfg	upstream	K1r K2 K3 K7p K8i K8l K8p	admitted	
+tlaplus-examples	chang_roberts/MCChangRoberts.tla	chang_roberts/MCChangRoberts.cfg	upstream	K1r K2 K3 K7p K8i K8l K8p	admitted	
+tlaplus-examples	dag-consensus/BlockDagTest.tla	dag-consensus/BlockDagTest.cfg	upstream	K8i	refused	timeout at start-up
+tlaplus-examples	dag-consensus/TLCSailfish1.tla	dag-consensus/TLCSailfish1.cfg	upstream	K7p K8i	refused	refused: state or action constraint
+tlaplus-examples	dag-consensus/TLCSailfish2.tla	dag-consensus/TLCSailfish2.cfg	upstream	K7p K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	detector_chan96/EnvironmentController.tla	detector_chan96/EnvironmentController.cfg	upstream	K1r K2	too large	TLC did not finish within 3600 s
+tlaplus-examples	dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla	dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg	upstream	K7p K8p	admitted	
+tlaplus-examples	dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla	dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg	upstream	K7p K8p	admitted	
+tlaplus-examples	diskpaxos/MC_HDiskSynod.tla	diskpaxos/MC_HDiskSynod.cfg	upstream	K1g K2 K3 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	echo/MCEcho.tla	echo/MCEcho.cfg	upstream	K1g K2 K3 K7p K8p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	ewd426/APTokenRing.tla	ewd426/APTokenRing.cfg	upstream	K7p K8i	admitted	
+tlaplus-examples	ewd426/SimTokenRing.tla	ewd426/SimTokenRing.cfg	upstream	K7p	TLC rejects	tlc: TLC assumption failure
+tlaplus-examples	ewd426/TokenRing.tla	ewd426/TokenRing.cfg	upstream	K7p	admitted	
+tlaplus-examples	ewd687a/EWD687a_anim.tla	ewd687a/EWD687a_anim.cfg	upstream	K2 K6 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	ewd687a/MCEWD687a.tla	ewd687a/MCEWD687a.cfg	upstream	K2 K6 K7p	refused	refused: state or action constraint
+tlaplus-examples	ewd840/APEWD840.tla	ewd840/APEWD840.cfg	upstream	K7p K8i	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	ewd840/APSyncTerminationDetection.tla	ewd840/APSyncTerminationDetection.cfg	upstream	K7p K8i	admitted	
+tlaplus-examples	ewd840/EWD840.tla	ewd840/EWD840.cfg	upstream	K7p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	ewd840/EWD840_anim.tla	ewd840/EWD840_anim.cfg	upstream	K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	ewd840/EWD840_json.tla	ewd840/EWD840_json.cfg	upstream	K7p	refused	refused: non-functional or error-catching operator
+tlaplus-examples	ewd840/SyncTerminationDetection.tla	ewd840/SyncTerminationDetection.cfg	upstream	K7p	admitted	
+tlaplus-examples	ewd998/AsyncTerminationDetection.tla	ewd998/AsyncTerminationDetection.cfg	upstream	K6 K7p	refused	refused: state or action constraint
+tlaplus-examples	ewd998/EWD998.tla	ewd998/EWD998.cfg	upstream	K6 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	ewd998/EWD998.tla	ewd998/EWD998Small.cfg	upstream	K6 K7p	refused	refused: state or action constraint
+tlaplus-examples	ewd998/EWD998Chan.tla	ewd998/EWD998Chan.cfg	upstream	K1c K6 K7p	refused	refused: state or action constraint
+tlaplus-examples	ewd998/EWD998ChanID.tla	ewd998/EWD998ChanID.cfg	upstream	K1c K6 K7p	refused	refused: state or action constraint
+tlaplus-examples	ewd998/EWD998ChanID_export.tla	ewd998/EWD998ChanID_export.cfg	upstream	K1c K6 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	ewd998/EWD998ChanID_shiviz.tla	ewd998/EWD998ChanID_shiviz.cfg	upstream	K1c K6 K7p	too large	TLC did not finish within 3600 s
+tlaplus-examples	ewd998/EWD998ChanTrace.tla	ewd998/EWD998ChanTrace.cfg	upstream	K1c K6 K7p	TLC rejects	tlc: TLC assumption failure
+tlaplus-examples	ewd998/EWD998PCal.tla	ewd998/EWD998PCal.cfg	upstream	K6 K7p	refused	refused: state or action constraint
+tlaplus-examples	ewd998/SmokeEWD998.tla	ewd998/SmokeEWD998.cfg	upstream	K6 K7p	TLC rejects	tlc: TLC assumption failure
+tlaplus-examples	ewd998/SmokeEWD998_SC.tla	ewd998/SmokeEWD998_SC.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	glowingRaccoon/APclean.tla	glowingRaccoon/APclean.cfg	upstream	K8i	admitted	
+tlaplus-examples	glowingRaccoon/APstages.tla	glowingRaccoon/APstages.cfg	upstream	K8i	admitted	
+tlaplus-examples	glowingRaccoon/clean.tla	glowingRaccoon/clean.cfg	upstream		admitted	
+tlaplus-examples	glowingRaccoon/product.tla	glowingRaccoon/product.cfg	upstream		admitted	
+tlaplus-examples	glowingRaccoon/stages.tla	glowingRaccoon/stages.cfg	upstream		admitted	
+tlaplus-examples	lamport_mutex/APLamportMutex.tla	lamport_mutex/APLamportMutex.cfg	upstream	K1r K1c K3 K7p K8i	too large	TLC did not finish within 3600 s
+tlaplus-examples	lamport_mutex/MCLamportMutex.tla	lamport_mutex/MCLamportMutex.cfg	upstream	K1r K1c K3 K7p	refused	refused: state or action constraint
+tlaplus-examples	locks_auxiliary_vars/Lock.tla	locks_auxiliary_vars/Lock.cfg	upstream	K7p K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	locks_auxiliary_vars/LockHS.tla	locks_auxiliary_vars/LockHS.cfg	upstream	K2 K7p K8i K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	locks_auxiliary_vars/Peterson.tla	locks_auxiliary_vars/Peterson.cfg	upstream	K2 K7p K8p	refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	nbacc_ray97/nbacc_ray97.tla	nbacc_ray97/nbacc_ray97.cfg	upstream	K2 K7p K8p	admitted	
+tlaplus-examples	nbacg_guer01/APnbacg_guer01.tla	nbacg_guer01/APnbacg_guer01.cfg	upstream	K2 K8i K8p	admitted	
+tlaplus-examples	nbacg_guer01/nbacg_guer01.tla	nbacg_guer01/nbacg_guer01.cfg	upstream	K2 K8p	admitted	
+tlaplus-examples	spanning/APspanning.tla	spanning/APspanning.cfg	upstream	K1g K2 K3 K8i	admitted	
+tlaplus-examples	spanning/MC_spanning.tla	spanning/MC_spanning.cfg	upstream	K1g K2 K3	admitted	
+tlaplus-examples	sums_even/MC_sums_even.tla	sums_even/MC_sums_even.cfg	upstream		refused	refused: Java implementation outside the pinned TLC
+tlaplus-examples	tcp/APtcp.tla	tcp/APtcp.cfg	upstream	K1c K2 K8i	refused	refused: non-functional or error-catching operator
+tlaplus-examples	tcp/MCtcp.tla	tcp/MCtcp.cfg	upstream	K1c K2 K7d	refused	refused: state or action constraint
+tlaplus-examples	tower_of_hanoi/Hanoi.toolbox/Model_1/MC.tla	tower_of_hanoi/Hanoi.toolbox/Model_1/MC.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	tower_of_hanoi/Hanoi_anim.tla	tower_of_hanoi/Hanoi_anim.cfg	upstream		refused	refused: non-functional or error-catching operator
+tlaplus-examples	transaction_commit/2PCwithBTM.tla	transaction_commit/2PCwithBTM.cfg	upstream	K2 K7p K8p	admitted	
+tlaplus-examples	transaction_commit/APTCommit.tla	transaction_commit/APTCommit.cfg	upstream	K2 K7p K8i	admitted	
+tlaplus-examples	transaction_commit/PaxosCommit.tla	transaction_commit/PaxosCommit.cfg	upstream	K1g K2 K3 K7p	admitted	
+tlaplus-examples	transaction_commit/TCommit.tla	transaction_commit/TCommit.cfg	upstream	K2 K7p	admitted	
+tlaplus-examples	transaction_commit/TwoPhase.tla	transaction_commit/TwoPhase.cfg	upstream	K1g K2 K3 K7p	admitted	

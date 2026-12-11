@@ -1,0 +1,290 @@
+{
+ "id": "lwt-paxos",
+ "upstream": "https://github.com/hengxin/lwt-tla",
+ "commit": "d77693cddea85a732831286ab97b6094ca44d4f6",
+ "root": "",
+ "licence": "MIT",
+ "licenceEvidence": "LICENSE",
+ "committed": true,
+ "origin": "fetched from raw.githubusercontent.com at the pinned commit; every file equals its git blob",
+ "date": "2026-12-11",
+ "bytes": 324281,
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1078,
+   "blob": "b1e6f5f8f93dcb6c4e508668d8ac78b7d2d32a2e",
+   "sha256": "adfe6752b40f3fa2918d607d44d75979f52aac229765e5a72086bfa9ad03a5bf"
+  },
+  {
+   "path": "caspaxos-tla/GregRogers/GryadkaCasRegister.tla",
+   "bytes": 6811,
+   "blob": "b22bcda0dc208240af198100be61ba371d1e13c2",
+   "sha256": "e636f2f4422a7e74795a9aef73cc028e93100e9ac81b738c0551a1c7ecc06737"
+  },
+  {
+   "path": "caspaxos-tla/GregRogers/README.md",
+   "bytes": 79,
+   "blob": "c55907e8014a9708dd634fbab3e17127c0d9d73c",
+   "sha256": "5a7ea46fca27c448ee95fd326090ca355518dd8a1ee3fa4a190d20f0b33faa04"
+  },
+  {
+   "path": "caspaxos-tla/HengfengWei/CASConsensus.tla",
+   "bytes": 1133,
+   "blob": "01c66b1f9773acb0f8ab2f81a8e5b8284421b6e6",
+   "sha256": "b230a08ac86e88151b1f82bbe44323e32a2138c467a8059ea3586705b9a401f3"
+  },
+  {
+   "path": "caspaxos-tla/HengfengWei/CASPaxos.tla",
+   "bytes": 7358,
+   "blob": "3d218586f6bf5db2ffe8e473e45b7d25bb4ba3c2",
+   "sha256": "7605d9e65c83023a5077e74955500928bd9b75e7cacbff51e1f019d824d9e0d9"
+  },
+  {
+   "path": "caspaxos-tla/HengfengWei/CASPaxosH.tla",
+   "bytes": 1807,
+   "blob": "43a69c7ea86fa5640c5681d2a0c45eb5365ddb2f",
+   "sha256": "2ceaa6eec58a8df47df38797e11e9ef89c422698a7928d6683057e88f7a517ad"
+  },
+  {
+   "path": "caspaxos-tla/HengfengWei/Paxos.tla",
+   "bytes": 26314,
+   "blob": "8d30862ecc0f93097244c6f4448c475f0c4cd98f",
+   "sha256": "74be5e2d7f96db8b39073284dc183338a3f66552e87bae56857dd9d0e0c8cb9e"
+  },
+  {
+   "path": "caspaxos-tla/HengfengWei/README.md",
+   "bytes": 167,
+   "blob": "5d8f6a192b04a666e253e93ead2f6e7ff0376a23",
+   "sha256": "308f579cf65b28a820c410bc06c32db4b7a68be3d1279234e96de8fbd39d73c5"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.tla",
+   "bytes": 16700,
+   "blob": "14448a1db268dc9e9873332cf089b5b54dc2fee3",
+   "sha256": "a87b537c688ceb9b1582af59fac611c066b32f010f5c359f6905e9723cd61f82"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1/CASPaxos.tla",
+   "bytes": 17022,
+   "blob": "04f7f1240b98852c2da6ce0c921c87d489013b73",
+   "sha256": "d70317c6177b38585079281a82d968af073e9a1626d9737187a59a646a576bb1"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1/MC.cfg",
+   "bytes": 536,
+   "blob": "591ccda763d1fc0f3b2494d497d2fcc924f2180d",
+   "sha256": "f3b69a5f878301dc6dfe5338448251cca8605c05a9797e0bc17f516e445bbce9"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1/MC.tla",
+   "bytes": 705,
+   "blob": "38223496f153dbc52e18093f4c6f06b02a6fc1aa",
+   "sha256": "7f500b887433ddcad8add2d93a9faf516d6861c53a6157199468089fb0270292"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720173524/CASPaxos.tla",
+   "bytes": 17022,
+   "blob": "04f7f1240b98852c2da6ce0c921c87d489013b73",
+   "sha256": "d70317c6177b38585079281a82d968af073e9a1626d9737187a59a646a576bb1"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720173524/MC.cfg",
+   "bytes": 522,
+   "blob": "483848d8bd6788c1922e2185c2e52455c95ce2ea",
+   "sha256": "c9b699afc1b8ec3155855f12c1505e8cb570b3c742bc68db12d12fdd2365ee51"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720173524/MC.tla",
+   "bytes": 705,
+   "blob": "5053e44b926d011ccbed78e816f15fc1d177c1f5",
+   "sha256": "ecd56ae55183426c4bf7434cbc8acc1cb892b9a070fa64512114e62a86b95c39"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720428392/CASPaxos.tla",
+   "bytes": 17022,
+   "blob": "04f7f1240b98852c2da6ce0c921c87d489013b73",
+   "sha256": "d70317c6177b38585079281a82d968af073e9a1626d9737187a59a646a576bb1"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720428392/MC.cfg",
+   "bytes": 555,
+   "blob": "17de99d465d3347622c3b73560a1e48abb292734",
+   "sha256": "50fdd83d1bda9072608253784334f099f6c1a2d8c039c3469d9f06c94742015a"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720428392/MC.tla",
+   "bytes": 1711,
+   "blob": "15afff7de154768ad1fdaccfa5c23145f8dbd804",
+   "sha256": "d602e1bf719e4bcec7fb835263e13632e9b23ea1e24929befacb95cbf028cd16"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720452263/CASPaxos.tla",
+   "bytes": 17022,
+   "blob": "04f7f1240b98852c2da6ce0c921c87d489013b73",
+   "sha256": "d70317c6177b38585079281a82d968af073e9a1626d9737187a59a646a576bb1"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720452263/MC.cfg",
+   "bytes": 536,
+   "blob": "591ccda763d1fc0f3b2494d497d2fcc924f2180d",
+   "sha256": "f3b69a5f878301dc6dfe5338448251cca8605c05a9797e0bc17f516e445bbce9"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/CASPaxos.toolbox/Model_1_SnapShot_1658720452263/MC.tla",
+   "bytes": 705,
+   "blob": "38223496f153dbc52e18093f4c6f06b02a6fc1aa",
+   "sha256": "7f500b887433ddcad8add2d93a9faf516d6861c53a6157199468089fb0270292"
+  },
+  {
+   "path": "caspaxos-tla/TobiasSchottdorf/CASPaxos/README.md",
+   "bytes": 453,
+   "blob": "0f3d47fd33a3ae99762b99d00a63fc25a1f1132e",
+   "sha256": "cf2c0560beeb5c1942a755296d963de9be28cdbe2c072ef0d360e747b63d4ef6"
+  },
+  {
+   "path": "caspaxos-tla/XiaoJiang/CASPaxos.tla",
+   "bytes": 7663,
+   "blob": "96255e1708c8648ef62a4c756481c7dfa5029c9a",
+   "sha256": "c5c56e3b44fe8ba2c83b137f96cf1aba7ffe792a9dec3d8ea9d747b87df52b27"
+  },
+  {
+   "path": "caspaxos-tla/XiaoJiang/CASPaxosH.tla",
+   "bytes": 7220,
+   "blob": "de0c03a2cfa18331667ac19d3c9da068e8d40269",
+   "sha256": "a2cc62d65ae9043c918718b0459a350846a84dc7f4213ca4eaa0559502b75a40"
+  },
+  {
+   "path": "cassandra-tla/HengfengWei/CassandraPaxos.tla",
+   "bytes": 10747,
+   "blob": "a4a90bd715a4c361777f48e742ee0517a97fd056",
+   "sha256": "de74ea15aeaef454166f0fb6498625b6a0eb4a006f6e0d24c64904e4f5bb4c3a"
+  },
+  {
+   "path": "cassandra-tla/JiaojiaoCai/CassandraPaxos.tla",
+   "bytes": 11016,
+   "blob": "ff09cc98cf5d9309cb0f84b8e1f441130618cb48",
+   "sha256": "27d59c19437ec37aa4e57208f46da5533690dc758308b688c581088bba3daf03"
+  },
+  {
+   "path": "cassandra-tla/XiaoJiang/CassandraPaxos.tla",
+   "bytes": 7838,
+   "blob": "d39673051ee6f38fea2a7005b926cab30c3ab58a",
+   "sha256": "0651b35ae6d74dffbe497705feeb3b49222af1490fa6e4a6f5b054191fc5893c"
+  },
+  {
+   "path": "cassandra-tla/XiaoJiang/CassandraPaxosH.tla",
+   "bytes": 4919,
+   "blob": "0795f511f4660c843423b94ed86bbada423820e9",
+   "sha256": "62b0af1c67d81b9dfce9ac719801b55035a02e03f5299c95023106abe0207b74"
+  },
+  {
+   "path": "linearizability/CassandraPaxos.tla",
+   "bytes": 13115,
+   "blob": "e79a382684b02c3a5059416203239ce9eacd850e",
+   "sha256": "11a34451853b312c6d0e6f22b6229acb1df88876ef017bb45c27d829a21b30eb"
+  },
+  {
+   "path": "linearizability/ScyllaPaxos.tla",
+   "bytes": 12201,
+   "blob": "3534d009665259010f1a64e51b3230fedf7fd332",
+   "sha256": "17aa318546218f1b0a6d5954d7cfc039bfb1522d973b46681621dadb18fb8679"
+  },
+  {
+   "path": "paxos-tla/Paxos/Consensus.tla",
+   "bytes": 2605,
+   "blob": "622f289ed4e0408e848b54712d6ca61eaf42f07f",
+   "sha256": "0c9b5adee6179981ab3ca69c00f39783bf827d1f704c3f959292f627f3b0a197"
+  },
+  {
+   "path": "paxos-tla/Paxos/MCConsensus.cfg",
+   "bytes": 69,
+   "blob": "da2df04b39ad67bac8ec06309bad691ff9b260d4",
+   "sha256": "247e80b700f11d3174780a725b52269ee490ba48e7d5fe60d1b20c589c6f6204"
+  },
+  {
+   "path": "paxos-tla/Paxos/MCConsensus.tla",
+   "bytes": 1329,
+   "blob": "03fe5039916d7c32d57e65766ba8ee997f285f6a",
+   "sha256": "13dafc53b46105ad249952d400fed103b5066a455db1925140bb73dec631fd46"
+  },
+  {
+   "path": "paxos-tla/Paxos/MCPaxos.cfg",
+   "bytes": 351,
+   "blob": "bd17bddeff2a3502575efbd86631209db0eaa809",
+   "sha256": "a6ffd0be786ea1110c0454bb1c79ffd72425882b81b59a406ee510ec6f29d7d0"
+  },
+  {
+   "path": "paxos-tla/Paxos/MCPaxos.tla",
+   "bytes": 3864,
+   "blob": "a8c51d645d2c486061d95283988cfadac7186959",
+   "sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
+  },
+  {
+   "path": "paxos-tla/Paxos/MCVoting.cfg",
+   "bytes": 264,
+   "blob": "8fd118b0c5179de90e7378b2ab5595877bbe5bb5",
+   "sha256": "f552e502a98091b272afd33c92eea5a08b629593a8d7f98d0de06040c239eed4"
+  },
+  {
+   "path": "paxos-tla/Paxos/MCVoting.tla",
+   "bytes": 2855,
+   "blob": "da9c4be3329974b2be4b63e4b2d9c42b934cadb6",
+   "sha256": "c38f90e525e236ddc8a4d64af7b20c43dcfa0729476e69735aa795ca07f341b9"
+  },
+  {
+   "path": "paxos-tla/Paxos/Paxos.tla",
+   "bytes": 13219,
+   "blob": "80d34bd63978b4293e512de5d3d764efcef6f997",
+   "sha256": "6406d9c019c4d9a446481617e3fe03a0d2c2d2500c6c139bf5e8c6ec77c8a6a0"
+  },
+  {
+   "path": "paxos-tla/Paxos/README",
+   "bytes": 1220,
+   "blob": "c6e9a2742b315f72ed390a82187de231d08dbdba",
+   "sha256": "af4b4e1804aa05dc384a620d3f8da2ad07b90c300108cd477a03c567840062b3"
+  },
+  {
+   "path": "paxos-tla/Paxos/Voting.tla",
+   "bytes": 11012,
+   "blob": "c1a40c3640f58c1ae5dc28fbca277e624d0da196",
+   "sha256": "ea757389f5c9ec6dff354a6c24d495ab5fa5049b0841cc527b031a09a85c59ca"
+  },
+  {
+   "path": "paxos-tla/PaxosHowToWinATuringAward/Consensus.tla",
+   "bytes": 7152,
+   "blob": "803636c87666a2f4f2d6834065ae833e419f8c28",
+   "sha256": "8e905e2f595f5ddc566522edfabac851184570a442928ff8b110164376216fe1"
+  },
+  {
+   "path": "paxos-tla/PaxosHowToWinATuringAward/Paxos.tla",
+   "bytes": 26314,
+   "blob": "8d30862ecc0f93097244c6f4448c475f0c4cd98f",
+   "sha256": "74be5e2d7f96db8b39073284dc183338a3f66552e87bae56857dd9d0e0c8cb9e"
+  },
+  {
+   "path": "paxos-tla/PaxosHowToWinATuringAward/README.txt",
+   "bytes": 4384,
+   "blob": "e536cbc2e9cde25d9301237dbe3f23446e3eb15a",
+   "sha256": "4989b5dc5f05c720c9ef805f1b3ba588726804951b6487ff57182aa91d0c5fc9"
+  },
+  {
+   "path": "paxos-tla/PaxosHowToWinATuringAward/Voting.tla",
+   "bytes": 19863,
+   "blob": "6cbe00e6cf862972239edef29b35ec3cc5811010",
+   "sha256": "c20587fb4ff9980f1496f149203744a5538476104c08aeedc0ba23a4fd2540cf"
+  },
+  {
+   "path": "scylladb-tla/HengfengWei/ScyllaPaxos.tla",
+   "bytes": 9549,
+   "blob": "bbde780156b8c276819fdc3f80d451a2134f8a62",
+   "sha256": "8f8cf61671f39ca08fcdaa63ac556cc26adcfc25628c675714df36bcbfe78048"
+  },
+  {
+   "path": "scylladb-tla/JiaojiaoCai/ScyllaPaxos.tla",
+   "bytes": 9549,
+   "blob": "bbde780156b8c276819fdc3f80d451a2134f8a62",
+   "sha256": "8f8cf61671f39ca08fcdaa63ac556cc26adcfc25628c675714df36bcbfe78048"
+  }
+ ]
+}
